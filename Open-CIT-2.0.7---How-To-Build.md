@@ -76,9 +76,9 @@ You should restart your session so the environment variables are loaded correctl
 ###Download the source code
 The source code must be downloaded at /root, when you clone the default branch is master, use this if you want the latest code published.
 
-    git clone https://github.com/opencit/opencit/
-    git clone https://github.com/opencit/opencit-util/
     git clone https://github.com/opencit/opencit-external-artifacts/
+    git clone https://github.com/opencit/opencit-util/
+    git clone https://github.com/opencit/opencit/    
 
 ###Build the source code
 Now we must build the source code in the following order
@@ -86,6 +86,8 @@ Now we must build the source code in the following order
 1. External Artifacts [opencit-external-artifacts]
 1. Util Project [opencit-util]
 1. Open CIT [opencit]
+
+**Note**: External Artifacts requires additional steps to build, please see it's [Readme.md](https://github.com/opencit/opencit-external-artifacts) file for more information on how to build this project.
 
 You run ant to build each project
 
