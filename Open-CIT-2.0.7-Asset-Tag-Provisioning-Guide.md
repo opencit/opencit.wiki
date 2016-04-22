@@ -148,51 +148,9 @@ Prerequisites:
 #3.3 “Pull” Provisioning Method
 The “pull” method for Asset Tag provisioning is initiated from the host by the Provisioning Agent. The Agent works in two ways: it can send the UUID of the host to receive a pre-generated valid certificate if one exists, or the Agent can send an XML file to the Asset Tag Service, which will create certificates with tag selections according to the options in the XML. In either case, the SHA1 hash value of the resulting certificate is written to the host’s TPM.
 
-The Asset Tag Provisioning Agent must be run from an operating system with certain prerequisites installed, and therefore is provided on an ISO-format disk image (assettag.iso). This image is used with iPXE on a provisioning network to boot to the provisioning image remotely.
+The Asset Tag Provisioning Agent must be run from an operating system with certain prerequisites installed, and therefore is provided on an ISO-format disk image, please see the [Provision Asset Tag (ATAG) using a PXE Image](https://github.com/opencit/opencit/wiki/Provision-Asset-Tag-(ATAG)-using-a-PXE-Image) for information on how to create and configure the PXE Image. This image is used with iPXE on a provisioning network to boot to the provisioning image remotely.
 
-#3.3.1 PXE Image Configuration
-Prerequisites:
-
-- A working iPXE server with supporting technologies and an NFS share.
-- A deployed instance of the Asset Tag Management Service.
-- The Asset Tag provisioning image (assettag.iso).
-- The TPM for any hosts to be provisioned using the “pull” method must be in the “clear” state with TXT activated.
-
->**NOTE:** If provisioning a host running the Trust Agent using the Pull method and the host is already registered for attestation in Open CIT, the TPM ownership does NOT need to be cleared. For Trust Agent hosts, simply boot to PXE, allow the script to run, and then boot back into the normal OS.
-
-1. Extract the contents of **assettag.iso** and copy the **“casper”** folder to the NFS share directory on the PXE server.
-2. Copy SSL certificate from your Asset Tag Management server (located in **/etc/intel/cloudsecurity/ssl.crt.pem)** to the PXE server and place it in the NFS share directory of the PXE server.
-3. On your PXE server, edit **/tftpboot/ipxe/bootloader.cfg** and add the following arguments:
-
-	`atag_cert=’http://<PXE IP Address>/<nfsshare>/ssl.crt.pem’`
-
-	`atag_username=’admin’`
- 
-	`atag_password=’password’`
-
-	`xml=’<Path_To_XML>’`
-
-	`atag_server=’http://<IP Address>:<Port>/mtwilson/v2’`
-
->**NOTE:** Replace <PXE IP Address> with the IP address or hostname of the PXE server. Replace <nfsshare> with the path to the NFS share. Replace <IP Address> and <Port> with the IP address or hostname and port of the Asset Tag Management server on the PXE network. See the sample bootloader.cfg below:
-
-    #!ipxe bootloader.cfg
-
-    cpuid --ext 29 && set arch ia32e || set arch ia32
-    echo !!!!PXEBooting to Assettag Provisioning Agent..!!!!
-    sleep 2
-    set nfs-root=<PXE_Server_IP>:/var/www/nfsshare
-    kernel nfs://<PXE_Server_IP>/var/www/nfsshare/casper/vmlinuz
-    initrd nfs://<PXE_Server_IP>/var/www/nfsshare/casper/initrd.gz
-    echo got the initrd and vmlinuz kernel
-    sleep 2
-    echo now booting...
-    sleep 1
-    echo .....
-    imgargs vmlinuz root=/dev/nfs boot=casper netboot=nfs nfsroot=<PXE_server_IP>:/var/www/nfsshare atag_username=’admin’ atag_password=’password’ atag_cert='http://<PXE_server_IP>/nfsshare/ ssl.crt.pem ' atag_xml=’<path_to_xml>’ atag_server=’http://<Asset Tag Server IP>:<Asset Tag Server Port>/mtwilson/v2’
-    boot
-
-#3.3.2 Asset Tag Provisioning Agent Script (PXE)
+#3.3.1 Asset Tag Provisioning Agent Script (PXE)
 Prerequisites:
 
 - An iPXE server configured as in section 4.3.1
