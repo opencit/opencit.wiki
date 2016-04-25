@@ -303,7 +303,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 		export MTWILSON_API_BASEURL="https://${MTWILSON_SERVER}:8443/mtwilson/v1"
 		export WEBSERVER_VENDOR=tomcat
 		export DATABASE_VENDOR=postgres
-		# default DATABASE_PORTNUM: mysql=3306 postgres=5432
+		# default DATABASE_PORTNUM: postgres=5432
 		export DATABASE_PORTNUM=5432
 		export MC_FIRST_USERNAME=admin
 		export MC_FIRST_PASSWORD=password
@@ -992,7 +992,7 @@ The following global properties are used by the web services unless a service-sp
 	mtwilson.db.schema=mw_as                 #Database schema name (mw_as by default)
 	mtwilson.db.user=root                    #Database username
 	mtwilson.db.password=password            #Database password
-	mtwilson.db.driver=com.mysql.jdbc.Driver #The database connection driver to be used
+	mtwilson.db.driver=org.postgresql.Driver #The database connection driver to be used
 
 
 ###8.1.2 Asset Tag Configuration
@@ -1043,7 +1043,7 @@ The audit‐handler.properties file should contain database configuration and au
 |mountwilson.as.db.schema=mw\_as |#Database schema name (mw_as) by default.|
 |mountwilson.as.db.user=root |#Database username.|
 |mountwilson.as.db.password=password |#Database password.|
-|mountwilson.as.db.driver=com.mysql.jdbc.Driver |#The database connection driver to be used.|
+|mountwilson.as.db.driver=org.postgresql.Driver |#The database connection driver to be used.|
 
 ###8.2.2 Trust Agent Quote Verification
 
@@ -1097,7 +1097,7 @@ The Whitelist Manager Service uses the same database connection settings as the 
 |mountwilson.as.db.host=127.0.0.1| #IP or hostname of the database server.| |mountwilson.as.db.port=3306| #Database server port.|
 |mountwilson.as.db.schema=mw\_as |#Database schema name (mw_as by default).|
 |mountwilson.as.db.user=root |#Database username.|
-|mountwilson.as.db.password=password |#Database password.| |mountwilson.as.db.driver=com.mysql.jdbc.Driver |#The database connection driver to be used.|
+|mountwilson.as.db.password=password |#Database password.| |mountwilson.as.db.driver=org.postgresql.Driver |#The database connection driver to be used.|
 Security is defined in `management-service.properties`.
 
 ###8.3.2 Security Properties
@@ -1116,10 +1116,7 @@ Refer to the Security Properties section in Management Service Configuration.
 
 If the URL is specified, then the host, port, and schema settings are ignored.
 
->**Note:** If accessing the Cloud Integrity Technology database on an external server is required, the remote database must be configured to accept remote connections. For MySQL, edit the my.conf file and comment out the bind-address line.
-
-`/etc/mqsql/my.conf # comment out the bind address [Line #52].`
-![Conf File](https://01.org/sites/default/files/users/u26957/ocit_207_spg_conffile.jpg)
+>**Note:** If accessing the Cloud Integrity Technology database on an external server is required, the remote database must be configured to accept remote connections.
 
 For Postgres  edit `/etc/postgresql/9.3/main/pg_hba.conf` file and add the following line:
 
