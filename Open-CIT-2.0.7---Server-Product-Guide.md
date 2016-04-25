@@ -39,7 +39,7 @@
 * [4.4.1.2 New User Creation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4412-new-user-creation)
 * [4.4.2 View Certificates](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#442-view-certificates)
 * [4.4.3 TLS Policy Management](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#443-tls-policy-management)
-* [5.0 FAQs](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#51-faqs)
+* [5.0 FAQs](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#50-faqs)
 * [6.0 Troubleshooting Guide](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#60-troubleshooting-guide)
 * [7.0 Cloud Integrity Technology Uninstall Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#70-cloud-integrity-technology-uninstall-guidelines)
 * [7.1 Components That Can Be Removed](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#71-components-that-can-be-removed)
@@ -67,7 +67,7 @@
 * [8.3.7 Security Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#837-security-configuration)
 * [9.0 PCR Definitions](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#90-pcr-definitions)
 * [10.0 Tested Platforms](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#100-tested-platforms)
-* [11.0 Whitelisting Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#111-whitelisting-guidelines)
+* [11.0 Whitelisting Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#110-whitelisting-guidelines)
 * [12.0 MLE Administration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#120-mle-administration)
 * [13.0 TLS Policy Overview](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#130-tls-policy-overview)
 * [13.1 TLS Policy Types](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#131-tls-policy-types)
@@ -217,14 +217,14 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |`MTWILSON_API_BASEURL=<MtWilsonBaseURL>` | The BaseURL for Cloud Integrity Technology v1 APIs. This value should be set to `https://${MTWILSON_SERVER}:<PORT>/mtwilson/v1;` replace `<PORT>` with the port for the webserver that is used (8443 for Tomcat).|
 |`MTWILSON_TAG_HTML5_DIR=<path>` | This is the path to the asset tag HTML5 information. Valid values include `/usr/share/apache-tomcat- 7.0.34/webapps/mtwilson-portal/tag` for Tomcat deployments. This path can change if the web service has been installed in a directory other than the path used by default in the Cloud Integrity Technology installer.|
 
-#Cloud Integrity Technology Owner Account Configuration
+#Owner Account Configuration
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
 |`MTWILSON_OWNER=root` |Sets the user that owns the Cloud Integrity Technology installation (root by default). This user is created if it does not already exist.|
 |`MTWILSON_OWNER_PASSWORD=P@ssw0rd` |Sets the password for the Cloud Integrity Technology owner user previously specified if it does not already exist. Not used if the user already exists (does not change existing passwords).|
 
-\#Database Configuration
+#Database Configuration
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -234,7 +234,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |`DATABASE_USERNAME=root`| The user name for the Cloud Integrity Technology database. The default is shown.|
 |`DATABASE_PASSWORD=password`| The password for the Cloud Integrity Technology database. The default is shown|
 
-\#Config for Postgres (can be omitted if Postgres is be used)
+#Config for Postgres (can be omitted if Postgres is be used)
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -250,7 +250,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 
 #Tomcat Configuration
 
-\#Certificate Configuration
+#Certificate Configuration
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -273,7 +273,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |`TAG_PROVISION_XML_REQUIRED=false`| Determines whether XML encryption is required. If set to false, asset tag provisioning requests using an XML of tag selections can be used without being encrypted. If this value is set to true, only encrypted XMLs is accepted.|
 |`TAG_PROVISION_XML_PASSWORD=password`| XML encryption password. TAG_VALIDITY_SECONDS=31536000 Tag certificate validity duration. ||`TAG_ISSUER_DN="CN=mtwilson-tag-ca`| Tag issuer distinguished name.|
 
-\#Miscellaneous
+#Miscellaneous
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -295,13 +295,91 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 
 #3.1 Automated Installation Using the mtwilson.env Answer File
 
-- To automate the installation, edit the mtwilson.template file.
+- To automate the installation, create a mtwilson.env file with the following content:
 
+    export INSTALL_PKGS="java logrotate postgres tomcat monit privacyca SERVICES PORTALS"
+    # per-host configuration
+    export MTWILSON_SERVER=IP_OF_YOUR_HOST_GOES_HERE
+    export MTWILSON_API_BASEURL="https://${MTWILSON_SERVER}:8443/mtwilson/v1"
+    export WEBSERVER_VENDOR=tomcat
+    export DATABASE_VENDOR=postgres
+    # default DATABASE_PORTNUM: mysql=3306 postgres=5432
+    export DATABASE_PORTNUM=5432
+    export MC_FIRST_USERNAME=admin
+    export MC_FIRST_PASSWORD=password
+    export LOG_SIZE=50M
+    export LOG_OLD=3
+    # per-host or central
+    export MTWILSON_HOME="/opt/mtwilson"
+    export MTWILSON_USERNAME="mtwilson"
+    export MTW_TLS_POLICY_ALLOW="certificate,certificate-digest,public-key,public-key-digest,TRUST_FIRST_CERTIFICATE,INSECURE"
+    export MTW_DEFAULT_TLS_POLICY_ID="TRUST_FIRST_CERTIFICATE"
+    export JAVA_REQUIRED_VERSION=1.7.0_51
+    export PRIVACYCA_DOWNLOAD_USERNAME=admin
+    export PRIVACYCA_DOWNLOAD_PASSWORD=password
+    export DATABASE_HOSTNAME=127.0.0.1
+    export DATABASE_SCHEMA=mw_as
+    export DATABASE_USERNAME=root
+    export DATABASE_PASSWORD=password
+    export MYSQL_REQUIRED_VERSION=5.0
+    export MYSQL_HOSTNAME=${DATABASE_HOSTNAME}
+    export MYSQL_PORTNUM=${DATABASE_PORTNUM}
+    export MYSQL_DATABASE=${DATABASE_SCHEMA}
+    export MYSQL_USERNAME=${DATABASE_USERNAME}
+    export MYSQL_PASSWORD=${DATABASE_PASSWORD}
+    export POSTGRES_REQUIRED_VERSION=9.3
+    export POSTGRES_HOSTNAME=${DATABASE_HOSTNAME}
+    export POSTGRES_PORTNUM=${DATABASE_PORTNUM}
+    export POSTGRES_DATABASE=${DATABASE_SCHEMA}
+    export POSTGRES_USERNAME=${DATABASE_USERNAME}
+    export POSTGRES_PASSWORD=${DATABASE_PASSWORD}
+    export POSTGRESQL_KEEP_PGPASS=true
+    export GLASSFISH_REQUIRED_VERSION=4.0
+    export TOMCAT_REQUIRED_VERSION=7.0
+    export PRIVACYCA_SERVER=${MTWILSON_SERVER}
+    # mt wilson 1.1 automated setup
+    export ADD_POSTGRESQL_REPO=yes
+    export MYSQL_RETRY_CONFIGURE_AFTER_FAILURE=no
+    export MYSQL_SSL_CERT_CN=localhost
+    export GLASSFISH_CREATE_SSL_CERT=yes
+    export GLASSFISH_SSL_CERT_CN=${MTWILSON_SERVER},127.0.0.1
+    export TOMCAT_CREATE_SSL_CERT=yes
+    export TOMCAT_SSL_CERT_CN=${MTWILSON_SERVER},127.0.0.1
+    export PRIVACYCA_KEYGEN_URANDOM=yes
+    # must export for Java program to see it
+    export MTWILSON_API_SSL_VERIFY_HOSTNAME=false
+    # ASSET TAG
+    export MTWILSON_TAG_SERVER_PRIVATE=${MTWILSON_SERVER}
+    export MTWILSON_TAG_ADMIN_USERNAME=tagadmin
+    export MTWILSON_TAG_ADMIN_PASSWORD=password
+    export MTWILSON_TAG_HTML5_DIR=/opt/mtwilson/share/apache-tomcat-7.0.34/webapps/mtwilson-portal/tag
+    export MTWILSON_TAG_CERT_IMPORT_AUTO=true
+    export TAG_PROVISION_EXTERNAL=false
+    export TAG_PROVISION_NOCACHE=true
+    export TAG_PROVISION_XML_ENCRYPTION_REQUIRED=false
+    export TAG_PROVISION_XML_PASSWORD=password
+    export TAG_VALIDITY_SECONDS=31536000
+    export TAG_ISSUER_DN='CN=mtwilson-tag-ca'
+    # NEW 1.2.2 FEATURES
+    #export INSTALLED_MARKER_FILE=/var/opt/intel/.mtwilsonInstalled
+    #export LOG_ROTATION_PERIOD=daily
+    #export LOG_COMPRESS=compress
+    #export LOG_DELAYCOMPRESS=delaycompress
+    #export LOG_COPYTRUNCATE=copytruncate
+    #export LOG_SIZE=100M
+    #export LOG_OLD=7
+    #export MTWILSON_OWNER=root
+    #export MTWILSON_OWNER_PASSWORD=password
+    #export INSTALL_LOG_FILE=/tmp/mtwilson-install.log
+    #export AUTO_UPDATE_ON_UNTRUST=false
+    #NO_MYSQL_MONIT
+    #NO_POSTGRES_MONIT
+    #NO_GLASSFISH_MONIT
+    #NO_TOMCAT_MONIT
+    
+Replace IP_OF_YOUR_HOST_GOES_HERE with the correct ip of your host and place the file in the /root directory.
 
-		$ cp mtwilson.template mtwilson.env #Copy the mtwilson.template to mtwilson.env.
-		$ vi mtwilson.env 		# Edit the mtwilson.env configuration file.
-
--  Copy the Cloud Integrity Technology Attestation Server installation bin file to the `/root` directory of an Ubuntu virtual machine.
+-  Copy the Cloud Integrity Technology Attestation Server installation bin file `opencit/installers/mtwilson-server/target/mtwilson-server-2.0.7-jdk_glassfish_monit.bin` to the `/root` directory of an Ubuntu virtual machine.
 -  Run the following command to execute the installation script:
 
 `$ ./mtwilson-server-2.0.7-jdk_glassfish_monit.bin`
@@ -342,7 +420,7 @@ on your Cloud Integrity Technology Attestation Server and entering your admin us
 
 ##3.2.2 Installation
 
-1. Download the trust agent installer (`TrustAgent-2.0.bin`) and the env file (`trustagent.env`) to the `/root` directory on the Linux host.
+1. Copy the trust agent installer from: `opencit/installers/TrustAgentLinuxInstaller/target/mtwilson-trustagent-installer-2.0.7.bin` and the env file (`trustagent.env`) to the `/root` directory on the Linux host.
 
 2. Change the permissions to make the installer executable.
 
@@ -709,7 +787,7 @@ The “INSECURE” TLS Policy effectively ignores TLS certificate verification.
 6. Add the certificate, public key, or hash as appropriate for the TLS policy type. Note that the Add Certificate box provides a reminder of what is required and in what format.
 7. Click Save to save the policy. The new policy now is available for selection to assign to hosts.
 
-##5.1 FAQs
+##5.0 FAQs
 
 **What is the process involved to upgrade the BIOS/VMM/OS of the measured host?**
 
@@ -1168,7 +1246,7 @@ Following is an example of `shiro.ini` as configured in Cloud Integrity Technolo
 
 1. Blade server.
 
-##11.1 Whitelisting Guidelines
+##11.0 Whitelisting Guidelines
 
 Whitelisting consists of extracting known-good MLE values to use for later attestation. While a known- good host is used to provide these values, the MLEs are stored in the Attestation Server database and are only changed when deleted or overwritten by user action. If the known good host changes for any reason, the MLEs already captured are not updated unless a user with the appropriate roles repeats the Whitelisting procedure and overwrites the MLEs with new, updated values. Registration of the known good host for attestation is optional.
 
