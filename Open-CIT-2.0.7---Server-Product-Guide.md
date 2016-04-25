@@ -43,91 +43,7 @@
 * [6.0 Troubleshooting Guide](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#60-troubleshooting-guide)
 * [7.0 Cloud Integrity Technology Uninstall Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#70-intel-cloud-integrity-technology-uninstall-guidelines)
 * [7.1 Components That Can Be Removed](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#71-components-that-can-be-removed)
-* [8.0 Cloud Integrity Technology Web Services Configuration Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#81-intel-cloud-integrity-technology-web-services-configuration-guidelines)
-* [8.1 Cloud Integrity Technology Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#81-intel-cloud-integrity-technology-configuration)
-* [8.1.1 Database Connection](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#811-database-connection)
-* [8.1.2 Asset Tag Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#812-asset-tag-configuration)
-* [8.1.3 TLS Policy Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#813-tls-policy-configuration)
-* [8.1.4 Security Properties](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#814-security-properties)
-* [8.1.5 Auditing Properties](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#815-auditing-properties)
-* [8.2 Attestation Service Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#82-attestation-service-configuration)
-* [8.2.1 Database Connection](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#821-database-connection)
-* [8.2.2 Trust Agent Quote Verification](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#822-trust-agent-quote-verification)
-* [8.2.3 SAML Generation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#823-saml-generation)
-* [8.2.4 Security Properties](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#824-security-properties)
-* [8.2.5 Performance](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#825-performance)
-* [8.2.6 Miscellaneous](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#826-miscellaneous)
-* [8.3 Whitelist Manager Server Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#83-whitelist-manager-server-configuration)
-* [8.3.1 Database Connection](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#831-database-connection)
-* [8.3.2 Security Properties](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#832-security-properties)
-* [8.3.3 Management Service Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#833-management-service-configuration)
-* [8.3.4 SAML Certificate](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#834-saml-certificate)
-* [8.3.5 Web Service Connection](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#835-web-service-connection)
-* [8.3.6 Automation Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#836-automation-configuration)
-* [8.3.7 Security Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#837-security-configuration)
-* [9.0 PCR Definitions](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#90-pcr-definitions)
-* [10.0 Tested Platforms](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#100-tested-platforms)
-* [11.0 Whitelisting Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#111-whitelisting-guidelines)
-* [12.0 MLE Administration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#120-mle-administration)
-* [13.0 TLS Policy Overview](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#130-tls-policy-overview)
-* [13.1 TLS Policy Types](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#131-tls-policy-types)
-* [13.2 Policy Scope](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#132-policy-scope)
-* [13.3 Default Policy Selection](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#133-default-policy-selection)
-* [13.4 Cloud Integrity Technology 1.x Behavior](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#134-intel-cloud-integrity-technology-1x-behavior)
-* [14.0 Database Configuration for Remote Database Servers](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#140-database-configuration-for-remote-database-servers)
-* [15.0 SSL Changes from Cloud Integrity Technology 1.x to Cloud Integrity Technology 2.x](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#150-ssl-changes-from-intel-cloud-integrity-technology-1x-to-intel-cloud-integrity-technology-2x)
-* [16.0 High Availability Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#160-high-availability-guidelines)
-* [16.1 Prerequisites](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#161-prerequisites)
-* [16.2 Deployment Instructions](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#162-deployment-instructions)
-* [16.3 3 Failover](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#163-failover)
-* [17.0 Password and Encryption](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#170-password-and-encryption)
-* [17.1 Encrypting Configuration Files](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#171-encrypting-configuration-files)
-* [17.2 Changing the Database Password ](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#172-changing-the-database-password)
-* [19.0 References](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#190-references)
-* [1.0 Introduction](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#10-introduction)
-* [1.1 Audience](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#11-audience)
-* [1.2 Cloud Integrity Technology](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#12-overiew-of-intel-cloud-integrity-technology)
-* [1.3 System Requirements, Supported Hypervisor and Guest OS](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#13-system-requirements-supported-hypervisor-and-guest-os)
-* [2.0 Installation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#20-installation)
-* [2.1 Workflow](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#21-workflow)
-* [3.0 Cloud Integrity Technology Server Configuration ](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#30-intel-cloud-integrity-technology-server-configuration)
-* [3.1 Automated Installation Using the mtwilson.env Answer File](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#31-automated-installation-using-the-mtwilsonenv-answer-file)
-* [3.2 Trust Agent Installation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#32-trust-agent-installation)
-* [3.2.1 Trust Agent Answer File](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#321-trust-agent-answer-file)
-* [3.2.2 Installation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#40-getting-started)
-* [4.0 Getting Started](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#40-getting-started)
-* [4.1 Portal Overview](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#41-portal-overview)
-* [4.2 Whitelist](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#42-whitelist)
-* [4.2.1 Importing Whitelist MLEs](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#421-importing-whitelist-mles)
-* [4.2.1.1 Importing Whitelist MLE Values From a Trust Agent Host](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4211-importing-whitelist-mle-values-from-a-trust-agent-host)
-* [4.2.1.2 Importing Whitelist MLE Values From a Citrix Xen Host](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4212-importing-whitelist-mle-values-from-a-citrix-xen-host)
-* [4.2.1.3 Importing Whitelist MLEs From an ESXi Host](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4213-importing-whitelist-mles-from-an-esxi-host)
-* [4.2.2 Edit/View MLE](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#422-editview-mle)
-* [4.2.3 Edit OS](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#423-edit-os)
-* [4.2.4 Edit OEM](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#424-edit-oem)
-* [4.3 Host Management](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#43-host-management)
-* [4.3.1 Import Hosts](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#431-import-hosts)
-* [4.3.1.1 Registering Hosts Using a Flat File](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4311-registering-hosts-using-a-flat-file)
-* [4.3.1.2 Registering ESXi Hosts by Cluster](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4312-registering-esxi-hosts-by-cluster)
-* [4.3.2 Manual Host Registration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#432-manual-host-registration)
-* [4.3.3 Trust DashBoard](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#433-trust-dashboard)
-* [4.3.3.1 Trust Assertion Details](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4331-trust-assertion-details)
-* [4.3.3.2 Trust Report](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4332-trust-report)
-* [4.3.3.3 Asset Tag Visibility and Attestation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4333-asset-tag-visibility-and-attestation)
-* [4.3.3.4 Bulk Trust Refresh ](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4334-bulk-trust-refresh)
-* [4.3.3.5 Reports](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4335-reports)
-* [4.3.4 Asset Tag Management](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#434-asset-tag-management)
-* [4.4 Administration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#44-administration)
-* [4.4.1 User Account Registration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#441-user-account-registration)
-* [4.4.1.1 Description of Cloud Integrity Roles](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4411-description-of-intel-cloud-integrity-technology-roles)
-* [4.4.1.2 New User Creation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#4412-new-user-creation)
-* [4.4.2 View Certificates](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#442-view-certificates)
-* [4.4.3 TLS Policy Management](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#443-tls-policy-management)
-* [5.0 FAQs](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#51-faqs)
-* [6.0 Troubleshooting Guide](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#60-troubleshooting-guide)
-* [7.0 Cloud Integrity Technology Uninstall Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#70-intel-cloud-integrity-technology-uninstall-guidelines)
-* [7.1 Components That Can Be Removed](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#71-components-that-can-be-removed)
-* [8.0 Cloud Integrity Technology Web Services Configuration Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#81-intel-cloud-integrity-technology-web-services-configuration-guidelines)
+* [8.0 Cloud Integrity Technology Web Services Configuration Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#80-intel-cloud-integrity-technology-web-services-configuration-guidelines)
 * [8.1 Cloud Integrity Technology Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#81-intel-cloud-integrity-technology-configuration)
 * [8.1.1 Database Connection](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#811-database-connection)
 * [8.1.2 Asset Tag Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#812-asset-tag-configuration)
@@ -256,7 +172,7 @@ Basic workflow steps:
 6. Verify host trust status.
 
 #3.0 Cloud Integrity Technology Server Configuration
-Cloud Integrity Technology is installed using an answer file for configuration options. The included mtwilson.template answer file is an example using default values (the postgresql database and Tomcatserver).
+Cloud Integrity Technology is installed using an answer file for configuration options. The included mtwilson.template answer file is an example using default values (the postgresql database and Tomcat server).
 
 To use the answer file, fill in the required fields in this file and then save it as mtwilson.env before running the Cloud Integrity Technology installation script. If all required fields are filled out, the Cloud Integrity Technology installation proceeds without further input.
 
@@ -277,7 +193,7 @@ Configure which Cloud Integrity Technology components and which dependent packag
 |*postgres*|\#Must include one; this determines the database server that the Cloud Integrity Technology uses.|
 |*java*|\#Installs Java if the package is not already installed; the VM images provided by Intel already have this prerequisite installed.|
 |*tomcat*|\#This determines the web server that runs the Cloud Integrity Technology services.|
-|*privacyca*|\#Installs the PrivacyCA service. This is required if Linux-based hosts using the Cloud Integrity Technology trust agent ise attested in your environment, but is not required if the environment contains only ESXi or Citrix Xen hosts.|
+|*privacyca*|\#Installs the PrivacyCA service. This is required if Linux-based hosts using the Cloud Integrity Technology trust agent is attested in your environment, but is not required if the environment contains only ESXi or Citrix Xen hosts.|
 |*SERVICES*|\#Installs the Cloud Integrity Technology services. Recommended for the vast majority of deployments.
 |*PORTALS*|\#Installs the Cloud Integrity Technology portal user interface; this is not required for ISVs that are integrating solely with APIs, but is recommended for first deployments and for troubleshooting.|
 |*monit*|\#Installs Monit, a process monitoring utility. Monit automatically monitors and if necessary restarts Cloud Integrity Technology services.|
@@ -339,7 +255,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |Option                                         |Description|
 |-----------------------------------------------|---|
 |`TOMCAT_CREATE_SSL_CERT=yes`| A yes tells the installer to create a new SSL certificate. A no skips the SSL certificate creation. As a result, An SSL certificate needs to be provided.|
-|`TOMCAT_SSL_CERT_CN=${MTWILSON_SERVER}`| A Common Name (CN) of the SSL certificate MUST contain the IP address or the hostname of the Cloud Integrity Technology server.Use comma-separated values for multiple CN entries (hostname, IP, etc). This needs to include the IP addresses for ALL adapters that communicate with the Cloud Integrity Technology server. Using the value of `${MTWILSON_SERVER}`, `127.0.0.1` and the IP address for the PXE network for pull asset tag provisioning (if pull provisioning is used) is recommended.|
+|`TOMCAT_SSL_CERT_CN=${MTWILSON_SERVER}`| A Common Name (CN) of the SSL certificate MUST contain the IP address or the hostname of the Cloud Integrity Technology server. Use comma-separated values for multiple CN entries (hostname, IP, etc). This needs to include the IP addresses for ALL adapters that communicate with the Cloud Integrity Technology server. Using the value of `${MTWILSON_SERVER}`, `127.0.0.1` and the IP address for the PXE network for pull asset tag provisioning (if pull provisioning is used) is recommended.|
 |`TOMCAT_REQUIRED_VERSION=7.0`| The minimum required Tomcat version. The default value is shown.|
 
 #Asset Tag Configuration
@@ -348,7 +264,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |-----------------------------------------------|---|
 |`MTWILSON_TAG_ADMIN_USERNAME=tagadmin`| Username for the account that is used for pull tag provisioning.|
 |`MTWILSON_TAG_ADMIN_PASSWORD=password`| Password for the account that is used for pull tag provisioning.|
-|`MTWILSON_TAG_KEYSTORE="/opt/mtwilson/ configuration/serverAtag.jks`| \Cloud Integrity Technology tag keystore password.
+|`MTWILSON_TAG_KEYSTORE="/opt/mtwilson/ configuration/serverAtag.jks`| Cloud Integrity Technology tag keystore password.
 |`MTWILSON_TAG_KEYSTORE_PASS=password`| Cloud Integrity Technology tag keystore password.|
 |`MTWILSON_TAG_KEY_PASS=password`| Cloud Integrity Technology tag key password.|
 |`MTWILSON_TAG_CERT_IMPORT_AUTO=true`| If set to true (default), all asset tag certificates are automatically imported to be matched to an appropriate host for tag attestation. If set to false, the certificates are not imported automatically. Attestation of asset tag information depends on the certificate being imported, so it is recommended that this be set to true for the vast majority of deployments.|
@@ -955,7 +871,7 @@ Cloud Integrity Technology Configuration Files using this command:
 
 >**Note:** This command deletes Cloud Integrity Technology configuration files, including the data encryption key and certificates.
 
-#8.1 Cloud Integrity Technology Web Services Configuration Guidelines
+#8.0 Cloud Integrity Technology Web Services Configuration Guidelines
 
 Cloud Integrity Technology web services load their configuration from several sources:
 
@@ -1118,9 +1034,7 @@ Refer to the Security Properties section in Management Service Configuration.
 |mountwilson.ms.db.schema=mw\_as |#Database schema name (mw_as by default).| |mountwilson.ms.db.user=root |#Database username.|
 |mountwilson.ms.db.password=password |#Database password.|
 |mountwilson.ms.db.driver=com.mysql.jdbc.Driver |#The database connection driver to be used.|
-|asd|asdf|
-| `mountwilson.ms.db.url=jdbc:mysql://
-{host}:{port}/{schema}?autoReconnect=true`  |  The full database connection URL.|
+| `mountwilson.ms.db.url=jdbc:mysql://{host}:{port}/{schema}?autoReconnect=true`  |  The full database connection URL.|
 
 If the URL is specified, then the host, port, and schema settings are ignored.
 
