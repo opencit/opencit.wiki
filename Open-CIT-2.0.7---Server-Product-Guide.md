@@ -83,7 +83,7 @@
 * [17.0 Password and Encryption](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#170-password-and-encryption)
 * [17.1 Encrypting Configuration Files](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#171-encrypting-configuration-files)
 * [17.2 Changing the Database Password ](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#172-changing-the-database-password)
-* [19.0 References](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#190-references)
+* [19.0 Appendix](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#190-appendix)
 
 
 
@@ -1411,21 +1411,14 @@ This utility prompts for the new password, and automatically updates the databas
 Section 17.0 about encryption for details. The encryption password is only required if encryption is
 being used.
 
-##19.0 References
-
-The following documents detail procedures relevant to the Cloud Integrity Technology but not covered in this product guide. Each of these documents can be found in the documentation folder on the FTP site.
-
-CSS110_TXTActivation_OneStopGuide.pdf — This document covers the procedure for activation and management of Intel® TXT and TPM in the server BIOS across multiple OEMs.
-
-TCP1.0_HW_SW_Requirements — This document specifies the hardware and software requirements for the Cloud Integrity Technology.
-
-TXT_Linux_ProvisioningGuides — This subfolder contains guides for provisioning various Linux distributions for use with Cloud Integrity Technology. The steps specified in these guides are a prerequisite for installing the trust agent.
+##19.0 Appendix
 
 #Appendix A - Installing CIT as Non-Root User Configuration
 
 The following variables must be defined in order to install mtwilson as root or later run mtwilson as non-root:
 
 `export MTWILSON_HOME=/opt/mtwilson`
+
 `export MTWILSON_USERNAME=mtwilson`
 
 >**Note:** mtwilson upgrade from previous 2.x versions is currently not supported.
@@ -1435,9 +1428,7 @@ The following variables must be defined in order to install mtwilson as root or 
 
 **RedHat and Fedora**
 
-Use yum:
-
-Postgres:
+Use yum Postgres:
 
 `yum -y install zip unzip openssl authbind dpkg-dev make gcc openssl libssl-dev monit authbind postgresql-9.3`
 
@@ -1446,9 +1437,7 @@ Optional Packages:
 
 **Ubuntu**
 
-Use apt-get:
-
-Postgres:
+Use apt-get Postgres:
 `apt-get -y install zip unzip openssl authbind dpkg-dev make gcc openssl libssl-dev monit authbind postgresql-9.3`
 
 Optional Packages:
@@ -1462,10 +1451,10 @@ _This step is only necessary if Monit is already installed and monitoring mtwils
 
 `rm -f ${MTWILSON_HOME}/monit/conf.d/*`
 
-***Restart Monit to apply changes:***
+**Restart Monit to apply changes:**
 `service monit restart`
 
-***Create Mt Wilson User***
+**Create Mt Wilson User**
 
 The following commands create a home directory and user for the mtwilson user. The shell is set to BASH so you can login as this user and perform the installation. However, it is recommended to lock the account after installation, and this is described in the section “Actions to take as root after installation”. 
 
