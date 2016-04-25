@@ -297,85 +297,85 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 
 - To automate the installation, create a mtwilson.env file with the following content:
 
-    export INSTALL_PKGS="java logrotate postgres tomcat monit privacyca SERVICES PORTALS"
-    # per-host configuration
-    export MTWILSON_SERVER=IP_OF_YOUR_HOST_GOES_HERE
-    export MTWILSON_API_BASEURL="https://${MTWILSON_SERVER}:8443/mtwilson/v1"
-    export WEBSERVER_VENDOR=tomcat
-    export DATABASE_VENDOR=postgres
-    # default DATABASE_PORTNUM: mysql=3306 postgres=5432
-    export DATABASE_PORTNUM=5432
-    export MC_FIRST_USERNAME=admin
-    export MC_FIRST_PASSWORD=password
-    export LOG_SIZE=50M
-    export LOG_OLD=3
-    # per-host or central
-    export MTWILSON_HOME="/opt/mtwilson"
-    export MTWILSON_USERNAME="mtwilson"
-    export MTW_TLS_POLICY_ALLOW="certificate,certificate-digest,public-key,public-key-digest,TRUST_FIRST_CERTIFICATE,INSECURE"
-    export MTW_DEFAULT_TLS_POLICY_ID="TRUST_FIRST_CERTIFICATE"
-    export JAVA_REQUIRED_VERSION=1.7.0_51
-    export PRIVACYCA_DOWNLOAD_USERNAME=admin
-    export PRIVACYCA_DOWNLOAD_PASSWORD=password
-    export DATABASE_HOSTNAME=127.0.0.1
-    export DATABASE_SCHEMA=mw_as
-    export DATABASE_USERNAME=root
-    export DATABASE_PASSWORD=password
-    export MYSQL_REQUIRED_VERSION=5.0
-    export MYSQL_HOSTNAME=${DATABASE_HOSTNAME}
-    export MYSQL_PORTNUM=${DATABASE_PORTNUM}
-    export MYSQL_DATABASE=${DATABASE_SCHEMA}
-    export MYSQL_USERNAME=${DATABASE_USERNAME}
-    export MYSQL_PASSWORD=${DATABASE_PASSWORD}
-    export POSTGRES_REQUIRED_VERSION=9.3
-    export POSTGRES_HOSTNAME=${DATABASE_HOSTNAME}
-    export POSTGRES_PORTNUM=${DATABASE_PORTNUM}
-    export POSTGRES_DATABASE=${DATABASE_SCHEMA}
-    export POSTGRES_USERNAME=${DATABASE_USERNAME}
-    export POSTGRES_PASSWORD=${DATABASE_PASSWORD}
-    export POSTGRESQL_KEEP_PGPASS=true
-    export GLASSFISH_REQUIRED_VERSION=4.0
-    export TOMCAT_REQUIRED_VERSION=7.0
-    export PRIVACYCA_SERVER=${MTWILSON_SERVER}
-    # mt wilson 1.1 automated setup
-    export ADD_POSTGRESQL_REPO=yes
-    export MYSQL_RETRY_CONFIGURE_AFTER_FAILURE=no
-    export MYSQL_SSL_CERT_CN=localhost
-    export GLASSFISH_CREATE_SSL_CERT=yes
-    export GLASSFISH_SSL_CERT_CN=${MTWILSON_SERVER},127.0.0.1
-    export TOMCAT_CREATE_SSL_CERT=yes
-    export TOMCAT_SSL_CERT_CN=${MTWILSON_SERVER},127.0.0.1
-    export PRIVACYCA_KEYGEN_URANDOM=yes
-    # must export for Java program to see it
-    export MTWILSON_API_SSL_VERIFY_HOSTNAME=false
-    # ASSET TAG
-    export MTWILSON_TAG_SERVER_PRIVATE=${MTWILSON_SERVER}
-    export MTWILSON_TAG_ADMIN_USERNAME=tagadmin
-    export MTWILSON_TAG_ADMIN_PASSWORD=password
-    export MTWILSON_TAG_HTML5_DIR=/opt/mtwilson/share/apache-tomcat-7.0.34/webapps/mtwilson-portal/tag
-    export MTWILSON_TAG_CERT_IMPORT_AUTO=true
-    export TAG_PROVISION_EXTERNAL=false
-    export TAG_PROVISION_NOCACHE=true
-    export TAG_PROVISION_XML_ENCRYPTION_REQUIRED=false
-    export TAG_PROVISION_XML_PASSWORD=password
-    export TAG_VALIDITY_SECONDS=31536000
-    export TAG_ISSUER_DN='CN=mtwilson-tag-ca'
-    # NEW 1.2.2 FEATURES
-    #export INSTALLED_MARKER_FILE=/var/opt/intel/.mtwilsonInstalled
-    #export LOG_ROTATION_PERIOD=daily
-    #export LOG_COMPRESS=compress
-    #export LOG_DELAYCOMPRESS=delaycompress
-    #export LOG_COPYTRUNCATE=copytruncate
-    #export LOG_SIZE=100M
-    #export LOG_OLD=7
-    #export MTWILSON_OWNER=root
-    #export MTWILSON_OWNER_PASSWORD=password
-    #export INSTALL_LOG_FILE=/tmp/mtwilson-install.log
-    #export AUTO_UPDATE_ON_UNTRUST=false
-    #NO_MYSQL_MONIT
-    #NO_POSTGRES_MONIT
-    #NO_GLASSFISH_MONIT
-    #NO_TOMCAT_MONIT
+		export INSTALL_PKGS="java logrotate postgres tomcat monit privacyca SERVICES PORTALS"
+		# per-host configuration
+		export MTWILSON_SERVER=IP_OF_YOUR_HOST_GOES_HERE
+		export MTWILSON_API_BASEURL="https://${MTWILSON_SERVER}:8443/mtwilson/v1"
+		export WEBSERVER_VENDOR=tomcat
+		export DATABASE_VENDOR=postgres
+		# default DATABASE_PORTNUM: mysql=3306 postgres=5432
+		export DATABASE_PORTNUM=5432
+		export MC_FIRST_USERNAME=admin
+		export MC_FIRST_PASSWORD=password
+		export LOG_SIZE=50M
+		export LOG_OLD=3
+		# per-host or central
+		export MTWILSON_HOME="/opt/mtwilson"
+		export MTWILSON_USERNAME="mtwilson"
+		export MTW_TLS_POLICY_ALLOW="certificate,certificate-digest,public-key,public-key-digest,TRUST_FIRST_CERTIFICATE,INSECURE"
+		export MTW_DEFAULT_TLS_POLICY_ID="TRUST_FIRST_CERTIFICATE"
+		export JAVA_REQUIRED_VERSION=1.7.0_51
+		export PRIVACYCA_DOWNLOAD_USERNAME=admin
+		export PRIVACYCA_DOWNLOAD_PASSWORD=password
+		export DATABASE_HOSTNAME=127.0.0.1
+		export DATABASE_SCHEMA=mw_as
+		export DATABASE_USERNAME=root
+		export DATABASE_PASSWORD=password
+		export MYSQL_REQUIRED_VERSION=5.0
+		export MYSQL_HOSTNAME=${DATABASE_HOSTNAME}
+		export MYSQL_PORTNUM=${DATABASE_PORTNUM}
+		export MYSQL_DATABASE=${DATABASE_SCHEMA}
+		export MYSQL_USERNAME=${DATABASE_USERNAME}
+		export MYSQL_PASSWORD=${DATABASE_PASSWORD}
+		export POSTGRES_REQUIRED_VERSION=9.3
+		export POSTGRES_HOSTNAME=${DATABASE_HOSTNAME}
+		export POSTGRES_PORTNUM=${DATABASE_PORTNUM}
+		export POSTGRES_DATABASE=${DATABASE_SCHEMA}
+		export POSTGRES_USERNAME=${DATABASE_USERNAME}
+		export POSTGRES_PASSWORD=${DATABASE_PASSWORD}
+		export POSTGRESQL_KEEP_PGPASS=true
+		export GLASSFISH_REQUIRED_VERSION=4.0
+		export TOMCAT_REQUIRED_VERSION=7.0
+		export PRIVACYCA_SERVER=${MTWILSON_SERVER}
+		# mt wilson 1.1 automated setup
+		export ADD_POSTGRESQL_REPO=yes
+		export MYSQL_RETRY_CONFIGURE_AFTER_FAILURE=no
+		export MYSQL_SSL_CERT_CN=localhost
+		export GLASSFISH_CREATE_SSL_CERT=yes
+		export GLASSFISH_SSL_CERT_CN=${MTWILSON_SERVER},127.0.0.1
+		export TOMCAT_CREATE_SSL_CERT=yes
+		export TOMCAT_SSL_CERT_CN=${MTWILSON_SERVER},127.0.0.1
+		export PRIVACYCA_KEYGEN_URANDOM=yes
+		# must export for Java program to see it
+		export MTWILSON_API_SSL_VERIFY_HOSTNAME=false
+		# ASSET TAG
+		export MTWILSON_TAG_SERVER_PRIVATE=${MTWILSON_SERVER}
+		export MTWILSON_TAG_ADMIN_USERNAME=tagadmin
+		export MTWILSON_TAG_ADMIN_PASSWORD=password
+		export MTWILSON_TAG_HTML5_DIR=/opt/mtwilson/share/apache-tomcat-7.0.34/webapps/mtwilson-portal/tag
+		export MTWILSON_TAG_CERT_IMPORT_AUTO=true
+		export TAG_PROVISION_EXTERNAL=false
+		export TAG_PROVISION_NOCACHE=true
+		export TAG_PROVISION_XML_ENCRYPTION_REQUIRED=false
+		export TAG_PROVISION_XML_PASSWORD=password
+		export TAG_VALIDITY_SECONDS=31536000
+		export TAG_ISSUER_DN='CN=mtwilson-tag-ca'
+		# NEW 1.2.2 FEATURES
+		#export INSTALLED_MARKER_FILE=/var/opt/intel/.mtwilsonInstalled
+		#export LOG_ROTATION_PERIOD=daily
+		#export LOG_COMPRESS=compress
+		#export LOG_DELAYCOMPRESS=delaycompress
+		#export LOG_COPYTRUNCATE=copytruncate
+		#export LOG_SIZE=100M
+		#export LOG_OLD=7
+		#export MTWILSON_OWNER=root
+		#export MTWILSON_OWNER_PASSWORD=password
+		#export INSTALL_LOG_FILE=/tmp/mtwilson-install.log
+		#export AUTO_UPDATE_ON_UNTRUST=false
+		#NO_MYSQL_MONIT
+		#NO_POSTGRES_MONIT
+		#NO_GLASSFISH_MONIT
+		#NO_TOMCAT_MONIT
     
 Replace IP_OF_YOUR_HOST_GOES_HERE with the correct ip of your host and place the file in the /root directory.
 
