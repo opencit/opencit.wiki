@@ -2,15 +2,15 @@
 
 * [1.0 Introduction](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#10-introduction)
 * [1.1 Audience](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#11-audience)
-* [1.2 Cloud Integrity Technology](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#12-overiew-of-intel-cloud-integrity-technology)
+* [1.2 Overiew of Cloud Integrity Technology](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#12-overiew-of-cloud-integrity-technology)
 * [1.3 System Requirements, Supported Hypervisor and Guest OS](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#13-system-requirements-supported-hypervisor-and-guest-os)
 * [2.0 Installation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#20-installation)
 * [2.1 Workflow](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#21-workflow)
-* [3.0 Cloud Integrity Technology Server Configuration ](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#30-intel-cloud-integrity-technology-server-configuration)
+* [3.0 Cloud Integrity Technology Server Configuration ](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#30-cloud-integrity-technology-server-configuration)
 * [3.1 Automated Installation Using the mtwilson.env Answer File](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#31-automated-installation-using-the-mtwilsonenv-answer-file)
 * [3.2 Trust Agent Installation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#32-trust-agent-installation)
 * [3.2.1 Trust Agent Answer File](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#321-trust-agent-answer-file)
-* [3.2.2 Installation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#40-getting-started)
+* [3.2.2 Installation](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#322-installation)
 * [4.0 Getting Started](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#40-getting-started)
 * [4.1 Portal Overview](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#41-portal-overview)
 * [4.2 Whitelist](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#42-whitelist)
@@ -41,10 +41,10 @@
 * [4.4.3 TLS Policy Management](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#443-tls-policy-management)
 * [5.0 FAQs](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#51-faqs)
 * [6.0 Troubleshooting Guide](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#60-troubleshooting-guide)
-* [7.0 Cloud Integrity Technology Uninstall Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#70-intel-cloud-integrity-technology-uninstall-guidelines)
+* [7.0 Cloud Integrity Technology Uninstall Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#70-cloud-integrity-technology-uninstall-guidelines)
 * [7.1 Components That Can Be Removed](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#71-components-that-can-be-removed)
-* [8.0 Cloud Integrity Technology Web Services Configuration Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#80-intel-cloud-integrity-technology-web-services-configuration-guidelines)
-* [8.1 Cloud Integrity Technology Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#81-intel-cloud-integrity-technology-configuration)
+* [8.0 Cloud Integrity Technology Web Services Configuration Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#80-cloud-integrity-technology-web-services-configuration-guidelines)
+* [8.1 Cloud Integrity Technology Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#81-cloud-integrity-technology-configuration)
 * [8.1.1 Database Connection](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#811-database-connection)
 * [8.1.2 Asset Tag Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#812-asset-tag-configuration)
 * [8.1.3 TLS Policy Configuration](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#813-tls-policy-configuration)
@@ -73,17 +73,17 @@
 * [13.1 TLS Policy Types](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#131-tls-policy-types)
 * [13.2 Policy Scope](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#132-policy-scope)
 * [13.3 Default Policy Selection](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#133-default-policy-selection)
-* [13.4 Cloud Integrity Technology 1.x Behavior](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#134-intel-cloud-integrity-technology-1x-behavior)
+* [13.4 Cloud Integrity Technology 1.x Behavior](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#134-cloud-integrity-technology-1x-behavior)
 * [14.0 Database Configuration for Remote Database Servers](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#140-database-configuration-for-remote-database-servers)
-* [15.0 SSL Changes from Cloud Integrity Technology 1.x to Cloud Integrity Technology 2.x](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#150-ssl-changes-from-intel-cloud-integrity-technology-1x-to-intel-cloud-integrity-technology-2x)
+* [15.0 SSL Changes from Cloud Integrity Technology 1.x to Cloud Integrity Technology 2.x](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#150-ssl-changes-from-cloud-integrity-technology-1x-to-cloud-integrity-technology-2x)
 * [16.0 High Availability Guidelines](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#160-high-availability-guidelines)
 * [16.1 Prerequisites](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#161-prerequisites)
 * [16.2 Deployment Instructions](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#162-deployment-instructions)
-* [16.3 3 Failover](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#163-failover)
+* [16.3 Failover](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#163-failover)
 * [17.0 Password and Encryption](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#170-password-and-encryption)
 * [17.1 Encrypting Configuration Files](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#171-encrypting-configuration-files)
 * [17.2 Changing the Database Password ](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#172-changing-the-database-password)
-* [19.0 Appendix](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#190-appendix)
+* [18.0 Appendix](https://github.com/opencit/opencit/wiki/Open-CIT-2.0.7---Server-Product-Guide#180-appendix)
 
 
 
@@ -1411,7 +1411,7 @@ This utility prompts for the new password, and automatically updates the databas
 Section 17.0 about encryption for details. The encryption password is only required if encryption is
 being used.
 
-##19.0 Appendix
+##18.0 Appendix
 
 #Appendix A - Installing CIT as Non-Root User Configuration
 
