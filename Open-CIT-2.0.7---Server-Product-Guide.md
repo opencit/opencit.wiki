@@ -158,7 +158,7 @@ Figure 1 shows deployment scenarios for environments consisting of ESXi, Citrix 
 #2.1 Workflow
 Figure 2 shows the high-level procedure required to configure host attestation using Cloud Integrity Technology.
 
-![Host Attestation Configuration Figure 2](https://01.org/sites/default/files/users/u26957/ocit_207_spg_2.1-figure2.jpg)
+![Host Attestation Configuration Figure 2](https://01.org/sites/default/files/users/u26957/deploymentflowdiagram_2_-_copy.jpg)
 
 **Figure 2. Host Attestation Configuration**
 
@@ -190,14 +190,14 @@ Configure which Cloud Integrity Technology components and which dependent packag
 
 |Option| Description|
 |-------------------------|--------------------------------------------------------------------------------------------------------|
-|*postgres*|\#Must include one; this determines the database server that the Cloud Integrity Technology uses.|
-|*java*|\#Installs Java if the package is not already installed; the VM images provided by Intel already have this prerequisite installed.|
-|*tomcat*|\#This determines the web server that runs the Cloud Integrity Technology services.|
-|*privacyca*|\#Installs the PrivacyCA service. This is required if Linux-based hosts using the Cloud Integrity Technology trust agent is attested in your environment, but is not required if the environment contains only ESXi or Citrix Xen hosts.|
-|*SERVICES*|\#Installs the Cloud Integrity Technology services. Recommended for the vast majority of deployments.
-|*PORTALS*|\#Installs the Cloud Integrity Technology portal user interface; this is not required for ISVs that are integrating solely with APIs, but is recommended for first deployments and for troubleshooting.|
-|*monit*|\#Installs Monit, a process monitoring utility. Monit automatically monitors and if necessary restarts Cloud Integrity Technology services.|
-|*logrotate*|\#Installs logrotate, which is required for the log rotation definition options that follow.|
+|*postgres*|Must include one; this determines the database server that the Cloud Integrity Technology uses.|
+|*java*|Installs Java if the package is not already installed; the VM images provided by Intel already have this prerequisite installed.|
+|*tomcat*|This determines the web server that runs the Cloud Integrity Technology services.|
+|*privacyca*|Installs the PrivacyCA service. This is required if Linux-based hosts using the Cloud Integrity Technology trust agent is attested in your environment, but is not required if the environment contains only ESXi or Citrix Xen hosts.|
+|*SERVICES*|Installs the Cloud Integrity Technology services. Recommended for the vast majority of deployments.
+|*PORTALS*|Installs the Cloud Integrity Technology portal user interface; this is not required for ISVs that are integrating solely with APIs, but is recommended for first deployments and for troubleshooting.|
+|*monit*|Installs Monit, a process monitoring utility. Monit automatically monitors and if necessary restarts Cloud Integrity Technology services.|
+|*logrotate*|Installs logrotate, which is required for the log rotation definition options that follow.|
 
 >**Note:** This option only configures what the Cloud Integrity Technology installer actually installs, and is separate from the actual configuration options that follow. Users can refrain from listing items in the INSTALL_PKGS section to have the Cloud Integrity Technology rely on an existing installed package. For example, if you already have Java, Tomcat and
 Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rely on existing installations of those items. The other configuration options that follow are still needed to indicate the configuration to be used. For example, designating the type of web server and database.
@@ -248,9 +248,9 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 
 #Configuration for Web Services
 
-#Tomcat Configuration
+##Tomcat Configuration
 
-#Certificate Configuration
+###Certificate Configuration
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -258,7 +258,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |`TOMCAT_SSL_CERT_CN=${MTWILSON_SERVER}`| A Common Name (CN) of the SSL certificate MUST contain the IP address or the hostname of the Cloud Integrity Technology server. Use comma-separated values for multiple CN entries (hostname, IP, etc). This needs to include the IP addresses for ALL adapters that communicate with the Cloud Integrity Technology server. Using the value of `${MTWILSON_SERVER}`, `127.0.0.1` and the IP address for the PXE network for pull asset tag provisioning (if pull provisioning is used) is recommended.|
 |`TOMCAT_REQUIRED_VERSION=7.0`| The minimum required Tomcat version. The default value is shown.|
 
-#Asset Tag Configuration
+###Asset Tag Configuration
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -273,7 +273,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |`TAG_PROVISION_XML_REQUIRED=false`| Determines whether XML encryption is required. If set to false, asset tag provisioning requests using an XML of tag selections can be used without being encrypted. If this value is set to true, only encrypted XMLs is accepted.|
 |`TAG_PROVISION_XML_PASSWORD=password`| XML encryption password. TAG_VALIDITY_SECONDS=31536000 Tag certificate validity duration. ||`TAG_ISSUER_DN="CN=mtwilson-tag-ca`| Tag issuer distinguished name.|
 
-#Miscellaneous
+###Miscellaneous
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -473,7 +473,7 @@ See Section 5.0 for details on the behavior of the Platform Configuration Regist
 MLEs are imported directly from known good hosts. This process also sets the attestation policy. When a PCR is selected while creating an MLE, the attestation policy is also being set to attest against that PCR. While specific PCR values can be overwritten by re-importing the same MLE, this policy setting can only be changed by deleting the MLE entirely and then re-creating it. Similarly, a PCR cannot be removed from an MLE simply be overwriting it with the PCR de-selected; the MLE must be deleted and re-created without the undesired PCR selected.
 
 ####4.2.1.1 Importing Whitelist MLE Values From a Trust Agent Host
-\#On the Whitelist tab, select Import from Trusted Host.
+#On the Whitelist tab, select Import from Trusted Host.
 
 ![Import Whitelist From a Trust Agent Host](https://01.org/sites/default/files/users/u26957/ocit_207_spg_4.2.1.1-whitelist.jpg)
 
@@ -484,12 +484,14 @@ MLEs are imported directly from known good hosts. This process also sets the att
 
 4. Enter the IP address or DNS name of the host to be added to the Whitelist.
 5. Enter **Port # 1443**.
-6. Select whether or not to register this host after the Whitelist MLE values are imported.7. Select whether or not to overwrite an existing MLE for the same BIOS version or OS/hypervisor combination. Refer to Section 5.0 for details on MLE management.
-8. Select an existing shared TLS policy, or create a new host-specific TLS policy for use with this host (refer to TLS Policy Overview for details).
+6. Select an existing shared TLS policy, or create a new host-specific TLS policy for use with this host (refer to TLS Policy Overview for details).
+7. Select whether or not to register this host after the Whitelist MLE values are imported.
+8. Select whether or not to overwrite an existing MLE for the same BIOS version or OS/hypervisor combination. Refer to Section 5.0 for details on MLE management.
+
 9. Click **Import White List** to import the MLE values from the designated host.
 
 ####4.2.1.2 Importing Whitelist MLE Values From a Citrix Xen Host
-\#On the Whitelist tab, select **Import from Trusted Host**.
+#On the Whitelist tab, select **Import from Trusted Host**.
 
 ![Import Whitelist Citrix XenServer](https://01.org/sites/default/files/users/u26957/ocit_207_spg_4.2.1.2-whitelist.jpg)
 
@@ -501,14 +503,14 @@ MLEs are imported directly from known good hosts. This process also sets the att
 6. Enter **Port # 443**.
 7. Enter **username**.
 8. Enter **password**.
-9. Select whether or not to register this host after the Whitelist MLE values are imported.
-10. Select whether or not to overwrite an existing MLE for the same BIOS version or OS/hypervisor combination. Rrefer to Section 5.0 for details on MLE management.
-11. Select an existing shared TLS policy, or create a new host-specific TLS policy for use with this host (refer to the TLS Policy Overview for details).
+9. Select an existing shared TLS policy, or create a new host-specific TLS policy for use with this host (refer to the TLS Policy Overview for details).
+10. Select whether or not to register this host after the Whitelist MLE values are imported.
+11. Select whether or not to overwrite an existing MLE for the same BIOS version or OS/hypervisor combination. Rrefer to Section 5.0 for details on MLE management.
 12. Click **Import White List** to import the MLE values from the designated host.
 
 ####4.2.1.3 Importing Whitelist MLEs From an ESXi Host
 
-\#On the Whitelist tab, select **Import from Trusted Host**.
+#On the Whitelist tab, select **Import from Trusted Host**.
 
 ![Import Whitelist from an ESXi Host](https://01.org/sites/default/files/users/u26957/ocit_207_spg_4.2.1.3-whitelist.jpg)
 
@@ -519,16 +521,16 @@ MLEs are imported directly from known good hosts. This process also sets the att
 
 4. Enter the IP address or host name of the vCenter server.
 5. Enter the login ID and password for an account with administrator rights to the vCenter.
-6. Select whether or not to register this host after the Whitelist MLE values are imported.
-7. Select whether or not to overwrite an existing MLE for the same BIOS version or OS/hypervisor combination. Refer to Section 5.0 for details on MLE management.
-8. Select an existing shared TLS policy, or create a new host-specific TLS policy for use with this host (refer to the TLS Policy Overview for details).
+6. Select an existing shared TLS policy, or create a new host-specific TLS policy for use with this host (refer to the TLS Policy Overview for details).
+7. Select whether or not to register this host after the Whitelist MLE values are imported.
+8. Select whether or not to overwrite an existing MLE for the same BIOS version or OS/hypervisor combination. Refer to Section 5.0 for details on MLE management.
 9. Click Import Whitelist to import the MLE values from the designated host.
 
 ###4.2.2 Edit/View MLE
 
 This tool enables specific MLEs to be managed and deleted.
 
-\#On the Whitelist tab, select **Edit MLE**.
+#On the Whitelist tab, select **Edit MLE**.
 
 The default view shows all MLEs (both BIOS and VMM) currently in the Cloud Integrity Technology Attestation Server database. To view the details for a specific MLE, click the Edit hyperlink.
 
@@ -541,7 +543,7 @@ The Manifest List section enables each of the PCR values stored in the MLE to be
 
 ###4.2.3 Edit OS
 
-\#On the Whitelist tab, select **Edit OS**.
+#On the Whitelist tab, select **Edit OS**.
 
 OS records are created automatically when MLEs are imported.
 
@@ -550,7 +552,7 @@ OS records are created automatically when MLEs are imported.
 Editing an OS only allows the Description field to be populated or changed. An OS can only be deleted if no MLEs are currently configured to use the OS.
 ###4.2.4 Edit OEM
 
-\#On the Whitelist tab, select **Edit OEM**.
+#On the Whitelist tab, select **Edit OEM**.
 
 OEM records are created automatically when MLEs are imported.
 
@@ -591,7 +593,7 @@ An appropriate BIOS and VMM MLE must exist for each host prior to registration. 
 A shared TLS policy must be selected for use with all hosts listed. To register hosts with host-specific TLS policies, the individual host registration function (Host Management > Add Host) must be used. Refer to the TLS Policy Overview for additional details on TLS policies.
 ####4.3.1.1 Registering Hosts Using a Flat File
 
-\#On the Host Management tab, select **Import…**
+#On the Host Management tab, select **Import…**
 
 1. Open a text file and enter the host information in the format previously described.
 2. The Flat File option is selected by default. Click **Browse** and then go to the location of the text file created in the previous step.
@@ -606,7 +608,7 @@ A shared TLS policy must be selected for use with all hosts listed. To register 
 >**Note:** For each host, there is a drop-down selection for the BIOS and VMM MLEs to be used for this specific host (OEM, Global, or Host). The selected MLE is used for attesting the host. Make the selection most appropriate for your datacenter. Generally, Intel recommends using the OEM MLE type under most circumstances for both BIOS and VMM MLEs. Details on Whitelist MLE management can be found in Section 5.0.
 
 ####4.3.1.2 Registering ESXi Hosts by Cluster
-\#On the Host Management tab, select **Import…**
+#On the Host Management tab, select **Import…**
 
 1. Select **VMware Cluster** from the drop-down box.
 2. Enter the IP address or DNS name of the vCenter server and login credentials for an account with administrator rights in vCenter server.
@@ -624,7 +626,7 @@ A shared TLS policy must be selected for use with all hosts listed. To register 
 
 The Add Host tool enables hosts to be registered individually, and enables more detailed control over the MLEs used for attestation. Because the Import tool automatically detects the BIOS and OS-VMM versions, the manual registration tool enables any BIOS and VMM MLE (within limits such as attempting to register a vCenter host using a trust agent VMM MLE does not work because the vCenter connection details are missing) to be used to attest the host. Be aware that selecting a mis-matched MLE results in the host appearing as untrusted when attested. Intel generally advises using the automated Import tool for host registration.
 
-\#On the Host Management tab, select **Add Host**.
+#On the Host Management tab, select **Add Host**.
 
 1. Enter the hostname or IP address for the host to be registered.
 2. Select the **OEM Vendor** from the drop-down box list.
@@ -638,7 +640,7 @@ The Add Host tool enables hosts to be registered individually, and enables more 
 
 ###4.3.3 Trust DashBoard
 
-\#on the Trust tab, select **Dashboard**.
+#on the Trust tab, select **Dashboard**.
 
 The Trust Dashboard displays and refreshes the trust attestation of all hosts registered to the Cloud Integrity Technology.
 
@@ -687,7 +689,7 @@ Refer to the Cloud Integrity Technology Asset Tag Provisioning Guide for full de
 
 ####4.3.3.4 Bulk Trust Refresh
 
-\#On the Trust tab, select **Bulk Refresh**.
+#On the Trust tab, select **Bulk Refresh**.
 
 The Bulk Trust Refresh tool enables the trust attestation of multiple hosts to be refreshed concurrently (as opposed to individually clicking **Refresh** for each host on the main page). By default, all registered hosts are selected. Select the hosts that require an update and then click **Update Trust Status**.
 
@@ -696,7 +698,7 @@ The Bulk Trust Refresh tool enables the trust attestation of multiple hosts to b
 
 ####4.3.3.5 Reports
 
-\#On the Trust tab, select **Reports**.
+#On the Trust tab, select **Reports**.
 
 This tool enables the retrieval of reports detailing the creation date, MLE information, trust status, and the date of the last trust status refresh. Select the hosts to be reported and then click **Get Report**.
 
@@ -750,7 +752,7 @@ A description of the various roles and the procedure for creating new users foll
 
 ###4.4.2 View Certificates
 
-\#On the Administration tab, select **View Certificates**.
+#On the Administration tab, select **View Certificates**.
 
 The View Certificates tool enables the various certificates used by the Cloud Integrity Technology Attestation Server (including the PrivacyCA certificate, the TLS certificate, and the SAML certificate) to be downloaded.
 Intel recommends backing up these certificates after installation. The default location for these certificates is the /etc/intel/clpudsecurity folder.
@@ -759,7 +761,7 @@ Intel recommends backing up these certificates after installation. The default l
 
 ###4.4.3 TLS Policy Management
 
-\#On the Administration tab, select **TLS Policy Management**.
+#On the Administration tab, select **TLS Policy Management**.
 
 The TLS Policy Management page enables user to create, modify, and delete Shared-scope TLS policies. A TLS policy represents an authorized TLS certificate to which the Attestation Server will connect. Different TLS Policy types include raw certificate and certificate hash models, and can be applied to individual hosts or shared across many hosts. Information from the TLS certificate(s) of any host(s) to which the Attestation Server will connect will need to be added using the TLS Policy Management interface; the specific TLS policy to be used for a given host connection can be selected during host registration.
 
@@ -1059,7 +1061,7 @@ These settings are used by the attestation service to verify Attestation Identif
 
 `saml.keystore.file=/etc/intel/cloudsecurity/ SAML.jks`
 
-\#The path to the SAML keystore in .jks format.
+#The path to the SAML keystore in .jks format.
 
 
 	saml.keystore.password=changeit Password to the SAML keystore.
@@ -1124,7 +1126,7 @@ For Postgres  edit `/etc/postgresql/9.3/main/pg_hba.conf` file and add the follo
 
 Using a remote Postgres database also requires modifying the `postgresql.conf` file (in the same folder as `pg_hba.conf`) to include the Cloud Integrity Technology server in the listen_addresses setting, which is commented out by default.
 
-\# - Connection Settings - listen addresses =` ‘*’`
+# - Connection Settings - listen addresses =` ‘*’`
 
 Setting this value to * enables connections from all addresses. This can be restricted to only the Cloud Integrity Technology server(s), or to a specific IP range that includes the Cloud Integrity Technology server(s).
 
