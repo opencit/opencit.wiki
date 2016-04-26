@@ -31,7 +31,7 @@
 
 To install the trust agent, follow these steps:
 
-1. Copy the trust agent installer `mtwilson-trustagent-installer-1.2.3-SNAPSHOT.bin` to the target host
+1. Copy the trust agent installer `opencit/installers/TrustAgentLinuxInstaller/target/mtwilson-trustagent-installer-2.0.7.bin` to the target host
 2. Create a file trustagent.env containing your preferred settings and place it in your home directory (for example /root/trustagent.env). The available settings are described in the Configuration section of this document. You can automatically generate a minimum trustagent.env file from Mt Wilson by browsing to `/mtwilson/v2/util/trustagent-env-file.html` on your Mt Wilson server and entering your admin username and password. Example content of trustagent.env:
 
     MTWILSON_API_URL=https://10.1.71.56:8443/mtwilson/v2
