@@ -122,9 +122,8 @@ Bare metal OS or Guest OS if you plan on installing/running it as a VM:
 
 | Hypervisor            | Version           | 
 | ------------- |:-------------| 
-|Qemy-KVM      | 0.12 |
+|Qemu-KVM      | 0.12 |
 | VMWare ESXi      | 5.0 and up      | 
-| zebra stripes | are neat      | 
 
 **Recommended Virtual Machine Hardware**
 
@@ -491,7 +490,7 @@ MLEs are imported directly from known good hosts. This process also sets the att
 9. Click **Import White List** to import the MLE values from the designated host.
 
 ####4.2.1.2 Importing Whitelist MLE Values From a Citrix Xen Host
-#On the Whitelist tab, select **Import from Trusted Host**.
+On the Whitelist tab, select Import from Trusted Host.
 
 ![Import Whitelist Citrix XenServer](https://01.org/sites/default/files/users/u26957/ocit_207_spg_4.2.1.2-whitelist.jpg)
 
@@ -510,7 +509,7 @@ MLEs are imported directly from known good hosts. This process also sets the att
 
 ####4.2.1.3 Importing Whitelist MLEs From an ESXi Host
 
-#On the Whitelist tab, select **Import from Trusted Host**.
+On the Whitelist tab, select Import from Trusted Host.
 
 ![Import Whitelist from an ESXi Host](https://01.org/sites/default/files/users/u26957/ocit_207_spg_4.2.1.3-whitelist.jpg)
 
@@ -530,7 +529,7 @@ MLEs are imported directly from known good hosts. This process also sets the att
 
 This tool enables specific MLEs to be managed and deleted.
 
-#On the Whitelist tab, select **Edit MLE**.
+On the Whitelist tab, select Edit MLE.
 
 The default view shows all MLEs (both BIOS and VMM) currently in the Cloud Integrity Technology Attestation Server database. To view the details for a specific MLE, click the Edit hyperlink.
 
@@ -543,7 +542,7 @@ The Manifest List section enables each of the PCR values stored in the MLE to be
 
 ###4.2.3 Edit OS
 
-#On the Whitelist tab, select **Edit OS**.
+On the Whitelist tab, select Edit OS.
 
 OS records are created automatically when MLEs are imported.
 
@@ -552,7 +551,7 @@ OS records are created automatically when MLEs are imported.
 Editing an OS only allows the Description field to be populated or changed. An OS can only be deleted if no MLEs are currently configured to use the OS.
 ###4.2.4 Edit OEM
 
-#On the Whitelist tab, select **Edit OEM**.
+On the Whitelist tab, select Edit OEM.
 
 OEM records are created automatically when MLEs are imported.
 
@@ -593,7 +592,7 @@ An appropriate BIOS and VMM MLE must exist for each host prior to registration. 
 A shared TLS policy must be selected for use with all hosts listed. To register hosts with host-specific TLS policies, the individual host registration function (Host Management > Add Host) must be used. Refer to the TLS Policy Overview for additional details on TLS policies.
 ####4.3.1.1 Registering Hosts Using a Flat File
 
-#On the Host Management tab, select **Import…**
+On the Host Management tab, select Import…
 
 1. Open a text file and enter the host information in the format previously described.
 2. The Flat File option is selected by default. Click **Browse** and then go to the location of the text file created in the previous step.
@@ -608,7 +607,7 @@ A shared TLS policy must be selected for use with all hosts listed. To register 
 >**Note:** For each host, there is a drop-down selection for the BIOS and VMM MLEs to be used for this specific host (OEM, Global, or Host). The selected MLE is used for attesting the host. Make the selection most appropriate for your datacenter. Generally, Intel recommends using the OEM MLE type under most circumstances for both BIOS and VMM MLEs. Details on Whitelist MLE management can be found in Section 5.0.
 
 ####4.3.1.2 Registering ESXi Hosts by Cluster
-#On the Host Management tab, select **Import…**
+On the Host Management tab, select Import…
 
 1. Select **VMware Cluster** from the drop-down box.
 2. Enter the IP address or DNS name of the vCenter server and login credentials for an account with administrator rights in vCenter server.
@@ -626,7 +625,7 @@ A shared TLS policy must be selected for use with all hosts listed. To register 
 
 The Add Host tool enables hosts to be registered individually, and enables more detailed control over the MLEs used for attestation. Because the Import tool automatically detects the BIOS and OS-VMM versions, the manual registration tool enables any BIOS and VMM MLE (within limits such as attempting to register a vCenter host using a trust agent VMM MLE does not work because the vCenter connection details are missing) to be used to attest the host. Be aware that selecting a mis-matched MLE results in the host appearing as untrusted when attested. Intel generally advises using the automated Import tool for host registration.
 
-#On the Host Management tab, select **Add Host**.
+On the Host Management tab, select Add Host.
 
 1. Enter the hostname or IP address for the host to be registered.
 2. Select the **OEM Vendor** from the drop-down box list.
@@ -640,7 +639,7 @@ The Add Host tool enables hosts to be registered individually, and enables more 
 
 ###4.3.3 Trust DashBoard
 
-#on the Trust tab, select **Dashboard**.
+On the Trust tab, select Dashboard.
 
 The Trust Dashboard displays and refreshes the trust attestation of all hosts registered to the Cloud Integrity Technology.
 
@@ -689,7 +688,7 @@ Refer to the Cloud Integrity Technology Asset Tag Provisioning Guide for full de
 
 ####4.3.3.4 Bulk Trust Refresh
 
-#On the Trust tab, select **Bulk Refresh**.
+On the Trust tab, select Bulk Refresh.
 
 The Bulk Trust Refresh tool enables the trust attestation of multiple hosts to be refreshed concurrently (as opposed to individually clicking **Refresh** for each host on the main page). By default, all registered hosts are selected. Select the hosts that require an update and then click **Update Trust Status**.
 
@@ -698,7 +697,7 @@ The Bulk Trust Refresh tool enables the trust attestation of multiple hosts to b
 
 ####4.3.3.5 Reports
 
-#On the Trust tab, select **Reports**.
+On the Trust tab, select Reports.
 
 This tool enables the retrieval of reports detailing the creation date, MLE information, trust status, and the date of the last trust status refresh. Select the hosts to be reported and then click **Get Report**.
 
@@ -752,7 +751,7 @@ A description of the various roles and the procedure for creating new users foll
 
 ###4.4.2 View Certificates
 
-#On the Administration tab, select **View Certificates**.
+On the Administration tab, select View Certificates.
 
 The View Certificates tool enables the various certificates used by the Cloud Integrity Technology Attestation Server (including the PrivacyCA certificate, the TLS certificate, and the SAML certificate) to be downloaded.
 Intel recommends backing up these certificates after installation. The default location for these certificates is the /etc/intel/clpudsecurity folder.
@@ -761,7 +760,7 @@ Intel recommends backing up these certificates after installation. The default l
 
 ###4.4.3 TLS Policy Management
 
-#On the Administration tab, select **TLS Policy Management**.
+On the Administration tab, select TLS Policy Management.
 
 The TLS Policy Management page enables user to create, modify, and delete Shared-scope TLS policies. A TLS policy represents an authorized TLS certificate to which the Attestation Server will connect. Different TLS Policy types include raw certificate and certificate hash models, and can be applied to individual hosts or shared across many hosts. Information from the TLS certificate(s) of any host(s) to which the Attestation Server will connect will need to be added using the TLS Policy Management interface; the specific TLS policy to be used for a given host connection can be selected during host registration.
 
@@ -1061,7 +1060,7 @@ These settings are used by the attestation service to verify Attestation Identif
 
 `saml.keystore.file=/etc/intel/cloudsecurity/ SAML.jks`
 
-#The path to the SAML keystore in .jks format.
+The path to the SAML keystore in .jks format.
 
 
 	saml.keystore.password=changeit Password to the SAML keystore.
@@ -1126,7 +1125,8 @@ For Postgres  edit `/etc/postgresql/9.3/main/pg_hba.conf` file and add the follo
 
 Using a remote Postgres database also requires modifying the `postgresql.conf` file (in the same folder as `pg_hba.conf`) to include the Cloud Integrity Technology server in the listen_addresses setting, which is commented out by default.
 
-# - Connection Settings - listen addresses =` ‘*’`
+		#Connection Settings
+		listen addresses =` ‘*’`
 
 Setting this value to * enables connections from all addresses. This can be restricted to only the Cloud Integrity Technology server(s), or to a specific IP range that includes the Cloud Integrity Technology server(s).
 
@@ -1237,13 +1237,13 @@ Following is an example of `shiro.ini` as configured in Cloud Integrity Technolo
 |OEM|Model|
 |---|---|
 |DELL*|R720 - R710|
-|CISCO* UCS | B200M31 - C220M3 - C240 M3 - 51081|
-|HP*|BL460C G81 - DL380 G7|
+|CISCO* UCS | B200M3 [1] - C220M3 - C240 M3 - 5108 [1]|
+|HP*|BL460C G8 [1] - DL380 G7|
 |Intel EPSD|S2600GZ - S5520UR|
 |IBM*|X3650M4|
 |Super Micro*| X9DRD-iF|
 
-1. Blade server.
+[1] Blade server.
 
 ##11.0 Whitelisting Guidelines
 
@@ -1323,11 +1323,13 @@ INSECURE turned off all TLS certificate validation entirely (all connections wer
 To configure Cloud Integrity Technology 2.x to use the same TLS policy behavior as was used in Cloud Integrity Technology 1.x, configure the mtwilson.properties file with the following settings:
 
 `mtwilson.tls.policy.allow=TRUST_FIRST_CERTIFICATE `
+
 `mtwilson.default.tls.policy.id=TRUST_FIRST_CERTIFICATE`
 
 This can be done automatically during installation by setting the following variables in mtwilson.env:
 
 `export MTW_TLS_POLICY_ALLOW= TRUST_FIRST_CERTIFICATE `
+
 `export MTW_DEFAULT_TLS_POLICY_ID=TRUST_FIRST_CERTIFICATE`
 
 ##14.0 Database Configuration for Remote Database Servers
@@ -1420,7 +1422,7 @@ session has timed out. Once they log in again, Cloud Integrity Technology begins
 
 
 ##17.0 Password and Encryption
-##17.1 Encrypting Configuration Files
+###17.1 Encrypting Configuration Files
 
 This optional step enables the various configuration files used by the Cloud Integrity Technology to be encrypted. Visibility of these files is restricted to the root user by default, so this step is an additional, optional layer of security.
 
@@ -1478,7 +1480,7 @@ Or, when the default MTWILSON_PASSWORD is empty, users see:
 	A password is required to unlock the Mt Wilson Encrypted Configuration File. Password:
 	
 
-##17.2 Changing the Database Password
+###17.2 Changing the Database Password
 
 Cloud Integrity Technology includes a command-line utility to automatically change the database password and update all related Cloud Integrity Technology properties files. The command is:
 
@@ -1490,7 +1492,7 @@ being used.
 
 ##18.0 Appendix
 
-#Appendix A - Installing CIT as Non-Root User Configuration
+###Appendix A - Installing CIT as Non-Root User Configuration
 
 The following variables must be defined in order to install mtwilson as root or later run mtwilson as non-root:
 
@@ -1500,8 +1502,8 @@ The following variables must be defined in order to install mtwilson as root or 
 
 >**Note:** mtwilson upgrade from previous 2.x versions is currently not supported.
 
-##Actions to take as root before installation
-###Install required packages
+###Actions to take as root before installation
+####Install required packages
 
 **RedHat and Fedora**
 
@@ -1520,7 +1522,7 @@ Use apt-get Postgres:
 Optional Packages:
 `logrotate monit`
 
-###Disable monit temporarily
+####Disable monit temporarily
 
 _This step is only necessary if Monit is already installed and monitoring mtwilson_
 
@@ -1541,14 +1543,14 @@ The following commands create a home directory and user for the mtwilson user. T
 	chown -R $MTWILSON_USERNAME:$MTWILSON_USERNAME $MTWILSON_HOME
 
 
-###Create Additional Directories and Set Permissions
+####Create Additional Directories and Set Permissions
 
 The following commands create additional required directories and set the required permissions so that the mtwilson user can properly access.
 
 	mkdir -p /opt/intel /opt/mtwilson /var/opt/intel /usr/local/share/mtwilson /etc/intel/cloudsecurity
 	chown -R $MTWILSON_USERNAME:$MTWILSON_USERNAME /opt/intel /opt/mtwilson /var/opt/intel /usr/local/share/mtwilson /etc/intel
 
-###Postgresql Configuration
+####Postgresql Configuration
 
 Define variables (default values provided here):
 
@@ -1569,10 +1571,10 @@ Create the mtwilson user for postgresql:
 	sudo -u postgres psql postgres -c "CREATE USER $POSTGRES_USERNAME WITH PASSWORD '$POSTGRES_PASSWORD';"
 
 
-###Configure firewall
+####Configure firewall
 Ensure the system firewall has port 8443 open for the mtwilson tomcat webserver
 
-###Configure authbind
+####Configure authbind
 
 This step is only necessary if Mt Wilson will be configured to use privileged ports such as 80 and 443; the default tomcat webserver port 8443 is non-privileged and does not require use of authbind.
 
@@ -1583,7 +1585,7 @@ The following commands allow mtwilson to listen on port 443:
 	chown $MTWILSON_USERNAME /etc/authbind/byport/443
 	chmod 500 /etc/authbind/byport/443
 
-###Run Mt Wilson Installer as non-root
+####Run Mt Wilson Installer as non-root
 
 First copy the mtwilson.env file into `$MTWILSON_HOME`(created earlier):
 
@@ -1602,12 +1604,12 @@ Switch to the mtwilson user and run the installer:
 	su - $MTWILSON_USERNAME	
 	./mtwilson-server-2.0.7-jdk_glassfish_monit.bin
 
-###Running Mt Wilson as non-root
+####Running Mt Wilson as non-root
 
 	export PATH=$MTWILSON_HOME/bin:$PATH
 	mtwilson start
 
-##Actions to take as root after installation
+###Actions to take as root after installation
 
 ###Locking Mt Wilson account
 
@@ -1615,12 +1617,12 @@ If you set up mtwilson to launch automatically as non-root on every reboot, or h
 
 `usermod --lock $MTWILSON_USERNAME --shell /bin/false`
 
-###Register Mt Wilson startup script (as root)
+####Register Mt Wilson startup script (as root)
 
 `ln -s $MTWILSON_HOME/bin/mtwilson /etc/init.d/mtwilson`
 
-###RedHat
+####RedHat
 `chkconfig --add mtwilson`
 
-###Ubuntu
+####Ubuntu
 `update-rc.d mtwilson defaults`
