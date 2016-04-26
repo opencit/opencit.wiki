@@ -20,6 +20,7 @@ In order to install the packages described above execute the following commands:
 
 Also you will need to download the following packages to your host:
 
+-  [tpm-patched-tools (github repo)](https://github.com/opencit/opencit-contrib)
 -  [trousers_0.3.13-3_amd64.deb](https://launchpad.net/ubuntu/+source/trousers/0.3.13-3/+build/6538781/+files/trousers_0.3.13-3_amd64.deb)
 -  [libtspi1\_0.3.13-3_amd64.deb](https://launchpad.net/ubuntu/+source/trousers/0.3.13-3/+build/6538781/+files/libtspi1_0.3.13-3_amd64.deb)
 -  [libtspi-dev\_0.3.13-3_amd64.deb](	https://launchpad.net/ubuntu/+source/trousers/0.3.13-3/+build/6538781/+files/libtspi-dev_0.3.13-3_amd64.deb)
