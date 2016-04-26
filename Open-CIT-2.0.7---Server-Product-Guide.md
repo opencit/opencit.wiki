@@ -92,7 +92,7 @@
 
 The Cloud Integrity Technology provides visibility into the cloud datacenter, leveraging Intel processors with Intel® Trusted Execution Technology (Intel® TXT) to establish a root of trust and enable hardware-/hypervisor-layer trust and asset tag compliance management.
 
-#1.1 Audience
+##1.1 Audience
 This document is intended to provide guidance for installing Cloud Integrity Technology on an Ubuntu* Virtual Machine (VM) and is intended for technical personnel who are proficient in the following:
 
 - One or more of the following hypervisors and their corresponding management stacks:
@@ -102,12 +102,12 @@ This document is intended to provide guidance for installing Cloud Integrity Tec
 - Basic networking
 - Ubuntu 12.04 LTS
 
-#1.2 Overiew of Cloud Integrity Technology
+##1.2 Overiew of Cloud Integrity Technology
 
 Cloud Integrity Technology leverages Intel® TXT to provide a root of trust in the datacenter, enabling software-controlled visibility and policy enforcement of hardware-secured asset tags and launch-time measurements of the BIOS, Operating System (OS), and hypervisor. The trust and asset tag attestation information can then be used to provide workload verification, remediation, reporting, and compliance in both public and private cloud environments.
 
 
-#1.3 System Requirements, Supported Hypervisor and Guest OS
+##1.3 System Requirements, Supported Hypervisor and Guest OS
 
 Cloud Integrity Technology Attestation Server can be run as a VM or as a baremetal server. It supports the following hypervisors and operating systems below:
 
@@ -154,7 +154,7 @@ Figure 1 shows deployment scenarios for environments consisting of ESXi, Citrix 
 
 **Figure 1. Deployment Topology**
 
-#2.1 Workflow
+##2.1 Workflow
 Figure 2 shows the high-level procedure required to configure host attestation using Cloud Integrity Technology.
 
 ![Host Attestation Configuration Figure 2](https://01.org/sites/default/files/users/u26957/deploymentflowdiagram_2_-_copy.jpg)
@@ -201,7 +201,8 @@ Configure which Cloud Integrity Technology components and which dependent packag
 >**Note:** This option only configures what the Cloud Integrity Technology installer actually installs, and is separate from the actual configuration options that follow. Users can refrain from listing items in the INSTALL_PKGS section to have the Cloud Integrity Technology rely on an existing installed package. For example, if you already have Java, Tomcat and
 Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rely on existing installations of those items. The other configuration options that follow are still needed to indicate the configuration to be used. For example, designating the type of web server and database.
 
-#Mandatory Configuration Elements
+
+####Mandatory Configuration Elements
 
 
 |Option                                         |Description|
@@ -216,14 +217,14 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |`MTWILSON_API_BASEURL=<MtWilsonBaseURL>` | The BaseURL for Cloud Integrity Technology v1 APIs. This value should be set to `https://${MTWILSON_SERVER}:<PORT>/mtwilson/v1;` replace `<PORT>` with the port for the webserver that is used (8443 for Tomcat).|
 |`MTWILSON_TAG_HTML5_DIR=<path>` | This is the path to the asset tag HTML5 information. Valid values include `/usr/share/apache-tomcat- 7.0.34/webapps/mtwilson-portal/tag` for Tomcat deployments. This path can change if the web service has been installed in a directory other than the path used by default in the Cloud Integrity Technology installer.|
 
-#Owner Account Configuration
+####Owner Account Configuration
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
 |`MTWILSON_OWNER=root` |Sets the user that owns the Cloud Integrity Technology installation (root by default). This user is created if it does not already exist.|
 |`MTWILSON_OWNER_PASSWORD=P@ssw0rd` |Sets the password for the Cloud Integrity Technology owner user previously specified if it does not already exist. Not used if the user already exists (does not change existing passwords).|
 
-#Database Configuration
+####Database Configuration
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -233,7 +234,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |`DATABASE_USERNAME=root`| The user name for the Cloud Integrity Technology database. The default is shown.|
 |`DATABASE_PASSWORD=password`| The password for the Cloud Integrity Technology database. The default is shown|
 
-#Config for Postgres (can be omitted if Postgres is be used)
+####Config for Postgres (can be omitted if Postgres is be used)
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -245,11 +246,9 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |`POSTGRES_PASSWORD=${DATABASE_PASSWORD}`| The password for the Cloud Integrity Technology database. This should not be changed, as it`s set by the DATABASE_PASSWORD variable|
 |`ADD_POSTGRESQL_REPO=yes`| Required to download and install Postgresql 9.3. Unnecessary if Postgresql 9.3 has already been downloaded.|
 
-#Configuration for Web Services
+###Configuration for Web Services (Tomcat)
 
-##Tomcat Configuration
-
-###Certificate Configuration
+####Certificate Configuration
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -257,7 +256,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |`TOMCAT_SSL_CERT_CN=${MTWILSON_SERVER}`| A Common Name (CN) of the SSL certificate MUST contain the IP address or the hostname of the Cloud Integrity Technology server. Use comma-separated values for multiple CN entries (hostname, IP, etc). This needs to include the IP addresses for ALL adapters that communicate with the Cloud Integrity Technology server. Using the value of `${MTWILSON_SERVER}`, `127.0.0.1` and the IP address for the PXE network for pull asset tag provisioning (if pull provisioning is used) is recommended.|
 |`TOMCAT_REQUIRED_VERSION=7.0`| The minimum required Tomcat version. The default value is shown.|
 
-###Asset Tag Configuration
+####Asset Tag Configuration
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -272,7 +271,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 |`TAG_PROVISION_XML_REQUIRED=false`| Determines whether XML encryption is required. If set to false, asset tag provisioning requests using an XML of tag selections can be used without being encrypted. If this value is set to true, only encrypted XMLs is accepted.|
 |`TAG_PROVISION_XML_PASSWORD=password`| XML encryption password. TAG_VALIDITY_SECONDS=31536000 Tag certificate validity duration. ||`TAG_ISSUER_DN="CN=mtwilson-tag-ca`| Tag issuer distinguished name.|
 
-###Miscellaneous
+####Miscellaneous
 
 |Option                                         |Description|
 |-----------------------------------------------|---|
@@ -292,7 +291,7 @@ Postgres installed, you can use INSTALL\_PKGS="privacyca SERVICES to have it rel
 
 >**Note:** Refer Appendix A section to install CIT as Non-root User.
 
-#3.1 Automated Installation Using the mtwilson.env Answer File
+##3.1 Automated Installation Using the mtwilson.env Answer File
 
 - To automate the installation, create a mtwilson.env file with the following content:
 
@@ -472,7 +471,7 @@ See Section 5.0 for details on the behavior of the Platform Configuration Regist
 MLEs are imported directly from known good hosts. This process also sets the attestation policy. When a PCR is selected while creating an MLE, the attestation policy is also being set to attest against that PCR. While specific PCR values can be overwritten by re-importing the same MLE, this policy setting can only be changed by deleting the MLE entirely and then re-creating it. Similarly, a PCR cannot be removed from an MLE simply be overwriting it with the PCR de-selected; the MLE must be deleted and re-created without the undesired PCR selected.
 
 ####4.2.1.1 Importing Whitelist MLE Values From a Trust Agent Host
-#On the Whitelist tab, select Import from Trusted Host.
+On the Whitelist tab, select Import from Trusted Host.
 
 ![Import Whitelist From a Trust Agent Host](https://01.org/sites/default/files/users/u26957/ocit_207_spg_4.2.1.1-whitelist.jpg)
 
