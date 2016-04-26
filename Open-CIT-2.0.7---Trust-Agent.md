@@ -34,13 +34,10 @@ To install the trust agent, follow these steps:
 1. Copy the trust agent installer `opencit/installers/TrustAgentLinuxInstaller/target/mtwilson-trustagent-installer-2.0.7.bin` to the target host
 2. Create a file trustagent.env containing your preferred settings and place it in your home directory (for example /root/trustagent.env). The available settings are described in the Configuration section of this document. You can automatically generate a minimum trustagent.env file from Mt Wilson by browsing to `/mtwilson/v2/util/trustagent-env-file.html` on your Mt Wilson server and entering your admin username and password. Example content of trustagent.env:
 
-    MTWILSON_API_URL=https://10.1.71.56:8443/mtwilson/v2
-
-    MTWILSON_API_USERNAME=admin
-
-    MTWILSON_API_PASSWORD=94i3kPN7bObnJ5Qo
-
-    MTWILSON_TLS_CERT_SHA1=eeb9d481bd779b9a6dfcf65a5ee9b2f889906e02
+		MTWILSON_API_URL=https://10.1.71.56:8443/mtwilson/v2
+		MTWILSON_API_USERNAME=admin
+		MTWILSON_API_PASSWORD=94i3kPN7bObnJ5Qo
+		MTWILSON_TLS_CERT_SHA1=eeb9d481bd779b9a6dfcf65a5ee9b2f889906e02
 
 3. Run the trust agent installer
 4. You can stop and restart the trust agent using the following commands:
@@ -56,7 +53,10 @@ To install the trust agent, follow these steps:
 ##**Dependencies**
 In addition to the source projects, the trust agent depends on the following artifacts which may not be included with the installer:
 
-* TPMModule
+**Hardware:**
+* TPM 1.2 Module
+
+**Packages (install through package manager yum/apt-get):**
 * trousers
 * [tpm-tools patched](https://github.com/opencit/opencit-contrib)
 * tpm-quote-tools
@@ -154,7 +154,7 @@ Trust Agent setup is the process of configuring the Trust Agent and authorizing 
 
 The Trust Agent 2.0 application default installation paths are:
 
-Table 1 Default installation paths for Trust Agent
+**Table 1 Default installation paths for Trust Agent**
 
  ![Table 1 Default installation paths for Trust Agent](https://01.org/sites/default/files/users/u26957/ocit_207_ta_table1.png)
 
@@ -344,7 +344,7 @@ The following authorization header is sent by Mt Wilson to access the trust agen
 
 ##**Restricting Access by IP Address or Hostname**
 
-To restrict access to a set of addresses or hostnames, edit /opt/trustagent/configuration/shiro.ini and ensure the following lines are presen[https://mtwilson.server.com/mtwilson/v2/util/trustagent-env-file.html](https://mtwilson.server.com/mtwilson/v2/util/trustagent-env-file.html)t:
+To restrict access to a set of addresses or hostnames, edit /opt/trustagent/configuration/shiro.ini and ensure the following lines are present:
 
     [main]
     hostFilter=com.intel.mtwilson.shiro.authz.HostFilter
