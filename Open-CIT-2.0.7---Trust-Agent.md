@@ -58,7 +58,7 @@ In addition to the source projects, the trust agent depends on the following art
 
 * TPMModule
 * trousers
-* tpm-tools
+* [tpm-tools patched](https://github.com/opencit/opencit-contrib)
 * tpm-quote-tools
 * openssl
 
