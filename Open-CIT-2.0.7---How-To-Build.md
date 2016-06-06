@@ -96,6 +96,7 @@ You run ant to build each project
     cd /root/opencit-util
     ant
     cd /root/opencit
+    ant
 
 Make sure all 3 builds are successful. 
 
