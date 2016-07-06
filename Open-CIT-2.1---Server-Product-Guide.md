@@ -1,5 +1,6 @@
- # 1.0	Introduction #
- Cloud Integrity Technology 2.1 ( CIT) provides visibility into the cloud data center, leveraging Intel processors with  Trusted Execution Technology ( TXT) to establish a root of trust and enable hardware/hypervisor-layer trust and asset tag compliance management.
+# 1.0	Introduction #
+
+Cloud Integrity Technology 2.1 ( CIT) provides visibility into the cloud data center, leveraging Intel processors with  Trusted Execution Technology ( TXT) to establish a root of trust and enable hardware/hypervisor-layer trust and asset tag compliance management.
 
 ## 1.1	Audience ##
 This document is intended to provide guidance for installing  CIT on an Ubuntu* Virtual Machine (VM) and is intended for technical personnel who are proficient in the following:
@@ -1074,282 +1075,62 @@ After installation, configuration is managed by several .properties files locate
 ######Table 1.	Installation Options (set in mtwilson.env)######
 
 
-Environment Variable	Default Value or Example	Notes
+|Environment Variable|Default Value or Example|Notes|
+|---|---|---|
+|ADD_POSTGRESQL_REPO|yes|Required to download and install PostgreSQL 9.3 if installing on Ubuntu 12.04. Unnecessary if PostgreSQL 9.3 has already been downloaded.|
+|DATABASE_HOSTNAME	|127.0.0.1	|The IP Address or hostname of the database server. This can be the local machine (default) if the database resides on the Attestation Service VM, or can be set to a remote server's IP Address or hostname if the database is set up elsewhere. See the configuration instructions for remote databases in Section 5.6.|
+|DATABASE_PASSWORD	|mypassword	|The password for the Attestation Service database. |
+|mtwilson.db.password|mypassword	|The password for the Attestation Service database. |
+|DATABASE_PORTNUM	|5432	|The port number of the database server. By default, use 5432 for PostgreSQL.|
+|DATABASE_SCHEMA	|mw_as	|The schema name for the Attestation Service database. The default is “mw_as”.If a schema name other than the default is desired, it must be manually created on the database server, along with a user with full privileges over the schema, before the Attestation Service installation is performed. The installer only creates a database schema named “mw_as”, but can use a pre-existing schema of any name.|
+|DATABASE_USERNAME	|root	|The user name for the Attestation Service database.|
+|mtwilson.db.user	|root	|The user name for the Attestation Service database.|
+|DATABASE_VENDOR	|postgres	|The database vendor. Currently the only accepted value is postgres.|
+|INSTALL_LOG_FILE	|/tmp/mtwilson-install.log	|Sets the path for the installation log.|
+|INSTALL_PKGS	|"postgres java tomcat logrotate privacyca SERVICES PORTALS"	|Tells the installer which packages to be installed as a space-separated list. It takes the following possible options: postgres (Installs the postgresql database server), java (Installs Java 7u51 SDK), tomcat (Installs the tomcat web server), privacyca (Installs the Attestation Service certificate authority), SERVICES (Installs the non- portal Attestation Service services), PORTALS (Installs the Attestation Service UI portal), monit (Installs the monit process monitor for process availability), logrotate (installs the logrotate log management service).|
+|INSTALLED_MARKER_FILE	|/var/opt/intel/.mtwilsonInstalled|Creates an installation flag in the designated location that can be used by ISVs to confirm whether the Attestation Service installation has been completed.|
+|JAVA_REQUIRED_VERSION	|1.7.0_51	|The minimum required Java version. The value shown is the default.|
+|LOG_COMPRESS	|compress	|Compresses old rotated logs in .zip format. This setting used is only if **Logrotate** is installed.|
+|LOG_COPYTRUNCATE	|copytruncate	|Truncate the original log file in place after creating a copy, instead of moving the old log file and optionally creating a new one. This setting used is only if **Logrotate** is installed.|
+|LOG_DELAYCOMPRESS	|delaycompress	|Postpones compression of older rotated log files until the next log rotation. This setting used is only if **Logrotate** is installed.|
+|LOG_OLD	|2	|Sets the number of log rotations to retain. This setting used is only if **Logrotate** is installed.|
+|LOG_ROTATION_PERIOD	|daily	|Sets the time period used for log rotation. Acceptable values can include daily, hourly, weekly, monthly, and yearly. This setting used is only if **Logrotate** is installed.|
+|LOG_SIZE	|100M	|Creates a new log file and rotates at this size threshold. This setting used is only if **Logrotate** is installed.|
+|MC_FIRST_PASSWORD	|mypassword	|The password for the administrative user defined in MC_FIRST_USERNAME.|
+|MC_FIRST_USERNAME	|admin	|The username that is used for the initial default administrative user. This user account is used to approve any additional users created through the Registration link on the logon page of the portal.|
+|MTWILSON_API_BASEURL	|https://${MTWILSON_SERVER}:8443/ mtwilson/v1	|The Base URL for  CIT v1 APIs. This value should be set to: "https://${MTWILSON_SERVER}:<PORT>/mtwilson/v1" Replace <PORT> with the port for the web server that is used (8443 for Tomcat by default).|
+|MTWILSON_OWNER	|root	|Sets the user that owns the  CIT installation (root by default).This user is created if it does not already exist.|
+|MTWILSON_OWNER_PASSWORD	|mypasword	|Sets the password for the  CIT owner user specified above if it does not already exist. Not used if the user already exists (does not change existing passwords).|
+|MTWILSON_SERVER	|Myserver.mydomain.com	|The IP Address or hostname of the Attestation Service server.|
+|MTWILSON_TAG_ADMIN_PASSWORD	|mypassword	|Password for the account that is used for pull tag provisioning.|
+|MTWILSON_TAG_ADMIN_USERNAME	|tagadmin	|Username for the account that is used for pull tag provisioning.|
+|MTWILSON_TAG_CERT_IMPORT_AUTO	|TRUE	|If set to TRUE (default), all asset tag certificates are automatically imported to be matched to an appropriate host for tag attestation. If set to FALSE, the certificates are not imported automatically. Attestation of asset tag information depends on the certificate being imported, so it is recommended that this be set to TRUE for most deployments.|
+|MTWILSON_TAG_HTML5_DIR	|/usr/share/apache-tomcat-7.0.34/ webapps/mtwilson-portal/tag	|The path to the asset tag HTML5 information. This path can change if the web service has been installed in a directory other than the path used by default.|
+|MTWILSON_TAG_KEY_PASS	|mypassword	| CIT tag key password.|
+|MTWILSON_TAG_KEYSTORE	|/opt/mtwilson/configuration/ serverAtag.jks	| CIT tag keystore path.|
+|MTWILSON_TAG_KEYSTORE_PASS	|mypassword	| CIT tag keystore password.|
+|MTWILSON_TAG_SERVER_PRIVATE	|192.168.1.1	|The IP Address for the adapter on the private PXE network used for pull provisioning. Not required if pull provisioning is not used.|
+|NO_POSTGRES_MONIT	|FALSE	|Do not install PostgreSQL configuration for monit.|
+|NO_TOMCAT_MONIT	|FALSE	|Do not install Tomcat configuration for monit.|
+|POSTGRES_DATABASE	|${DATABASE_SCHEMA}	|The schema name for the Attestation Service database. This should not be changed, as it is set by the DATABASE_SCHEMA variable.|
+|POSTGRES_HOSTNAME	|${DATABASE_HOSTNAME}	|The IP Address or hostname of the database server. This should not be changed, as it is set by the DATABASE_HOSTNAME variable.|
+|POSTGRES_PASSWORD	|${DATABASE_PASSWORD}	|The password for the  CIT database. This should not be changed, as it is set by the DATABASE_PASSWORD variable.|
+|POSTGRES_PORTNUM	|${DATABASE_PORTNUM}	|The port number for the Postgres server.|
+|POSTGRES_REQUIRED_VERSION	|9.3	|The minimum required Postgres version. The value shown is the default.|
+|POSTGRES_USERNAME	|${DATABASE_USERNAME}	|The user name for the Attestation Service database. This should not be changed, as it is set by the DATABASE_USERNAME variable.|
+|PRIVACYCA_DOWNLOAD_PASSWORD||The password for the PrivacyCA user defined in PRIVACYCA_DOWNLOAD_USERNAME.|
+|PRIVACYCA_DOWNLOAD_USERNAME||The username used for authenticating Trust Agent hosts. This username and its associated password are entered when installing the Trust Agent on a host so that the Trust Agent can download required certificate information from the Attestation Service server.|
+|TAG_ISSUER_DN|“CN=mtwilson-tag-ca”|Tag issuer distinguished name.|
+|TAG_PROVISION_EXTERNAL	|FALSE	|If set to FALSE (default), the built-in certificate authority is used to sign certificate requests. If set to TRUE, certificate requests are not signed automatically, so that the external certificate authority can sign them instead.|
+|TAG_PROVISION_NOCACHE	|TRUE|If this is set to TRUE, tag provisioning request ignores any existing valid certificates for the specified host and creates a new certificate with the specified selection. If set to FALSE, the most recent existing valid certificate is provisioned, and a new certificate is only created if there is no existing valid certificate for the specified host.|
+|TAG_PROVISION_XML_ENCRYPTION_REQUIRED	|FALSE	|Determines whether XML encryption is required. If this is set to FALSE, asset tag provisioning requests using an XML of tag selections can be used without being encrypted. If this value is set to TRUE, only encrypted XMLs are accepted.|
+|TAG_PROVISION_XML_PASSWORD	|mypassword	|XML encryption password.|
+|TAG_VALIDITY_SECONDS	|31536000	|Tag certificate validity duration in seconds.|
+|TOMCAT_CREATE_SSL_CERT	|yes	|A yes value tells the installer to create a new SSL certificate. A no skips the SSL certificate creation. An SSL certificate then needs to be provided. |
+|TOMCAT_REQUIRED_VERSION	|7	The minimum required Tomcat version.|
+|TOMCAT_SSL_CERT_CN	|${MTWILSON_SERVER}	|The Common Name (CN) of the SSL certificate MUST contain the IP Address or the hostname of the  CITserver. Use comma-separated values for multiple CN entries (hostname, IP, etc.). This needs to include the IP Addresses for ALL adapters that communicate with  CIT. Using the value of ${MTWILSON_SERVER}, 127.0.0.1, and the IP Address for the PXE network for Pull asset tag provisioning (if Pull provisioning is used) is recommended.|
+|WEBSERVER_VENDOR	|tomcat	|The application server to be used. Currently the only accepted value is tomcat.|
 
-ADD_POSTGRESQL_REPO	
-yes	Required to download and install PostgreSQL 9.3 if installing on Ubuntu
-12.04. Unnecessary if PostgreSQL 9.3 has already been downloaded.
-
-
-
-
-DATABASE_HOSTNAME	
-
-
-
-127.0.0.1	The IP Address or hostname of the database server. This can be the local machine (default) if the database resides on the Attestation Service VM, or can be set to a remote server's IP Address or hostname if the database is set up elsewhere. See the configuration instructions for remote databases in Section 5.6.
-
-DATABASE_PASSWORD	
-mypassword	The password for the Attestation Service database.
-mtwilson.db.password		
-
-DATABASE_PORTNUM	
-5432	The port number of the database server. By default, use 5432 for PostgreSQL.
-
-
-
-
-
-DATABASE_SCHEMA	
-
-
-
-
-mw_as	The schema name for the Attestation Service database. The default is “mw_as”.
-If a schema name other than the default is desired, it must be manually created on the database server, along with a user with full privileges over the schema, before the Attestation Service installation is performed.
-The installer only creates a database schema named “mw_as”, but can use a pre-existing schema of any name
-DATABASE_USERNAME	
-root	The user name for the Attestation Service database.
-mtwilson.db.user		
-DATABASE_VENDOR	postgres	The database vendor. Currently the only accepted value is postgres.
-INSTALL_LOG_FILE	/tmp/mtwilson-install.log	Sets the path for the installation log.
- 
-
-Table 1.	Installation Options (set in mtwilson.env) (Continued)
-
-Environment Variable	Default Value or Example	Notes
-
-
-
-
-
-
-
-
-
-
-
-INSTALL_PKGS	
-
-
-
-
-
-
-
-
-
-"postgres java tomcat logrotate privacyca SERVICES PORTALS"	Tells the installer which packages to be installed as a space-separated list. It takes the following possible options:
-•	postgres (Installs the postgresql database server)
-•	java (Installs Java 7u51 SDK)
-•	tomcat (Installs the tomcat web server),
-•	privacyca (Installs the Attestation Service certificate authority)
-•	SERVICES (Installs the non- portal Attestation Service services)
-•	PORTALS (Installs the Attestation Service UI portal)
-•	monit (Installs the monit process monitor for process availability)
-•	logrotate (installs the logrotate log management service)
-
-
-INSTALLED_MARKER_FILE	
-
-/var/opt/intel/.mtwilsonInstalled	Creates an installation flag in the designated location that can be used by ISVs to confirm whether the Attestation Service installation has been completed.
-JAVA_REQUIRED_VERSION	1.7.0_51	The minimum required Java version. The value shown is the default.
-
-
-LOG_COMPRESS	
-
-compress	Compresses old rotated logs in .zip
-format.
-This setting used is only if Logrotate
-is installed.
-
-
-LOG_COPYTRUNCATE	
-
-copytruncate	Truncate the original log file in place after creating a copy, instead of moving the old log file and optionally creating a new one.
-This setting used is only if Logrotate
-is installed.
-
-
-LOG_DELAYCOMPRESS	
-
-delaycompress	Postpones compression of older rotated log files until the next log rotation.
-This setting used is only if Logrotate
-is installed.
-
-
-LOG_OLD	
-
-2	Sets the number of log rotations to retain.
-This setting used is only if Logrotate
-is installed.
-
-
-LOG_ROTATION_PERIOD	
-
-daily	Sets the time period used for log rotation. Acceptable values can include daily, hourly, weekly, monthly, and yearly.
-This setting used is only if Logrotate
-is installed.
-
-
-LOG_SIZE	
-
-100M	Creates a new log file and rotates at this size threshold.
-This setting used is only if Logrotate
-is installed.
- 
-
-Table 1.	Installation Options (set in mtwilson.env) (Continued)
-
-Environment Variable	Default Value or Example	Notes
-
-MC_FIRST_PASSWORD	
-mypassword	The password for the administrative user defined in MC_FIRST_USERNAME.
-
-
-MC_FIRST_USERNAME	
-
-admin	The username that is used for the initial default administrative user. This user account is used to approve any additional users created through the Registration link on the logon page of the portal.
-
-
-
-MTWILSON_API_BASEURL	
-
-
-https://${MTWILSON_SERVER}:8443/ mtwilson/v1	The Base URL for  CIT v1 APIs. This value should be set to:
-"https://${MTWILSON_SERVER}:
-<PORT>/mtwilson/v1"
-Replace <PORT> with the port for the web server that is used (8443 for Tomcat by default).
-
-MTWILSON_OWNER	
-root	Sets the user that owns the  CIT installation (root by
-default).This user is created if it does not already exist.
-
-
-MTWILSON_OWNER_PASSWORD	
-
-mypasword	Sets the password for the  CIT owner user specified above if it does not already exist. Not used if the user already exists (does not change existing passwords).
-MTWILSON_SERVER	Myserver.mydomain.com	The IP Address or hostname of the Attestation Service server.
-MTWILSON_TAG_ADMIN_PASSWORD	mypassword	Password for the account that is used for pull tag provisioning.
-MTWILSON_TAG_ADMIN_USERNAME	tagadmin	Username for the account that is used for pull tag provisioning.
-
-
-
-
-
-MTWILSON_TAG_CERT_IMPORT_AUTO	
-
-
-
-
-TRUE	If set to TRUE (default), all asset tag certificates are automatically imported to be matched to an appropriate host for tag attestation.
-If set to FALSE, the certificates are not imported automatically.
-Attestation of asset tag information depends on the certificate being imported, so it is recommended that this be set to TRUE for most deployments.
-
-
-MTWILSON_TAG_HTML5_DIR	
-/usr/share/apache-tomcat-7.0.34/ webapps/mtwilson-portal/tag	The path to the asset tag HTML5 information. This path can change if the web service has been installed in a directory other than the path used by default.
-MTWILSON_TAG_KEY_PASS	mypassword	 CIT tag key password.
-MTWILSON_TAG_KEYSTORE	/opt/mtwilson/configuration/ serverAtag.jks	 CIT tag keystore path.
-MTWILSON_TAG_KEYSTORE_PASS	mypassword	 CIT tag keystore password.
-
-MTWILSON_TAG_SERVER_PRIVATE	
-192.168.1.1	The IP Address for the adapter on the private PXE network used for pull provisioning. Not required if pull provisioning is not used.
- 
-
-Table 1.	Installation Options (set in mtwilson.env) (Continued)
-
-Environment Variable	Default Value or Example	Notes
-NO_POSTGRES_MONIT	FALSE	Do not install PostgreSQL configuration for monit.
-NO_TOMCAT_MONIT	FALSE	Do not install Tomcat configuration for
-monit.
-
-POSTGRES_DATABASE	
-${DATABASE_SCHEMA}	The schema name for the Attestation Service database. This should not be changed, as it is set by the DATABASE_SCHEMA variable.
-
-POSTGRES_HOSTNAME	
-${DATABASE_HOSTNAME}	The IP Address or hostname of the database server. This should not be changed, as it is set by the DATABASE_HOSTNAME variable.
-
-POSTGRES_PASSWORD	
-${DATABASE_PASSWORD}	The password for the  CIT database. This should not be changed, as it is set by the DATABASE_PASSWORD variable.
-POSTGRES_PORTNUM	${DATABASE_PORTNUM}	The port number for the Postgres server.
-
-POSTGRES_REQUIRED_VERSION	
-9.3	The minimum required Postgres version. The value shown is the default.
-
-POSTGRES_USERNAME	
-${DATABASE_USERNAME}	The user name for the Attestation Service database. This should not be changed, as it is set by the DATABASE_USERNAME variable.
-
-PRIVACYCA_DOWNLOAD_PASSWORD		The password for the PrivacyCA user defined in PRIVACYCA_DOWNLOAD_USERNAME.
-
-
-
-PRIVACYCA_DOWNLOAD_USERNAME		The username used for authenticating Trust Agent hosts. This username and its associated password are entered when installing the Trust Agent on a host so that the Trust Agent can download required certificate information from the Attestation Service server.
-TAG_ISSUER_DN	“CN=mtwilson-tag-ca”	Tag issuer distinguished name.
-
-
-
-TAG_PROVISION_EXTERNAL	
-
-
-FALSE	If set to FALSE (default), the built-in certificate authority is used to sign certificate requests.
-If set to TRUE, certificate requests are not signed automatically, so that the external certificate authority can sign them instead.
-
-
-
-
-TAG_PROVISION_NOCACHE	
-
-
-
-TRUE	If this is set to TRUE, tag provisioning request ignores any existing valid certificates for the specified host and creates a new certificate with the specified selection.
-If set to FALSE, the most recent existing valid certificate is provisioned, and a new certificate is only created if there is no existing valid certificate for the specified host.
- 
-
-Table 1.	Installation Options (set in mtwilson.env) (Continued)
-
-Environment Variable	Default Value or Example	Notes
-
-
-
-
-TAG_PROVISION_XML_ENCRYPTION_REQUIRED	
-
-
-
-FALSE	Determines whether XML encryption is required.
-If this is set to FALSE, asset tag provisioning requests using an XML of tag selections can be used without being encrypted.
-If this value is set to TRUE, only encrypted XMLs are accepted.
-TAG_PROVISION_XML_PASSWORD	mypassword	XML encryption password.
-TAG_VALIDITY_SECONDS	31536000	Tag certificate validity duration in seconds.
-
-TOMCAT_CREATE_SSL_CERT	
-yes	A yes value tells the installer to create a new SSL certificate. A no skips the SSL certificate creation. An SSL certificate then needs to be provided.
-TOMCAT_REQUIRED_VERSION	7	The minimum required Tomcat version.
-
-
-
-
-
-
-
-TOMCAT_SSL_CERT_CN	
-
-
-
-
-
-
-${MTWILSON_SERVER}	The Common Name (CN) of the SSL certificate MUST contain the IP Address or the hostname of the
- CITserver.
-Use comma-separated values for multiple CN entries (hostname, IP, etc.). This needs to include the IP Addresses for ALL adapters that
-communicate with  CIT.
-Using the value of
-${MTWILSON_SERVER}, 127.0.0.1,
-and the IP Address for the PXE network for Pull asset tag provisioning (if Pull provisioning is used) is recommended.
-
-WEBSERVER_VENDOR	
-tomcat	The application server to be used. Currently the only accepted value is tomcat.
 
 Several users are created during the Attestation Service installation. Each of these users is created with different roles and permissions for different purposes:
 
