@@ -17,6 +17,7 @@ Download the following file: *jdk-7u51-linux-x64.tar.gz*
 
 Systems usually come with a default Java, we need to update at least the ones used by CIT compilation. Run the following commands to set it up correctly on the system:
 
+	mv jdk-7u51-linux-x64.tar.gz jdk-1.7.0_51-linux-x64.tar.gz
 	gzip -dc jdk-1.7.0_51-linux-x64.tar.gz | tar xf -
 	mv jdk1.7.0_51 /usr/lib/jvm  #Create the jvm directory if it doesn't exist already
 	cd /etc/alternatives/
