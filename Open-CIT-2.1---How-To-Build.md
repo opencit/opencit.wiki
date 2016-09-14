@@ -5,19 +5,27 @@ The following guide was tested on an Ubuntu 14.04 host. Make sure you update you
 ###Installing Required Packages
 
     apt-get update
-    apt-get install openjdk-7-jdk ssh ant makeself git make gcc g++ openssl libssl-dev unzip nsis zip -y
+    apt-get install ssh ant makeself git make gcc g++ openssl libssl-dev unzip nsis zip -y
 
-###Update symlinks
-Systems usually come with a default Java, we need to update at least the ones used by CIT compilation. Check symlinks in /etc/alternatives and update them to point to the openjdk directories:
+###Installing Java Development Kit###
 
-    cd /etc/alternatives
-    rm java
-    rm javac
-    ln -s /usr/lib/jvm/java-7-openjdk-amd64/bin/java
-    ln -s /usr/lib/jvm/java-7-openjdk-amd64/bin/javac
+Download the JDK from:
 
-**Note**: This is only required if the system currently doesn't point to openjdk.
+	http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase7-521261.html#jdk-7u51-oth-JPR
 
+Download the following file: *jdk-7u51-linux-x64.tar.gz*
+
+Systems usually come with a default Java, we need to update at least the ones used by CIT compilation. Run the following commands to set it up correctly on the system:
+
+	gzip -dc jdk-1.7.0_51-linux-x64.tar.gz | tar xf -
+	mv jdk1.7.0_51 /usr/lib/jvm  #Create the jvm directory if it doesn't exist already
+	cd /etc/alternatives/
+	ln -s /usr/lib/jvm/jdk1.7.0_51/bin/java
+	ln -s /usr/lib/jvm/jdk1.7.0_51/bin/javac
+	cd  /usr/bin/
+	ln -s /etc/alternatives/java
+	ln -s /etc/alternatives/javac
+	
 ###Installing Apache Maven 3.3.3 
 Download binary from repository using the following command:
 
@@ -47,7 +55,10 @@ If you need proxy settings, you can do so in your /usr/local/apache-maven-3.3.1/
 
 ###Modify Environment Files
 Add environment variables to ~/.bashrc
-
+	
+	JAVA_HOME=/usr/lib/jvm/jdk1.7.0_51
+	export JAVA_HOME
+	PATH=$PATH:$JAVA_HOME
     export M2_HOME=/usr/local/apache-maven-3.3.1
     export M2=$M2_HOME/bin
     export MAVEN_OPTS="-Xmx1024m -XX:MaxPermSize=1024m"
@@ -80,8 +91,10 @@ You run ant to build each project
 
     cd /root/opencit-external-artifacts
     ant
+	cd ..
     cd /root/opencit-util
     ant
+	cd ..
     cd /root/opencit
     ant
 
