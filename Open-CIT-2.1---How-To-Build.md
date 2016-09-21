@@ -4,6 +4,7 @@ The following guide was tested on an Ubuntu 14.04 host. Make sure you update you
 
 ###Installing Required Packages
 
+    cd /root
     apt-get update
     apt-get install ssh ant makeself git make gcc g++ openssl libssl-dev unzip nsis zip -y
 
@@ -20,10 +21,10 @@ Systems usually come with a default Java, we need to update at least the ones us
 	mv jdk-7u51-linux-x64.tar.gz jdk-1.7.0_51-linux-x64.tar.gz
 	gzip -dc jdk-1.7.0_51-linux-x64.tar.gz | tar xf -
 	mv jdk1.7.0_51 /usr/lib/jvm  #Create the jvm directory if it doesn't exist already
-	cd /etc/alternatives/
+	cd /etc/alternatives/ #if java/javac symlinks already exist here, delete them first
 	ln -s /usr/lib/jvm/jdk1.7.0_51/bin/java
 	ln -s /usr/lib/jvm/jdk1.7.0_51/bin/javac
-	cd  /usr/bin/
+	cd  /usr/bin/ #if java/javac symlinks already exist here, delete them first
 	ln -s /etc/alternatives/java
 	ln -s /etc/alternatives/javac
 	
@@ -90,6 +91,7 @@ Now we must build the source code in the following order
 
 You run ant to build each project
 
+    cd /root
     cd /root/opencit-external-artifacts
     ant
 	cd ..
