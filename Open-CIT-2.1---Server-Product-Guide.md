@@ -150,108 +150,443 @@ When the installation completes, the Attestation Service is available. If the we
 The services can also be verified by running mtwilson status from the Attestation Service command line.
  
 
-## 3.2	Installing the Trust Agent ##
-Installation of the  CIT Trust Agent differs for Linux and Windows hosts.
+## 3.2 Installing the Trust Agent
 
-### 3.2.1	Installing the Trust Agent - Linux ###
+### 3.2.1 Installing the Trust Agent - RHEL
 
-#### 3.2.1.1	Package Dependencies ####
-The  CIT Linux Trust Agent for requires the following packages:
+####3.2.1.1 Supported Operating Systems
 
-- trousers
-- tpm-quote-tools
-- openssl
-- make
-- gcc
+The Open CIT Linux Trust Agent supports the following operating systems:
 
-If they are not already installed, the Trust Agent installer attempts to install these automatically using the package manager. Automatic installation requires access to package repositories, which may require an Internet connection. If the packages are to be installed from the package repository, be sure to update the repository package lists before installation.
+-	Red Hat Enterprise Linux 6
+-	Red Hat Enterprise Linux 7
 
-#### 3.2.1.2	Supported Operating Systems ####
-The  CIT Linux Trust Agent for supports the following operating systems:
+The build environment has been validated using Red Hat Enterprise Linux 7.2 
 
-- Ubuntu 14.04
-- Red Hat Enterprise Linux 6
-- Red Hat Enterprise Linux 7
+####3.2.1.2 Package Dependencies
 
-#### 3.2.1.3	Prerequisites ####
+The Open CIT Linux Trust Agent requires the following packages:
+
+ -	tboot
+ -	trousers
+
+
+>**Note:** The Trust Agent installer attempts to install some packages automatically using the package manager. Automatic installation requires access to package repositories, which may require an Internet connection. If the packages are to be installed from the package repository, be sure to update the repository package lists before installation.
+
+####3.2.1.3 Prerequisites
+
 The following must be completed before installing the Trust Agent:
 
-- Supported server hardware including an  Xeon® processor with  Trusted Execution Technology activated in the system BIOS.
-- Trusted Platform Module installed and activated in the system BIOS, with cleared ownership status.
-- System must be booted to a tboot 1.8.1or higher boot option with Trousers and the  CIT patched version of the TPM Tools package installed (for Trusted Boot provisioning steps, refer to Section 8.1).
-- Intel-provided patched-tpm-tools package must be installed (for Trusted Boot provisioning steps, refer to Section 8.1).
--  CIT Attestation Service server installed and active.
- 
+-	Supported server hardware including an Xeon® processor with Trusted Execution Technology activated in the system BIOS.
+-	System must be booted to a tboot 1.8.1or higher boot option with Trousers and the Open CIT patched version of the TPM Tools package installed.
+-	Intel-provided patched-tpm-tools package must be installed.
+-	Trusted Platform Module installed and activated in the system BIOS, with cleared ownership status.
+-	Open CIT Attestation Service server installed and active.
 
-#### 3.2.1.4	Installation ####
-To install the  CIT Linux Trust Agent:
+#### 3.2.1.4 Installation
 
-1.	Create the trustagent.env answer file in the /root/ directory (for configuration options, see Section 5.9.2).
+##### Prerequisites Packages Installation
+
+Execute the following commands:
+
+	# yum install tboot
+	# yum install trousers
+
+Install yum-utils if you are using a minimal installation of RHEL using the following command:
+
+	# yum install yum-utils
+	
+Enable rhel-7-server-optional-rpms executing the following command:
+
+	# yum-config-manager --enable rhel-7-server-optional-rpms
+
+Install trousers-devel using the following command:
+
+	# yum install trousers-devel
+
+if you want to use kvm execute the following commands:
+
+	**Verify if some package is failing on installation**
+	# yum groupinstall "Virtualization" "Virtualization Tools" "Virtualization Client" "Virtualization Platform"
+	# yum groupinstall "Debugging Tools" "System administration tools" "Java Base" "PHP Support" "Misc"
+	# yum install virt-manager python-virtinst libvirt-python
+
+Put the `install-patched-tpm-tools.bin` in the root directory, give it execution rights and execute it:
+
+	# ./install-patched-tpm-tools.bin
+
+##### Updating GRUB2 Menu
+
+Execute the following command:
+
+	 # grub2-mkconfig -o /boot/grub2/grub.cfg
+
+First, make a backup copy of `/etc/default/grub`. In case something goes wrong, you can easily revert to the known-good copy:
+
+	 # cp /etc/default/grub /etc/default/grub.bak
+
+Then edit the file using vim or the text editor of your choice:
+
+	 # nano /etc/default/grub
+
+Find the line that contains:
+
+	GRUB_DEFAULT
+
+And make sure it is set to:
+
+	GRUB_DEFAULT=saved
+
+Add a new entry:
+
+	GRUB_SAVEDEFAULT=true
+
+Save the file and exit.
+
+Copy from `/boot/grub2/grub.cfg` the menuentry section related to tboot 1.8.1 for `20_linux_tboot` and paste this section into the `/etc/grub.d/40_custom` file. Below is an example:
+
+	menuentry 'GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
+        savedefault
+        insmod part_msdos
+         insmod ext2
+         set root='hd0,msdos1'
+         if [ x$feature_platform_search_hint = xy ]; then
+           search --no-floppy --fs-uuid --set=root --hint-bios=hd0,msdos1 --hint-efi=hd0,msdos1 --hint-baremetal=ahci0,msdos1  8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         else
+           search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         fi
+         echo    'Loading tboot 1.8.1 ...'
+         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory
+         echo    'Loading Linux 3.16.0-30-generic ...'
+         module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic root=UUID=8be44679-ae31-4195-9a7f-   e4fc6670f1bc ro   intel_iommu=on
+         echo    'Loading initial ramdisk ...'
+         module /boot/initrd.img-3.16.0-30-generic /boot/initrd.img-3.16.0-30-generic
+         echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
+         module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
+	}
 
 
-.
+>**Note:** Be sure the variable `savedefault` is in the new entry otherwise add it.
 
-    MTWILSON_API_URL=https://<Attestation Service IP or Hostname>:8443/mtwilson/v2 
-    MTWILSON_API_USERNAME=<Attestation Service PrivacyCA username>
-    MTWILSON_API_PASSWORD=<Attestation Service PrivacyCA password>
-    MTWILSON_TLS_CERT_SHA1=<SHA1 of Attestation Service TLS Certificate>
-    REGISTER_TPM_PASSWORD=y
-    TRUSTAGENT_LOGIN_REGISTER=true
+Find the line related to the multiboot process and add this parameter at the end of the line:
 
-    **Note:**	The MTWILSON_API_USERNAME and password required by the Trust Agent can be satisfied by the PRIVACYCA_DOWNLOAD_USERNAME user created during the installation of the Attestation Service.
+	measure_nv=true
 
-2.	Copy the Trust Agent installer binary to the /root/ directory.
-     Note:There are separate Trust Agent installers for Ubuntu or Red Hat. Select the installer appropriate for your OS.    
-3.	Execute the Trust Agent installer, and wait for the installation to complete. When the installer completes, the Trust Agent will be running.
+The `measure_nv=true` value helps you enable Asset Tag functionality.
 
-### 3.2.2	Installing the Trust Agent - Windows ###
+Update the menuentry title adding a `TCB-` prexif.
 
-#### 3.2.2.1	Package Dependencies ####
-The  CIT Windows Trust Agent has the following software dependencies:
+After the changes the `/etc/grub.d/40_custom` file should look like this:
 
-- Microsoft Visual C++ Redistributable
-- Java JDK 7u51
+	menuentry 'TCB-Protection GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
+         savedefault
+         insmod part_msdos
+         insmod ext2
+         set root='hd0,msdos1'
+         if [ x$feature_platform_search_hint = xy ]; then
+           search --no-floppy --fs-uuid --set=root --hint-bios=hd0,msdos1 --hint-efi=hd0,msdos1 --hint-baremetal=ahci0,msdos1  8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         else
+           search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         fi
+         echo    'Loading tboot 1.8.1 ...'
+         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory measure_nv=true
+         echo    'Loading Linux 3.16.0-30-generic ...'
+         module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic root=UUID=8be44679-ae31-4195-9a7f-e4fc6670f1bc ro   intel_iommu=on
+         echo    'Loading initial ramdisk ...'
+         module /boot/initrd.img-3.16.0-30-generic /boot/initrd.img-3.16.0-30-generic
+         echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
+         module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
+	}
 
-If these are not already installed, the Trust Agent installer attempts to install them, which may require an Internet connection.
+Update grub:
 
-#### 3.2.2.2	Supported Operating Systems ####
-The  CIT Windows Trust Agent supports the following operating systems:
+	# grub2-mkconfig -o /boot/grub2/grub.cfg
 
-- Microsoft Windows Server 2012
-- Microsoft HyperV 2012
+Verify the new entry was added into `/boot/grub2/grub.cfg`.
 
-#### 3.2.2.3	Prerequisites ####
+Finally restart your host and select the TCB boot entry you've specified.
+
+#### 3.2.1.5 Firewall Configuration
+
+Make sure TCP port 1443 is not blocked by firewall.
+
+	# iptables -I INPUT 1 -p tcp --dport 1443 -j ACCEPT
+
+>**Note:** Make sure port 1443 is open after each reboot. Make this permanent by changing the firewall settings.
+
+#### 3.2.1.6 Trust Agent Installation
+
+
+Create the trustagent.env answer file in the `/root/` directory (for configuration options, see Section 5.9.2).
+
+	MTWILSON_API_URL=https://<Attestation Service IP or Hostname>:8443/mtwilson/v2
+	MTWILSON_API_USERNAME=<Attestation Service PrivacyCA username>
+	MTWILSON_API_PASSWORD=<Attestation Service PrivacyCA password>
+	MTWILSON_TLS_CERT_SHA1=<SHA1 of Attestation Service TLS Certificate>
+	REGISTER_TPM_PASSWORD=y
+	TRUSTAGENT_LOGIN_REGISTER=true
+
+>**Note:**   The MTWILSON\_API\_USERNAME and password required by the Trust Agent can be satisfied by the PRIVACYCA\_DOWNLOAD\_USERNAME user created during the installation of the Attestation Service.
+
+Copy the Trust Agent installer binary to the `/root/` directory.
+
+Put the `mtwilson-trustagent-2.1-SNAPSHOT.bin` in the root directory, give it execution rights and install it:
+
+	# ./mtwilson-trustagent-2.1-SNAPSHOT.bin
+
+Once installed verify that the tagent is running:
+	
+	# tagent status
+	Trust agent is running
+
+Stop and start the trust agent
+
+	# tagent stop
+	# tagent start
+
+
+### 3.2.2 Installing the Trust Agent - Ubuntu
+
+####3.2.2.1 Supported Operating Systems
+
+The Open CIT Linux Trust Agent for supports the following operating system:
+
+-	Ubuntu 14.04
+
+The build environment has been validated using Ubuntu 14.04 
+
+####3.2.2.2 Package Dependencies
+
+The Open CIT Linux Trust Agent requires the following packages:
+
+
+ -	tboot
+ -	trousers
+
+
+>**Note:** The Trust Agent installer attempts to install some packages automatically using the package manager. Automatic installation requires access to package repositories, which may require an Internet connection. If the packages are to be installed from the package repository, be sure to update the repository package lists before installation.
+
+####3.2.2.3 Prerequisites
+
 The following must be completed before installing the Trust Agent:
 
-- Supported server hardware including an  Xeon® processor with  Trusted Execution Technology activated in the system BIOS.
-- Trusted Platform Module installed and activated in the system BIOS, with cleared ownership status.
--  CIT Attestation Service server installed and active.
- 
+-	Supported server hardware including an Xeon® processor with Trusted Execution Technology activated in the system BIOS.
+-	System must be booted to a tboot 1.8.1or higher boot option with Trousers and the Open CIT patched version of the TPM Tools package installed.
+-	Intel-provided patched-tpm-tools package must be installed.
+-	Trusted Platform Module installed and activated in the system BIOS, with cleared ownership status.
+-	Open CIT Attestation Service server installed and active.
 
-#### 3.2.2.4	Installation ####
-To install the  CIT Windows Trust Agent:
+#### 3.2.2.4 Installation
 
-1.	Execute the Trust Agent Windows installer.
-2.	2.Copy the table of configuration settings from the table below, and enter the appropriate settings: (for configuration options, see Section 5.10.2) 
+Before to install be sure to update your OS 
 
-.
+		#apt-get update
 
-    MTWILSON_API_URL=https://<Attestation Service IP or Hostname>:8443/mtwilson/v2 
-    MTWILSON_API_USERNAME=<Attestation Service PrivacyCA username> 
-    MTWILSON_API_PASSWORD=<Attestation Service PrivacyCA password>
-    MTWILSON_TLS_CERT_SHA1=<SHA1 of Attestation Service TLS Certificate> 
-    REGISTER_TPM_PASSWORD=y
-    TRUSTAGENT_LOGIN_REGISTER=true
+##### Prerequisites Packages Installation
 
-    **Note:**	The MTWILSON_API_USERNAME and password required by the Trust Agent can be satisfied by the PRIVACYCA_DOWNLOAD_USERNAME user created during the installation of the Attestation Service.
 
-3.	Copy the configuration settings, and paste them into the Trust Agent installer window.
- 
-![Windows Trust Agent Setup](https://01.org/sites/default/files/users/u26957/windowstagentsetup.jpg)
+ 	# apt-get install tboot
+	# apt-get install trousers
+	# apt-get install trousers-dbg
 
-4.	Click **Install** to install the Trust Agent.
-When the installation completes, the Trust Agent will be running in the background.
- 
+if you want to use kvm execute the following command:
+
+	# apt-get install kvm qemu-kvm libvirt-bin virtinst bridge-utils virt-manager
+
+To ensure kvm is correctly installed run:
+
+	# virsh version
+
+You should get something like this:
+
+ 	Compiled against library: libvirt 1.2.2
+ 	Using library: libvirt 1.2.2
+ 	Using API: QEMU 1.2.2
+ 	Running hypervisor: QEMU 2.0.0
+
+Put the `install-patched-tpm-tools.bin` in the root directory, give it execution rights and execute it:
+
+	# ./install-patched-tpm-tools.bin
+
+
+##### Updating GRUB2 Menu
+
+<!-- This step should be done if you need to asset tagging your host. You should be logged as root user. -->
+
+	# update-grub
+
+First, make a backup copy of `/etc/default/grub`. In case something goes wrong, you can easily revert to the known-good copy:
+
+	# cp /etc/default/grub /etc/default/grub.bak
+
+Then edit the file using vim or the text editor of your choice:
+
+	# nano /etc/default/grub
+
+Find the line that contains:
+
+	GRUB_DEFAULT=0
+
+And make sure it is set to:
+
+	GRUB_DEFAULT=saved
+
+Add a new entry:
+
+	GRUB_SAVEDEFAULT=true
+
+Save the file and exit.
+
+Copy from `/boot/grub2/grub.cfg` the menuentry section related to tboot 1.8.1 for `20_linux_tboot` and paste this section into the `/etc/grub.d/40_custom` file. Below is an example:
+
+	menuentry 'Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
+	savedefault
+	insmod part_msdos
+	insmod ext2
+	set root='hd0,msdos1'
+	if [ x$feature_platform_search_hint = xy ]; then
+	search --no-floppy --fs-uuid --set=root --hint-bios=hd0,msdos1 --hint-efi=hd0,msdos1 hint-baremetal=ahci0,msdos1  8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         else
+           search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         fi
+         echo    'Loading tboot 1.8.1 ...'
+         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory
+         echo    'Loading Linux 3.16.0-30-generic ...'
+         module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic root=UUID=8be44679-ae31-4195-9a7f-   e4fc6670f1bc ro   intel_iommu=on
+         echo    'Loading initial ramdisk ...'
+         module /boot/initrd.img-3.16.0-30-generic /boot/initrd.img-3.16.0-30-generic
+         echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
+         module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
+	}
+
+>**Note**: Be sure the variable `savedefault` is in the new entry otherwise add it.
+
+Find the line related to the multiboot process and add this parameter at the end of the line:
+
+	measure_nv=true
+
+The `measure_nv=true` value helps you enable Asset Tag functionality.
+
+Update the menuentry title adding a `TCB-` prexif.
+
+After the changes the `/etc/grub.d/40_custom` file should look like this:
+
+	menuentry 'TCB-Protection Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
+         savedefault
+         insmod part_msdos
+         insmod ext2
+         set root='hd0,msdos1'
+         if [ x$feature_platform_search_hint = xy ]; then
+           search --no-floppy --fs-uuid --set=root --hint-bios=hd0,msdos1 --hint-efi=hd0,msdos1 --hint-baremetal=ahci0,msdos1  8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         else
+           search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         fi
+         echo    'Loading tboot 1.8.1 ...'
+         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory measure_nv=true
+         echo    'Loading Linux 3.16.0-30-generic ...'
+         module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic root=UUID=8be44679-ae31-4195-9a7f-e4fc6670f1bc ro   intel_iommu=on
+         echo    'Loading initial ramdisk ...'
+         module /boot/initrd.img-3.16.0-30-generic /boot/initrd.img-3.16.0-30-generic
+         echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
+         module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
+	}
+
+Update grub:
+
+	# update-grub
+
+Verify the new entry was added into `/boot/grub2/grub.cfg`.
+
+
+Finally restart your host and select the TCB boot entry you've specified.
+
+#### 3.2.2.5 Firewall Configuration
+
+Make sure TCP port 1443 is not blocked by firewall.
+	
+	# ufw allow 1443
+	
+>**Note:** Make sure port 1443 is open after each reboot. Make this permanent by changing the firewall settings.
+
+#### 3.2.2.6 Trust Agent Installation
+
+
+Create the trustagent.env answer file in the `/root/` directory (for configuration options, see Section 5.9.2[to be updated]).
+
+	MTWILSON_API_URL=https://<Attestation Service IP or Hostname>:8443/mtwilson/v2
+	MTWILSON_API_USERNAME=<Attestation Service PrivacyCA username>
+	MTWILSON_API_PASSWORD=<Attestation Service PrivacyCA password>
+	MTWILSON_TLS_CERT_SHA1=<SHA1 of Attestation Service TLS Certificate>
+	REGISTER_TPM_PASSWORD=y
+	TRUSTAGENT_LOGIN_REGISTER=true
+
+>**Note:**   The MTWILSON\_API\_USERNAME and password required by the Trust Agent can be satisfied by the PRIVACYCA\_DOWNLOAD\_USERNAME user created during the installation of the Attestation Service.
+
+Copy the Trust Agent installer binary to the `/root/` directory.
+
+Put the `mtwilson-trustagent-2.1-SNAPSHOT.bin` in the root directory, give it execution rights and install it:
+
+	# ./mtwilson-trustagent-2.1-SNAPSHOT.bin
+
+Once installed verify that the tagent is running:
+	
+	# tagent status
+	Trust agent is running
+
+Stop and start the trust agent
+
+	# tagent stop
+	# tagent start
+
+
+### 3.2.3 Installing the Trust Agent - Windows
+
+#### 3.2.3.1 Supported Operating Systems
+
+-	Microsoft Windows Server 2012
+-	Microsoft HyperV 2012
+
+#### 3.2.3.2 Package Dependencies
+
+The Intel® CIT Windows Trust Agent has the following software dependencies:
+
+-	Microsoft Visual C++ Redistributable
+-	Java JDK 7u51
+
+If these are not already installed, the Trust Agent installer attempts to install them, which may require an Internet connection.
+
+#### 3.2.3.3 Prerequisites
+
+The following must be completed before installing the Trust Agent:
+
+-	Supported server hardware including an Xeon® processor with Trusted Execution Technology activated in the system BIOS.
+-	Trusted Platform Module installed and activated in the system BIOS, with cleared ownership status.
+-	Open CIT Attestation Service server installed and active.
+
+#### 3.2.3.4 Installation
+
+1. Execute the Trust Agent Windows Installer.
+
+2. Click on Next button on the Welcome to Intel Open CIT Trust Agent Setup screen.
+
+3. Click on Next button on the Checking Environment for Installation screen.
+
+4. Click on Next button on the Choose Install Location screen.
+
+5. Enter the appropriate settings:
+
+		MTWILSON_API_URL=https://<Attestation Service IP or Hostname>:8443/mtwilson/v2 
+		MTWILSON_API_USERNAME=<Attestation Service PrivacyCA username> 
+		MTWILSON_API_PASSWORD=<Attestation Service PrivacyCA password>
+		MTWILSON_TLS_CERT_SHA1=<SHA1 of Attestation Service TLS Certificate> 
+		REGISTER_TPM_PASSWORD=y
+		TRUSTAGENT_LOGIN_REGISTER=true
+
+	>**Note:**   The MTWILSON\_API\_USERNAME and password required by the Trust Agent can be satisfied by the PRIVACYCA\_DOWNLOAD\_USERNAME user created during the installation of the Attestation Service.
+
+6. Click on Install button to install the Trust Agent. When the installation completes, the Trust Agent will be running in the background.
+
+7. Click on Close button.
 
 # 4.0	Getting Started #
 
