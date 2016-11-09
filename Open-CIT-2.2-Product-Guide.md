@@ -5,17 +5,17 @@
 	* [1.3 The Chain of Trust](#13-the-chain-of-trust)
 	* [1.4 Deployment Scenarios](#14-deployment-scenarios)	
 	* [1.5 Workflow](#15-workflow)	
-* [2.0 Intel® Cloud Integrity Technology Components](#20-intel-cloud-integrity-technology-components)	
+* [2.0 Cloud Integrity Technology Components](#20-cloud-integrity-technology-components)	
 	* [2.1 Attestation Server](#21-attestation-server)	
 	* [2.2 Trust Agent](#22-trust-agent)	
-* [3.0 Intel® Cloud Integrity Technology Setup](#30-intel-cloud-integrity-technology-setup)	
+* [3.0 Cloud Integrity Technology Setup](#30-cloud-integrity-technology-setup)	
 	* [3.1 Preparing the Build Environment](#31-preparing-the-build-environment)	
 		* [3.1.1 Installing the Required Packages](#311-installing-the-required-packages)	
 		* [3.1.2 Installing the Java Development Kit (JDK)](#312-installing-the-java-development-kit-jdk)	
 		* [3.1.3 Installing Apache Maven 3.3.3](#313-installing-apache-maven-333)	
 		* [3.1.4 Editing setting.xml](#314-editing-settingxml)
 		* [3.1.5 Modifying Environment Files](#315-modifying-environment-files)	
-	* [3.2 Intel® CIT Source Code](#32-intel-cit-source-code)	
+	* [3.2 CIT Source Code](#32-cit-source-code)	
 		* [3.2.1 Downloading the Source Code](#321-downloading-the-source-code)	
 		* [3.2.2 Building the Source Code](#322-building-the-source-code)	
 	* [3.3 Building External Artifacts](#33-building-external-artifacts)	
@@ -73,7 +73,7 @@
 		* [4.3.10	Reports](#4310-reports)	
 		* [4.3.11	Administration](#4311-administration)	
 			* [4.3.11.1 User Account Registration](#43111-user-account-registration)
-			* [4.3.11.2 Description of Intel® Cloud Integrity Technology Roles](#43112-description-of-intel-cloud-integrity-technology-roles)
+			* [4.3.11.2 Description of Cloud Integrity Technology Roles](#43112-description-of-cloud-integrity-technology-roles)
 			* [4.3.11.3 New User Creation](#43113-new-user-creation)
 * [5.0 Configuration](#50-configuration)	
 	* [5.1 PCR Definitions](#51-pcr-definitions)	
@@ -84,9 +84,9 @@
 		* [5.5.1 TLS Policy Types](#551-tls-policy-types)	
 		* [5.5.2 Policy Scope](#552-policy-scope)	
 		* [5.5.3 Default Policy Selection](#553-default-policy-selection)
-		* [5.5.4 Intel® Cloud Integrity Technology 1.x Behavior](#554-intel-cloud-integrity-technology-1x-behavior)
+		* [5.5.4 Cloud Integrity Technology 1.x Behavior](#554-cloud-integrity-technology-1x-behavior)
 	* [5.6 Database Configuration for Remote Database Servers](#56-database-configuration-for-remote-database-servers)
-	* [5.7 SSL Changes from Intel® CIT 1.x to Intel® CIT 2.x](#57-ssl-changes-from-intel-cit-1x-to-intel-cit-2x)	
+	* [5.7 SSL Changes from CIT 1.x to CIT 2.x](#57-ssl-changes-from-cit-1x-to-cit-2x)	
 	* [5.8 Command-Line Interface](#58-command-line-interface)
 		* [5.8.1 Attestation Service](#581-attestation-service)	
 			* [5.8.1.1 Check Server Version](#5811-check-server-version)
@@ -149,10 +149,10 @@
 * [9.0 Frequently Asked Questions](#90-frequently-asked-questions)	
 
 #1.0 Introduction
-Intel® Cloud Integrity Technology 2.2 (Intel® CIT) provides visibility into the cloud data center leveraging Intel processors with Intel® Trusted Execution Technology (Intel® TXT) to establish a root of trust and enable hardware/hypervisor-layer trust adn asset tag compliance management.
+Cloud Integrity Technology 2.2 (CIT) provides visibility into the cloud data center leveraging Intel processors with Intel® Trusted Execution Technology (Intel® TXT) to establish a root of trust and enable hardware/hypervisor-layer trust adn asset tag compliance management.
 
 ##1.1 Audience
-This document is intended to provide guidance for installing Intel® CIT on an Ubuntu* Virtual Machine (VM) and is intended for technical personnel who are proficient in the following:
+This document is intended to provide guidance for installing CIT on an Ubuntu* Virtual Machine (VM) and is intended for technical personnel who are proficient in the following:
 
 * One or more of the following hypervisors and their corresponding management stacks: 
     - VMware* vSphere
@@ -161,12 +161,12 @@ This document is intended to provide guidance for installing Intel® CIT on an U
     - Hyper-V 2012
 
 ##1.2 Overview
-Intel® Cloud Integrity Technology leverages Intel® TXT to provide a root of trust in the data center, enabling software-controlled visibility and policy enforcement of hardware-secured asset tags and launch-time measurements of the BIOS, Operating System (OS), and hypervisor. The trust and asset tag attestation information can then be used to provide workload verification, remediation, reporting, and compliance in both public and private cloud environments.
+Cloud Integrity Technology leverages Intel® TXT to provide a root of trust in the data center, enabling software-controlled visibility and policy enforcement of hardware-secured asset tags and launch-time measurements of the BIOS, Operating System (OS), and hypervisor. The trust and asset tag attestation information can then be used to provide workload verification, remediation, reporting, and compliance in both public and private cloud environments.
 
 ##1.3 The Chain of Trust
 The *Chain of Trust* begins with Intel® TXT, which acts as an unchanging hardware measurement agent, referred to as a hardware *Root of Trust*. By using Intel® TXT to measure software that in turn measures other software, a chain of trust can be established, where each step of the boot process measures the next step.
 
-Intel® Cloud Integrity Technology 2.2 extends the concept of the “chain of trust” using a remote Attestation Service to verify the measured server components against previously-stored known-good measurements, while previous incarnations were only capable of measuring the BIOS, OS kernel, and hypervisor components.
+Cloud Integrity Technology 2.2 extends the concept of the “chain of trust” using a remote Attestation Service to verify the measured server components against previously-stored known-good measurements, while previous incarnations were only capable of measuring the BIOS, OS kernel, and hypervisor components.
 
 ##1.4 Deployment Scenarios 
 **Figure 1** shows deployment scenarios for environments consisting of ESXi, Citrix XenServer, and Trust Agent servers. Depending on the individual deployment strategy, different deployment scenarios can also be considered.
@@ -176,7 +176,7 @@ Intel® Cloud Integrity Technology 2.2 extends the concept of the “chain of tr
 **Figure 1. Deployment Scenarios**
 
 ##1.5 Workflow
-**Figure 2** shows the high-level procedure required to configure host attestation using Intel® CIT.
+**Figure 2** shows the high-level procedure required to configure host attestation using CIT.
 
 ![](https://01.org/sites/default/files/users/u29489/workflow.jpg)
 
@@ -184,7 +184,7 @@ Intel® Cloud Integrity Technology 2.2 extends the concept of the “chain of tr
 
 **Basic Workflow Steps:**
 
-1.	Configure the Intel® CIT Attestation Server and its associated database.
+1.	Configure the CIT Attestation Server and its associated database.
 2.	Register and approve any required users with appropriate roles.
 3.	Install the Trust Agent on any Linux or Microsoft Windows hosts (not required for Citrix Xen or VMware environments).
 4.	Create BIOS and Virtual Machine Manager (VMM) Measured Launch Environments (MLEs) imported from known-good hosts to use as a basis for trust attestation.
@@ -194,11 +194,11 @@ Intel® Cloud Integrity Technology 2.2 extends the concept of the “chain of tr
 5.	Register hosts for attestation.
 6.	Verify host trust status.
 
-#2.0 Intel® Cloud Integrity Technology Components
-This section describes the various Intel® Cloud Integrity Technology components.
+#2.0 Cloud Integrity Technology Components
+This section describes the various Cloud Integrity Technology components.
 
 ##2.1 Attestation Server
-The Attestation Server component of Intel® CIT performs remote attestation of physical servers, comparing Intel® TXT measurements of BIOS, OS, Asset Tag, and other components against a database of *known-good* values. The attested trust status of each server is used to make policy decisions for workload placement.
+The Attestation Server component of CIT performs remote attestation of physical servers, comparing Intel® TXT measurements of BIOS, OS, Asset Tag, and other components against a database of *known-good* values. The attested trust status of each server is used to make policy decisions for workload placement.
 
 As a server boots, Intel® TXT begins extending measurements to a *Trusted Platform Module* (TPM). Each chain of trust component is measured, and these measurements are remotely verified using the Attestation Server.
 
@@ -211,8 +211,8 @@ The Trust Agent resides on physical servers and enables remote attestation capab
 
 The Trust Agent is supported for Microsoft Windows Server, Ubuntu and Red Hat Enterprise Linux (RHEL). The Trust Agent is unnecessary for VMware or Citrix Xen deployments.
  
-#3.0 Intel® Cloud Integrity Technology Setup
-This section describes the installation and configuration steps for each component of the Intel® CIT architecture.
+#3.0 Cloud Integrity Technology Setup
+This section describes the installation and configuration steps for each component of the CIT architecture.
 
 ##3.1 Preparing the Build Environment
 The following procedures were tested on an Ubuntu 14.04 host. Update your proxy settings if it is required.
@@ -296,7 +296,7 @@ To modify the environment files, follow these steps:
 
 		mvn -version
 
-##3.2 Intel® CIT Source Code
+##3.2 CIT Source Code
 ###3.2.1 Downloading the Source Code
 The source code must be downloaded at `/root`. When you clone, the default branch is master. Use this if the latest published code is required.
 
@@ -433,10 +433,10 @@ Once the project is built some binaries will be generated, below are the paths w
 `/root/opencit-contrib/cit-patched-tpm-tools/target`
 
 ##3.4 Installing the Attestation Server
-The Intel® CIT Attestation Server can be run as a VM or as a bare-metal server.
+The CIT Attestation Server can be run as a VM or as a bare-metal server.
 
 ###3.4.1 Package Dependencies
-The Intel® CIT Attestation Service requires the following packages:
+The CIT Attestation Service requires the following packages:
 
 * Monit (optional)
 * Logback (optional)
@@ -523,18 +523,18 @@ When the installation completes, the Attestation Service is running. If the web 
 The services can also be verified by running `mtwilson status` from the Attestation Service command line.
 
 ##3.5 Installing the Trust Agent
-Installation of the Intel® CIT Trust Agent differs for Linux and Windows hosts.
+Installation of the CIT Trust Agent differs for Linux and Windows hosts.
 
 ###3.5.1 Installing the Trust Agent - Linux (TPM 1.2)
 ####3.5.1.1 Package Dependencies
-The Intel® CIT Linux Trust Agent requires the following packages:
+The CIT Linux Trust Agent requires the following packages:
 
 * tboot
 * trousers
 * patched-tpm-tools
 
 ####3.5.1.2	Supported Operating Systems
-The Intel® CIT Linux Trust Agent for TPM 1.2 supports the following operating systems:
+The CIT Linux Trust Agent for TPM 1.2 supports the following operating systems:
 
 * Ubuntu 14.04
 * Red Hat Enterprise Linux 7.2
@@ -544,12 +544,12 @@ The following must be completed before installing the Trust Agent:
 
 * Supported server hardware including an Intel® Xeon® processor with Intel® Trusted Execution Technology activated in the system BIOS.
 * Trusted Platform Module (TPM 1.2) installed and activated in the system BIOS, with cleared ownership status.
-* System must be booted to a tboot 1 or higher boot option with Trousers and the Intel® CIT patched version of the TPM Tools package installed (for Trusted Boot provisioning steps, refer to [Section 8.1](#81-trusted-boot-provisioning)).
+* System must be booted to a tboot 1 or higher boot option with Trousers and the CIT patched version of the TPM Tools package installed (for Trusted Boot provisioning steps, refer to [Section 8.1](#81-trusted-boot-provisioning)).
 * Intel-provided `patched-tpm-tools` package must be installed (for Trusted Boot provisioning steps, refer to [Section 8.1](#81-trusted-boot-provisioning)).
-* Intel® CIT Attestation Service server installed and active.
+* CIT Attestation Service server installed and active.
 
 ####3.5.1.4 Installation
-To install the Intel® CIT Linux Trust Agent:
+To install the CIT Linux Trust Agent:
 
 1. Make sure TCP port 1443 is not blocked by firewall.
 
@@ -588,7 +588,7 @@ To install the Intel® CIT Linux Trust Agent:
 
 ###3.5.2 Installing the Trust Agent - Linux (TPM 2.0)
 ####3.5.2.1 Package Dependencies
-The Intel® CIT Linux Trust Agent for requires the following packages:
+The CIT Linux Trust Agent for requires the following packages:
 
 * TSS 2 packages
 * openssl
@@ -597,7 +597,7 @@ The Intel® CIT Linux Trust Agent for requires the following packages:
 The trousers and tpm2-tools are installed with the Trust Agent installer. Do not download these from the distro. Automatic installation requires access to package repositories, which may require an Internet connection.
 
 ####3.5.2.2 Supported Operating Systems
-The Intel® CIT Linux Trust Agent for TPM 2.0 supports the following operating systems:
+The CIT Linux Trust Agent for TPM 2.0 supports the following operating systems:
 
 * Ubuntu 16.04 LTS
 * Red Hat Enterprise Linux 7.2
@@ -608,10 +608,10 @@ The following must be completed before installing the Trust Agent:
 * Supported server hardware including an Intel® Xeon® processor with Intel® Trusted Execution Technology activated in the system BIOS.
 * Trusted Platform Module (TPM 2.0) installed and activated in the system BIOS, with cleared ownership status.
 * Intel-provided tboot_1.9.4 or higher with TPM 2.0 driver already enabled. (For Trusted Boot provisioning steps, refer to [Section 8.1.3](#813-linux-tpm-20---ubuntu)).
-* Intel® CIT Attestation Service server installed and active.
+* CIT Attestation Service server installed and active.
 
 ####3.5.2.4 Installation
-To install the Intel® CIT Linux Trust Agent:
+To install the CIT Linux Trust Agent:
 
 1. Create the `trustagent.env` answer file in the `/root/` directory (for configuration options, see [Section 5.9.2](#592-trust-agent---linux)).
 
@@ -632,7 +632,7 @@ When the installer completes, the Trust Agent will be running.
 ###3.5.3 Installing the Trust Agent - Windows (TPM 1.2/2.0)
 
 ####3.5.3.1 Package Dependencies
-The Intel® CIT Windows Trust Agent has the following software dependencies:
+The CIT Windows Trust Agent has the following software dependencies:
 
 * Microsoft Visual C++ Redistributable
 * Java JDK 7u51
@@ -640,7 +640,7 @@ The Intel® CIT Windows Trust Agent has the following software dependencies:
 If these are not already installed, the Trust Agent installer attempts to install them, which may require an Internet connection.
 
 ####3.5.3.2 Supported Operating Systems
-The Intel® CIT Windows Trust Agent supports the following operating systems:
+The CIT Windows Trust Agent supports the following operating systems:
 
 * Microsoft Windows Server 2012
 * Microsoft Hyper-V 2012
@@ -650,10 +650,10 @@ The following must be completed before installing the Trust Agent:
 
 * Supported server hardware including an Intel® Xeon® processor with Intel® Trusted Execution Technology activated in the system BIOS.
 * Trusted Platform Module installed and activated in the system BIOS, with cleared ownership status.
-* Intel® CIT Attestation Service server installed and active.
+* CIT Attestation Service server installed and active.
 
 ####3.5.3.4 Installation
-To install the Intel® CIT Windows Trust Agent:
+To install the CIT Windows Trust Agent:
 
 1. Execute the Trust Agent Windows installer.
 2. Copy the configuration settings as showed below, and enter the appropriate values: 
@@ -677,13 +677,13 @@ When the installation completes, the Trust Agent will be running in the backgrou
 
 #4.0	Getting Started
 ##4.1	Portal Overview
-The Intel® CIT Attestation Server web portal is made up of several tabs:
+The CIT Attestation Server web portal is made up of several tabs:
 
-* **Trust** — This tab contains functions related to trust assertion. The Trust Dashboard is the home page for the web portal, and lists the trust status of all hosts currently registered in the Intel® CIT attestation database. Other functions include the Bulk Refresh tool that enables the trust status of multiple hosts to be refreshed simultaneously along with the Reports tool that contains a history of trust refreshes done on all registered hosts.
-* **Host Management** — This tab contains functions related to registering, editing, and deleting hosts in the Intel® CIT Attestation Server. The Import tool allows for the automated registration of one or more hosts from a text file or a vCenter cluster. Note that whitelist MLEs must already exist before hosts can be added. The Add Host and Edit Host tools enable hosts to be manually, individually added or edited (for example, the Edit Host tool allows the MLEs used for trust attestation of a particular host to be changed in the event of a BIOS update). The View Host tool displays a list of all registered hosts and their relevant details, including MLE names, connection strings, and so on.
+* **Trust** — This tab contains functions related to trust assertion. The Trust Dashboard is the home page for the web portal, and lists the trust status of all hosts currently registered in the CIT attestation database. Other functions include the Bulk Refresh tool that enables the trust status of multiple hosts to be refreshed simultaneously along with the Reports tool that contains a history of trust refreshes done on all registered hosts.
+* **Host Management** — This tab contains functions related to registering, editing, and deleting hosts in the CIT Attestation Server. The Import tool allows for the automated registration of one or more hosts from a text file or a vCenter cluster. Note that whitelist MLEs must already exist before hosts can be added. The Add Host and Edit Host tools enable hosts to be manually, individually added or edited (for example, the Edit Host tool allows the MLEs used for trust attestation of a particular host to be changed in the event of a BIOS update). The View Host tool displays a list of all registered hosts and their relevant details, including MLE names, connection strings, and so on.
 * **Whitelist** — This tab contains functions relating to MLE management. The Import from Trusted Host tool enables MLEs to be automatically imported from a known-good host. Note that the MLE values are taken from the known-good host and stored in the database for attestation. The known-good host does not need to actually be registered for trust attestation, and if its own module/PCR values change and no longer matches the imported MLEs, it is flagged as un-trusted). Other tools include the Edit MLE, Edit OS, and Edit OEM tools, which allow MLEs, operating systems, and OEMs to be deleted and altered. Note that an OEM, OS, or MLE can only be deleted if no currently-registered hosts are using them.
-* **Asset Tag Management** — This tab contains functions surrounding creating and deploying asset tags. Functions include creating key/value pairs, creating selections of key/value pairs, and deploying selections to target hosts registered in the Intel® CIT Attestation Server.
-* **Administration** — This tab contains functions related to the administration of user accounts, the Intel® CIT Attestation Server certificates, and TLS policy management. Functions include viewing all user requests, approving users (and defining their roles), deleting users, extending the expiration of user accounts, creating/editing shared TLS policies, and downloading the various certificates used by Intel® CIT.
+* **Asset Tag Management** — This tab contains functions surrounding creating and deploying asset tags. Functions include creating key/value pairs, creating selections of key/value pairs, and deploying selections to target hosts registered in the CIT Attestation Server.
+* **Administration** — This tab contains functions related to the administration of user accounts, the CIT Attestation Server certificates, and TLS policy management. Functions include viewing all user requests, approving users (and defining their roles), deleting users, extending the expiration of user accounts, creating/editing shared TLS policies, and downloading the various certificates used by CIT.
 
 These tabs and their included functions are described in detail in the sections that follow. The portal URL is:
 
@@ -691,7 +691,7 @@ These tabs and their included functions are described in detail in the sections 
 
 ![](https://01.org/sites/default/files/users/u29489/cit-login-screen.jpg)
 
-**Figure 3. Intel® Cloud Integrity Technology Login Screen**
+**Figure 3. Cloud Integrity Technology Login Screen**
 
 ##4.2 Whitelist
 A *whitelist* consists of a series of PCR measurements that are considered to be known-good values for various host platforms. These values are then used as the basis of comparison for trust attestation.
@@ -828,7 +828,7 @@ This tool enables specific MLEs to be managed and deleted.
 
 Select **Whitelist > Edit MLE**.
 
-The default view shows all MLEs (both BIOS and VMM) currently in the Intel® CIT Attestation Server database.
+The default view shows all MLEs (both BIOS and VMM) currently in the CIT Attestation Server database.
 
 ![](https://01.org/sites/default/files/users/u29489/edit-measured-launch.jpg)
 
@@ -960,7 +960,7 @@ The **Add Host** tool enables hosts to be registered individually, and enables m
 
 ###4.3.5 Trust Dashboard
 Select **Trust > Dashboard**.
-The Trust Dashboard displays and refreshes the trust attestation of all hosts registered to Intel® CIT.
+The Trust Dashboard displays and refreshes the trust attestation of all hosts registered to CIT.
 
 * Trusted hosts appear with a green icons.
 * Un-trusted hosts appear as red icons.
@@ -994,19 +994,19 @@ The push method for asset tag provisioning is initiated by the asset tag managem
 
 **Prerequisites:**
 
-* One or more Citrix Xen or trust agent hosts registered in Intel® Cloud Integrity Technology.
+* One or more Citrix Xen or trust agent hosts registered in Cloud Integrity Technology.
 * Appropriate asset tags and asset selections to provision to the host(s) must have been created.
 
 **Procedure:**
 
-1. From the Intel® CIT portal, browse to **Asset Tag Management > Certificate Management**.
-2. Type the IP or hostname (as it appears in Intel® CIT), or the hardware UUID of the server to be provisioned in the **Hostname** field.
+1. From the CIT portal, browse to **Asset Tag Management > Certificate Management**.
+2. Type the IP or hostname (as it appears in CIT), or the hardware UUID of the server to be provisioned in the **Hostname** field.
 3. Using the **Tag Selection** drop-down box, choose the tag selection to be provisioned to the host, and click **Save**.
-This creates a new asset certificate, and imports it into the Intel® CIT database. The certificate is matched to the appropriate host for attestation using the host's hardware UUID.
+This creates a new asset certificate, and imports it into the CIT database. The certificate is matched to the appropriate host for attestation using the host's hardware UUID.
 4. Under **Search Certificates**, leaving all fields blank, click **Search** (this lists all asset certificates in the database). Users should see a certificate listed with the UUID entered.
 5. To the right of the certificate details, are several hyper-links. Click **Deploy**.
 6. New fields appear below the certificate list. Enter the IP address or hostname of the host (along with the username and password for an account with root privileges if the host is a Citrix XenServer). Click **Provision**. The asset certificate is provisioned host's TPM.
-7. Refresh the host status on the Intel® CIT server Trust Dashboard. The Asset Tag icon should turn green.
+7. Refresh the host status on the CIT server Trust Dashboard. The Asset Tag icon should turn green.
 
     >**Note:** For Citrix hosts, reboot to complete the provisioning process. Certificate 
               information is extended to PCR 22 after the reboot.
@@ -1018,17 +1018,17 @@ The push method for asset tag provisioning is initiated by the asset tag managem
 
 **Prerequisites:**
 
-* One or more Citrix Xen or trust agent hosts registered in Intel® Cloud Integrity Technology.
+* One or more Citrix Xen or trust agent hosts registered in Cloud Integrity Technology.
 * Appropriate asset tags and asset selections to provision to the host(s) must have been created.
 
 **Procedure:**
 
-1. From the Intel® CIT portal, browse to **Asset Tag Management > Provision Tags**.
+1. From the CIT portal, browse to **Asset Tag Management > Provision Tags**.
 2. Select the servers to be provisioned from the **Available Servers** list by double-clicking each server to be provisioned.
 3. In the **Tag Selection** box, choose either a pre-existing selection from the **Available Selections**
 tab, or select **Upload XML** to use an XML file.
 4. Click the **Provision** button at the bottom of the page. This automatically generates new asset certificates for each host using the specified selection of tags, and provision the asset certificates to all servers in the Servers to Provision list.
-5. Refresh the trust status on the Intel® CIT server Trust Dashboard.
+5. Refresh the trust status on the CIT server Trust Dashboard.
 
 ####4.3.8.3 Pull Provisioning Method
 The pull method for asset tag provisioning is initiated from the host by the provisioning agent. The agent works in two ways: it can send the UUID of the host to receive a pre-generated valid certificate if one exists, or the agent can send an XML file to the asset tag service, which creates certificates with tag selections according to the options in XML. In either case, the SHA1 hash value of the resulting certificate is written to the host's TPM.
@@ -1043,7 +1043,7 @@ The asset tag provisioning agent must be run from an operating system with certa
 * The asset tag provisioning image (`assettag.iso`).
 * The TPM for any hosts to be provisioned using the pull method must be in the clear state with Intel® TXT activated.
  
-    >**Note:** If provisioning a host running the trust agent using the pull method and the host is already registered for attestation in Intel® CIT, the TPM ownership does NOT need to be cleared. For trust agent hosts, boot to PXE, allow the  script to run, and then boot back into the normal OS.
+    >**Note:** If provisioning a host running the trust agent using the pull method and the host is already registered for attestation in CIT, the TPM ownership does NOT need to be cleared. For trust agent hosts, boot to PXE, allow the  script to run, and then boot back into the normal OS.
 
 **Procedure:**
 
@@ -1081,22 +1081,22 @@ The asset tag provisioning agent must be run from an operating system with certa
 **Prerequisites:**
 
 * An iPXE server configured.
-* The TPM of any ESXi hosts or trust agent hosts that are not registered in Intel® CIT must be set to the clear state and Intel® TXT/TPM must be active.
+* The TPM of any ESXi hosts or trust agent hosts that are not registered in CIT must be set to the clear state and Intel® TXT/TPM must be active.
 
-To provision a host, reboot it and use the **Boot Options** menu to boot to the provisioning PXE network during startup. The asset tag provisioning agent script automatically runs when the image loads. The script contacts the Intel® CIT server and retrieve the latest valid asset certificate for the host's hardware UUID. If no certificate exists, new certificates can be created using an XML file containing host UUIDs and the tag name/value pairs that should be assigned to them.
+To provision a host, reboot it and use the **Boot Options** menu to boot to the provisioning PXE network during startup. The asset tag provisioning agent script automatically runs when the image loads. The script contacts the CIT server and retrieve the latest valid asset certificate for the host's hardware UUID. If no certificate exists, new certificates can be created using an XML file containing host UUIDs and the tag name/value pairs that should be assigned to them.
 
 **Procedure:**
 
 1. Reboot the host to be provisioned.
 2. Enter the boot menu and select the network device on the PXE network. The system boots and the provisioning agent script runs.
-3. If the host is running ESXi or Citrix XenServer or is not yet registered in Intel® CIT, enter the BIOS and re-enable TPM (the script automatically clears the TPM ownership).
+3. If the host is running ESXi or Citrix XenServer or is not yet registered in CIT, enter the BIOS and re-enable TPM (the script automatically clears the TPM ownership).
 
-    >**Note:**This step is not required for trust agent hosts that are registered in Intel® CIT.
+    >**Note:**This step is not required for trust agent hosts that are registered in CIT.
 
 4. Reboot the host to its normal operating system.
 
 ####4.3.8.6 Asset Tag Visibility and Attestation
-After tag selections have been provisioned to hosts, the Intel® CIT Attestation Server can provide visibility and attestation for the asset tags. Registering a host with the Attestation Server after the host has been provisioned with asset tags enables the Attestation Server Trust Dashboard to display the tags provisioned to the host, and enables Intel® CIT to attest to the validity of the Asset Certificate.
+After tag selections have been provisioned to hosts, the CIT Attestation Server can provide visibility and attestation for the asset tags. Registering a host with the Attestation Server after the host has been provisioned with asset tags enables the Attestation Server Trust Dashboard to display the tags provisioned to the host, and enables CIT to attest to the validity of the Asset Certificate.
 
 After provisioning completes, follow the standard procedures for whitelisting and host registration. After hosts are registered, the Attestation Server Trust Dashboard page displays the new Asset Tag trust status. Hovering with the mouse over the Asset Tag trust icon displays the tags provisioned to the host.
 
@@ -1123,9 +1123,9 @@ This tool enables the retrieval of reports detailing the creation date, MLE info
 ###4.3.11 Administration
 
 ####4.3.11.1 User Account Registration
-While the default user (**admin** by default, unless renamed during setup) has access to all Intel® CIT Attestation Server roles and can perform all tasks, the Attestation Server supports the ability to add new users and to limit the tasks they can perform. Intel recommends that, after the Attestation Server is deployed, one or more new user accounts are created and that access to the administrative account is restricted.
+While the default user (**admin** by default, unless renamed during setup) has access to all CIT Attestation Server roles and can perform all tasks, the Attestation Server supports the ability to add new users and to limit the tasks they can perform. Intel recommends that, after the Attestation Server is deployed, one or more new user accounts are created and that access to the administrative account is restricted.
 
-Intel® Cloud Integrity Technology 2.2 adds the ability to create new roles. Roles are defined as a collection of one or more permissions that can then collectively be applied to users for access control. While the included Attestation Server *User Interface* (UI) does not incorporate functionality for making new roles, these functions are available programmatically (refer to Javadocs for full REST API documentation).
+Cloud Integrity Technology 2.2 adds the ability to create new roles. Roles are defined as a collection of one or more permissions that can then collectively be applied to users for access control. While the included Attestation Server *User Interface* (UI) does not incorporate functionality for making new roles, these functions are available programmatically (refer to Javadocs for full REST API documentation).
 
 Currently, permissions consist of a domain, an action, and a selection.
 
@@ -1133,14 +1133,14 @@ Currently, permissions consist of a domain, an action, and a selection.
 * Actions represent the specific permissions allowed within the domain. For instance, one permission might define access to the create action of the hosts domain, meaning this permission would enable the creation of new host objects (such as registering hosts with the Attestation Server).
 * Selections represent a filter that can be used to narrow down which specific items within a domain the permission applies to. Currently, an asterisk (*) can be used to refer to “all selections”.
 
-To maintain backwards compatibility, the roles from Intel® Cloud Integrity Technology 1.x have been re-created in the new security framework, and are included in the initial installation.
+To maintain backwards compatibility, the roles from Cloud Integrity Technology 1.x have been re-created in the new security framework, and are included in the initial installation.
  
 A description of the various roles and the procedure for creating new users follows.
 
-####4.3.11.2 Description of Intel® Cloud Integrity Technology Roles
-Following are the Intel® CIT roles:
+####4.3.11.2 Description of Cloud Integrity Technology Roles
+Following are the CIT roles:
 
-* **Security** — Manage access to Intel® CIT APIs, approve/reject access requests, and assign roles.
+* **Security** — Manage access to CIT APIs, approve/reject access requests, and assign roles.
 * **Whitelist** — Add/edit/delete OEM, OS, MLE records and import white-list MLEs.
 * **Attestation** — Add/edit/delete host records, assign MLE to a host, and get host trust status.
 * **Report** — Get host trust status.
@@ -1150,7 +1150,7 @@ Following are the Intel® CIT roles:
 ####4.3.11.3 New User Creation
 To create a new user:
 
-1. Connect to the Intel® CIT web portal. 
+1. Connect to the CIT web portal. 
 
         https://<Attestation_Server_IP_Address>:<port>/mtwilson-portal/index.html
 2. Click **Register** and create a new user.
@@ -1158,7 +1158,7 @@ To create a new user:
     2. Select a locale.
     3. Enter the password.
     4. Confirm the password.
-3. Login to the Intel® CIT Attestation Server portal with admin credentials (the values of MC_FIRST_USERNAME and MC_FIRST_PASSWORD in the *mtwilson.env* file that was used for installation).
+3. Login to the CIT Attestation Server portal with admin credentials (the values of MC_FIRST_USERNAME and MC_FIRST_PASSWORD in the *mtwilson.env* file that was used for installation).
 4. Select **Administration > Pending Requests** from the menu bar.
 5. The portal displays a list of pending user account approvals. To approve the registered user, click
 **Details**.
@@ -1172,7 +1172,7 @@ To create a new user:
 ####4.3.11.4 View Certificates
 Select **Administration > View Certificates**.
 
-The **View Certificates** tool enables the various certificates used by the Intel® CIT Attestation Server (including the Root CA certificate, the PrivacyCA certificate, the TLS certificate, and the SAML certificate) to be downloaded.
+The **View Certificates** tool enables the various certificates used by the CIT Attestation Server (including the Root CA certificate, the PrivacyCA certificate, the TLS certificate, and the SAML certificate) to be downloaded.
 
 Intel recommends backing up these certificates after installation. The default location for these certificates is the `/etc/intel/cloudsecurity` folder.
 
@@ -1187,7 +1187,7 @@ A TLS policy can be created for each individual host, or, if all TLS certificate
 
 For ESXi hosts, the TLS certificate is managed by vCenter Server. For any given number of ESXi hosts to be registered in the Attestation Server, only the TLS certificate of the vCenter Server that manages those ESXi hosts needs to be added to an Attestation Server TLS Policy.
 
-For legacy compatibility, the Intel® CIT 1.x TLS policies `TRUST_FIRST_CERTIFICAT`E and `INSECURE` can still be used, but are not enabled by default. To enable one or both of these TLS policies, set the `MTW_TLS_POLICY_ALLOW` variable in `mtwilson.env` prior to installation. For example:
+For legacy compatibility, the CIT 1.x TLS policies `TRUST_FIRST_CERTIFICAT`E and `INSECURE` can still be used, but are not enabled by default. To enable one or both of these TLS policies, set the `MTW_TLS_POLICY_ALLOW` variable in `mtwilson.env` prior to installation. For example:
 
     export MTW_TLS_POLICY_ALLOW=certificate,certificate-digest,public-key,public- keydigest,TRUST_FIRST_CERTIFICATE,INSECURE
 
@@ -1421,7 +1421,7 @@ The INSECURE TLS Policy effectively ignores TLS certificate verification.
 Whitelisting consists of extracting known-good MLE values to use for later attestation. While a known-good host is used to provide these values, the MLEs are stored in the Attestation Service database and are only changed when deleted or overwritten by user action. If the known-good host changes for any reason, the MLEs already captured are not updated unless a user with the appropriate roles repeats the white-listing procedure and overwrites the MLEs with new, updated values.
 
 Registration of the known-good host for attestation is optional.
-MLEs are divided into two types: BIOS and VMM. To register a given host, MLEs appropriate for that host's BIOS and OS/hypervisor configuration must already exist in the Intel® CIT database.
+MLEs are divided into two types: BIOS and VMM. To register a given host, MLEs appropriate for that host's BIOS and OS/hypervisor configuration must already exist in the CIT database.
 
 **For BIOS MLEs:**
 
@@ -1438,7 +1438,7 @@ MLEs are divided into two types: BIOS and VMM. To register a given host, MLEs ap
     **Note:** OEM and global VMM MLEs are specific to server platforms. If your data center consists of a single OS/hypervisor version but has dual-platform based servers, a separate VMM MLE is required for each of the two platforms even though the OS/hypervisor configuration is otherwise uniform.
  
 ##5.4 MLE Administration
-Intel® CIT automatically generates MLE names based on their classification as VMM or BIOLS MLEs, the specific type of MLE (Global, OEM, or Host), and details captured from the host during the import. These values include the server platform (Romley, Thurley, etc), the name and version numbers of the OEM, OS, BIOS, and hypervisor as appropriate. For example,
+CIT automatically generates MLE names based on their classification as VMM or BIOLS MLEs, the specific type of MLE (Global, OEM, or Host), and details captured from the host during the import. These values include the server platform (Romley, Thurley, etc), the name and version numbers of the OEM, OS, BIOS, and hypervisor as appropriate. For example,
 
     IBM_Thurley_VMware_ESXi_5.1.0-799733
 
@@ -1458,16 +1458,16 @@ When High Availability is enabled for a cluster of ESXi hosts, vCenter pushes an
 
 Modifying the installed features (Active Directory service, DNS, Hyper-V, and so on) on a Microsoft Windows Server system causes the extended measurement of PCR 13 and/or PCR 14 to change. Intel recommends rebooting hosts after enabling/disabling/upgrading features to ensure that the current measurements in the TPM correspond to the actual system configuration, so that the VMM measurements are uniform.
 
-When importing a new MLE when an existing MLE of the same version information already exists in the database, Intel® CIT automatically checks to see whether any PCRs or modules have changed. If they have, the default behavior is to add a new MLE without overwriting the original, with a numerical tag at the end of the name (001, 002, and so on). This can be overridden in the UI by selecting the **Overwrite** option on the **Import Whitelist MLE** page. This causes the Intel® CIT to overwrite the existing MLE regardless of whether any PCRs or modules have changed. Only the MLE of the selected type (VMM or BIOS, global, OEM, or host) and identical versions are overwritten.
+When importing a new MLE when an existing MLE of the same version information already exists in the database, CIT automatically checks to see whether any PCRs or modules have changed. If they have, the default behavior is to add a new MLE without overwriting the original, with a numerical tag at the end of the name (001, 002, and so on). This can be overridden in the UI by selecting the **Overwrite** option on the **Import Whitelist MLE** page. This causes the CIT to overwrite the existing MLE regardless of whether any PCRs or modules have changed. Only the MLE of the selected type (VMM or BIOS, global, OEM, or host) and identical versions are overwritten.
 
 In the case of an environment upgrade (like upgrading from one ESXi version to another), it is important to import the new whitelist MLE value first, before upgrading the remainder of the environment. After importing the new, updated MLEs, perform the production upgrade and then re-register the hosts. By re-registering the hosts, they are automatically assigned to the correct, updated MLEs.
 
 
 ##5.5 TLS Policy Overview
-Intel® CIT validates the authenticity of connections through the use of various TLS verification policies.
+CIT validates the authenticity of connections through the use of various TLS verification policies.
 
 ###5.5.1 TLS Policy Types
-The Intel® CIT Attestation Service uses six types of TLS policies:
+The CIT Attestation Service uses six types of TLS policies:
 
 <table>
   <tr>
@@ -1478,7 +1478,7 @@ The Intel® CIT Attestation Service uses six types of TLS policies:
   </tr>
   <tr>
     <td>Certificate</td>
-    <td>The certificate policy requires one or more trusted certificates or CA certificates and only connects to a peer whose certificate either is a trusted certificate or is signed by a CA that is trusted. This policy type also performs hostname verification. <br><b>Note:</b> The remote server's hostname must be resolvable from the Intel® CIT server.</td>
+    <td>The certificate policy requires one or more trusted certificates or CA certificates and only connects to a peer whose certificate either is a trusted certificate or is signed by a CA that is trusted. This policy type also performs hostname verification. <br><b>Note:</b> The remote server's hostname must be resolvable from the CIT server.</td>
     <td>Yes</td>
     <td>Yes</td>
   </tr>
@@ -1502,7 +1502,7 @@ The Intel® CIT Attestation Service uses six types of TLS policies:
   </tr>
   <tr>
     <td>TRUST_FIRST_CERTIFICATE</td>
-    <td>This policy stores the first certificate encountered when connecting to a host, and uses that certificate for all future TLS validation with that host. This was the default TLS policy used in Intel® Cloud Integrity,Technology 1.x, and is disabled by default.</td>
+    <td>This policy stores the first certificate encountered when connecting to a host, and uses that certificate for all future TLS validation with that host. This was the default TLS policy used in Cloud Integrity,Technology 1.x, and is disabled by default.</td>
     <td>Yes</td>
     <td>No</td>
   </tr>
@@ -1520,25 +1520,25 @@ TLS policies can be per-host or shared across multiple hosts.
 * **Per-Host** — A per-host TLS policy is an individual, per-host TLS policy. When the host is deleted, its per-host TLS policy is automatically deleted as well. Policies using the per-host scope can be created on the individual host registration and whitelisting UI pages, and edited on the **Edit Host** page for the appropriate host.
 * **Shared** — A shared TLS policy might be referenced by multiple host records. When a host is deleted that referenced a shared TLS policy, the shared policy continues to exist regardless if there are any remaining hosts that are referencing it. Shared policies must be explicitly deleted by the user. Shared policies of all types can be created and edited under the **Administration** tab.
  
-Intel® CIT requires a TLS policy to be defined for any remote host to which it connects. If no TLS policy is defined, or if the TLS information does not match the TLS policy, the connection fails.
+CIT requires a TLS policy to be defined for any remote host to which it connects. If no TLS policy is defined, or if the TLS information does not match the TLS policy, the connection fails.
 
 ###5.5.3 Default Policy Selection.
-Any shared-scope policy can be defined as the “default” TLS policy for a given Intel® CIT environment. For example, if all TLS certificates for all hosts in the attestation environment have been signed by the same CA certificate, that CA certificate can be used to create a shared-scope certificate policy, and this same policy could be used to validate all TLS connections with all attested hosts. By configuring this
-policy as the default TLS policy, Intel® CIT uses this specific policy for all hosts unless another policy is specified.
+Any shared-scope policy can be defined as the “default” TLS policy for a given CIT environment. For example, if all TLS certificates for all hosts in the attestation environment have been signed by the same CA certificate, that CA certificate can be used to create a shared-scope certificate policy, and this same policy could be used to validate all TLS connections with all attested hosts. By configuring this
+policy as the default TLS policy, CIT uses this specific policy for all hosts unless another policy is specified.
 
-In the Intel® CIT UI, this mostly means that the default policy is automatically selected from the drop- down list when registering hosts. From an API perspective, it means that, when calling a registration API, if no TLS policy is specifically defined in the call, the default TLS policy is used. Using a shared default policy that is valid across all hosts in the attestation environment can greatly simplify TLS policy and host management.
+In the CIT UI, this mostly means that the default policy is automatically selected from the drop- down list when registering hosts. From an API perspective, it means that, when calling a registration API, if no TLS policy is specifically defined in the call, the default TLS policy is used. Using a shared default policy that is valid across all hosts in the attestation environment can greatly simplify TLS policy and host management.
 
 **Note:** During installation, the only two shared-scope policies that might be available are `TRUST_FIRST_CERTIFICATE` and `INSECURE`, and these only if they have actually been enabled. All other policies must be user-created after installation.
 
-To define a default TLS policy, edit the `mtwilson.properties` file and set the value of `mtwilson.default.tls.policy.id` to either the UUID or the name of the shared-scope TLS policy to be set as the default. Restart Intel® CIT to affect the change.
+To define a default TLS policy, edit the `mtwilson.properties` file and set the value of `mtwilson.default.tls.policy.id` to either the UUID or the name of the shared-scope TLS policy to be set as the default. Restart CIT to affect the change.
 
-###5.5.4 Intel® Cloud Integrity Technology 1.x Behavior
-In Intel® Cloud Integrity Technology 1.x, only two policies were available to validate the TLS certificates of remote hosts: `TRUST_FIRST_CERTIFICATE` (default) and `INSECURE`.
+###5.5.4 Cloud Integrity Technology 1.x Behavior
+In Cloud Integrity Technology 1.x, only two policies were available to validate the TLS certificates of remote hosts: `TRUST_FIRST_CERTIFICATE` (default) and `INSECURE`.
 
 * **TRUST_FIRST_CERTIFICATE** recorded the first TLS certificate encountered when connecting to a host, and used that certificate to validate future connections.
 * **INSECURE** turned off all TLS certificate validation entirely (all connections were trusted regardless of TLS certificates).
 
-To configure Intel® Cloud Integrity Technology 2.2 to use the same TLS policy behavior as was used in Intel® Cloud Integrity Technology 1.x, configure the `mtwilson.properties` file with the following settings:
+To configure Cloud Integrity Technology 2.2 to use the same TLS policy behavior as was used in Cloud Integrity Technology 1.x, configure the `mtwilson.properties` file with the following settings:
 
     mtwilson.tls.policy.allow=TRUST_FIRST_CERTIFICATE 
     mtwilson.default.tls.policy.id=TRUST_FIRST_CERTIFICATE
@@ -1549,27 +1549,27 @@ This can be done automatically during installation by setting the following vari
     export MTW_DEFAULT_TLS_POLICY_ID=TRUST_FIRST_CERTIFICATE
 
 ##5.6 Database Configuration for Remote Database Servers
-By default, Intel® Cloud Integrity Technology deploys its own database on a local machine, it is also possible to use a remote database server. If using an external server is required, the remote database must be configured to accept remote connections.
+By default, Cloud Integrity Technology deploys its own database on a local machine, it is also possible to use a remote database server. If using an external server is required, the remote database must be configured to accept remote connections.
 
 For Postgres, edit the `/etc/postgresql/9.3/main/pg_hba.conf` file and add the following line:
 
     host    all     all    <IP RANGE>/<SUBNET>    password
 
-Using a remote Postgres database also requires modifying the `postgresql.conf` file (in the same folder as `pg_hba.conf`) to include the Intel® CIT server in the `listen_addresses` setting, which is commented out by default.
+Using a remote Postgres database also requires modifying the `postgresql.conf` file (in the same folder as `pg_hba.conf`) to include the CIT server in the `listen_addresses` setting, which is commented out by default.
  
     # - Connection Strings -
     listen_addresses = '*'
 
-Setting this value to “'*'” enables connections from all addresses. This can be restricted to only the Intel® CIT server(s), or to a specific IP range that includes the Intel® CIT server(s).
+Setting this value to “'*'” enables connections from all addresses. This can be restricted to only the CIT server(s), or to a specific IP range that includes the CIT server(s).
 
-Prior to running the Intel® CIT installation, the Intel® CIT user (`root` by default) and the database schema (`mw_as` by default) must be created on the remote database server, and full rights over the database must be given to the user. These steps are not required if the database resides on the same machine as the Intel® CIT services.
+Prior to running the CIT installation, the CIT user (`root` by default) and the database schema (`mw_as` by default) must be created on the remote database server, and full rights over the database must be given to the user. These steps are not required if the database resides on the same machine as the CIT services.
 
-##5.7 SSL Changes from Intel® CIT 1.x to Intel® CIT 2.x
-Intel® Cloud Integrity Technology 1.x releases use a default policy of `TRUST_FIRST_CERTIFICATE` that assumes that hosts are in a secure network when being registered with Intel® CIT. If there is an attacker on the network during registration, it is possible to mount a man-in-the-middle attack by exploiting this policy. It is possible to change the default policy, but other policies have limited support in Intel® CIT 1.x.
+##5.7 SSL Changes from CIT 1.x to CIT 2.x
+Cloud Integrity Technology 1.x releases use a default policy of `TRUST_FIRST_CERTIFICATE` that assumes that hosts are in a secure network when being registered with CIT. If there is an attacker on the network during registration, it is possible to mount a man-in-the-middle attack by exploiting this policy. It is possible to change the default policy, but other policies have limited support in CIT 1.x.
 
-Intel® Cloud Integrity Technology 2.2 releases improve on this by enabling the client to specify the TLS policy for each host registration as either insecure, a known public key, or a trusted certificate with hostname verification (with public key or certificates provided during registration). However, this change is only available in the v2 APIs because it would break compatibility with 1.x clients if it were made available in the v1 APIs.
+Cloud Integrity Technology 2.2 releases improve on this by enabling the client to specify the TLS policy for each host registration as either insecure, a known public key, or a trusted certificate with hostname verification (with public key or certificates provided during registration). However, this change is only available in the v2 APIs because it would break compatibility with 1.x clients if it were made available in the v1 APIs.
 
-Therefore, it is important to note that hosts registered using the v1 APIs of Intel® Cloud Integrity Technology 2.2 releases continue to use the server-configured default policy. When additional security is required, hosts should be registered using the v2 APIs that enable the TLS policy to be specified by the client.
+Therefore, it is important to note that hosts registered using the v1 APIs of Cloud Integrity Technology 2.2 releases continue to use the server-configured default policy. When additional security is required, hosts should be registered using the v2 APIs that enable the TLS policy to be specified by the client.
 For additional details, refer to [Section 4.3.11.5](#43115-tls-policy-management), **“TLS Policy Management”**.
 
 ##5.8 Command-Line Interface
@@ -1935,17 +1935,17 @@ After installation, configuration is managed by several `.properties` files loca
   <tr>
     <td><i>MTWILSON_API_BASEURL</i></td>
     <td>https://${MTWILSON_SERVER}:<br>8443/<br>mtwilson/v1</td>
-    <td>The Base URL for Intel® CIT v1 APIs.<br> This value should be set to:<br><i>"https://${MTWILSON_SERVER}:{PORT}/mtwilson/v1"</i><br>Replace <i>{PORT}</i> with the port for the<br> web server that is used (8443 for<br> Tomcat by default).</td>
+    <td>The Base URL for CIT v1 APIs.<br> This value should be set to:<br><i>"https://${MTWILSON_SERVER}:{PORT}/mtwilson/v1"</i><br>Replace <i>{PORT}</i> with the port for the<br> web server that is used (8443 for<br> Tomcat by default).</td>
   </tr>
   <tr>
     <td><i>MTWILSON_OWNER</i></td>
     <td>root</td>
-    <td>Sets the user that owns the<br> Intel® CIT installation (root by<br>default).This user is created if it does<br> not already exist.</td>
+    <td>Sets the user that owns the<br> CIT installation (root by<br>default).This user is created if it does<br> not already exist.</td>
   </tr>
   <tr>
     <td><i>MTWILSON_OWNER_PASSWORD</i></td>
     <td>mypassword</td>
-    <td>Sets the password for the Intel® CIT<br> owner user specified above if it does<br> not already exist. Not used if the user<br> already exists (does not change<br> existing passwords).</td>
+    <td>Sets the password for the CIT<br> owner user specified above if it does<br> not already exist. Not used if the user<br> already exists (does not change<br> existing passwords).</td>
   </tr>
   <tr>
     <td><i>MTWILSON_SERVER</i></td>
@@ -1975,17 +1975,17 @@ After installation, configuration is managed by several `.properties` files loca
   <tr>
     <td><i>MTWILSON_TAG_KEY_PASS</i></td>
     <td>mypassword</td>
-    <td>Intel® CIT tag key password.</td>
+    <td>CIT tag key password.</td>
   </tr>
   <tr>
     <td><i>MTWILSON_TAG_KEYSTORE</i></td>
     <td>/opt/mtwilson/configuration/ serverAtag.jks</td>
-    <td>Intel® CIT tag keystore<br>path.</td>
+    <td>CIT tag keystore<br>path.</td>
   </tr>
   <tr>
     <td><i>MTWILSON_TAG_KEYSTORE_PASS</i></td>
     <td>mypassword</td>
-    <td>Intel® CIT tag keystore<br>password.</td>
+    <td>CIT tag keystore<br>password.</td>
   </tr>
   <tr>
     <td><i>MTWILSON_TAG_SERVER_PRIVATE</i></td>
@@ -2015,7 +2015,7 @@ After installation, configuration is managed by several `.properties` files loca
   <tr>
     <td><i>POSTGRES_PASSWORD</i></td>
     <td>${DATABASE_PASSWORD}</td>
-    <td>The password for the Intel® CIT<br> database. This should not be changed,<br> as it is set by the<br> <i>DATABASE_PASSWORD</i> variable.</td>
+    <td>The password for the CIT<br> database. This should not be changed,<br> as it is set by the<br> <i>DATABASE_PASSWORD</i> variable.</td>
   </tr>
   <tr>
     <td><i>POSTGRES_PORTNUM</i></td>
@@ -2085,7 +2085,7 @@ After installation, configuration is managed by several `.properties` files loca
   <tr>
     <td><i>TOMCAT_SSL_CERT_CN</i></td>
     <td>${MTWILSON_SERVER}</td>
-    <td>The Common<br>Name (CN) of the SSL<br> certificate MUST contain the IP <br> Address or the hostname<br>of the <br>Intel® CITserver.<br>Use comma-separated values for<br> multiple CN entries (hostname, IP,<br> etc.). This needs to include the IP<br> Addresses for ALL adapters that <br> communicate with Intel® CIT.<br>Using the value of <br>${MTWILSON_SERVER}, 127.0.0.1 <br> and the IP Address for the PXE<br> network for Pull asset tag provisioning <br>(if Pull provisioning is used) is<br> recommended.</td>
+    <td>The Common<br>Name (CN) of the SSL<br> certificate MUST contain the IP <br> Address or the hostname<br>of the <br>CITserver.<br>Use comma-separated values for<br> multiple CN entries (hostname, IP,<br> etc.). This needs to include the IP<br> Addresses for ALL adapters that <br> communicate with CIT.<br>Using the value of <br>${MTWILSON_SERVER}, 127.0.0.1 <br> and the IP Address for the PXE<br> network for Pull asset tag provisioning <br>(if Pull provisioning is used) is<br> recommended.</td>
   </tr>
   <tr>
     <td><i>WEBSERVER_VENDOR</i></td>
@@ -2999,7 +2999,7 @@ Make changes in the temporary file:
   <tr>
     <td><i>JAVA_REQUIRED_VERSION</i></td>
     <td>Default: 1.7<br>Possible values: Java version number in the format “major.minor.patch_update”<br>Example: 1.7.0_51</td>
-    <td>Trust Agent for Intel® CIT uses features introduced in Java 7, so the minimum<br>value for this setting<br>is 1.7.</td>
+    <td>Trust Agent for CIT uses features introduced in Java 7, so the minimum<br>value for this setting<br>is 1.7.</td>
   </tr>
   <tr>
     <td><i>MTWILSON_API_PASSWORD</i></td>
@@ -3014,17 +3014,17 @@ Make changes in the temporary file:
   <tr>
     <td><i>MTWILSON_API_USERNAME</i></td>
     <td>Example: admin</td>
-    <td>Obtain this from the Intel® CIT Attestation Service server; this must be a valid Intel® CIT username with TPM enrollment permission.</td>
+    <td>Obtain this from the CIT Attestation Service server; this must be a valid CIT username with TPM enrollment permission.</td>
   </tr>
   <tr>
     <td><i>MTWILSON_TLS_CERT_SHA256</i></td>
     <td>No default value.</td>
-    <td>Obtain SHA256 from the Intel® CIT Attestation Service server:<br><i>sha256sum /etc/intel/cloudsecurity/ssl.crt</i></td>
+    <td>Obtain SHA256 from the CIT Attestation Service server:<br><i>sha256sum /etc/intel/cloudsecurity/ssl.crt</i></td>
   </tr>
   <tr>
     <td><i>REGISTER_TPM_PASSWORD=y</i></td>
     <td>REGISTER_TPM_PASSWORD=y</td>
-    <td>This environment variable is used for registering the TPM Owner Password<br>with the Intel® CIT Attestation Server so that once the,asset tag is provisioned, the password<br>is not needed.</td>
+    <td>This environment variable is used for registering the TPM Owner Password<br>with the CIT Attestation Server so that once the,asset tag is provisioned, the password<br>is not needed.</td>
   </tr>
   <tr>
     <td><i>TPM_OWNER_SECRET</i></td>
@@ -3034,7 +3034,7 @@ Make changes in the temporary file:
   <tr>
     <td><i>TPM_QUOTE_IPV4</i></td>
     <td>Default: true</td>
-    <td>When enabled<br>(not set or set to <b>true</b>) causes the challenger's nonce to be extended with the IP Address of the trusted host for quoting<br>to,prevent quote relay attacks. This is a new feature<br>in Intel® Cloud Integrity<br>Technology 2.x; the Intel® Cloud<br>Integrity Technology<br>1.x,equivalent is for this setting<br>to be disabled (set to <b>false</b>).</td>
+    <td>When enabled<br>(not set or set to <b>true</b>) causes the challenger's nonce to be extended with the IP Address of the trusted host for quoting<br>to,prevent quote relay attacks. This is a new feature<br>in Cloud Integrity<br>Technology 2.x; the Cloud<br>Integrity Technology<br>1.x,equivalent is for this setting<br>to be disabled (set to <b>false</b>).</td>
   </tr>
   <tr>
     <td><i>TPM_SRK_SECRET</i></td>
@@ -3119,7 +3119,7 @@ Make changes in the temporary file:
   <tr>
     <td><i>mtwilson.api.username=</i></td>
     <td>Example: admin</td>
-    <td>Obtain this from the Intel® CIT Attestation Service server.<br>This must be a valid username<br>with TPM enrollment permission.</td>
+    <td>Obtain this from the CIT Attestation Service server.<br>This must be a valid username<br>with TPM enrollment permission.</td>
   </tr>
   <tr>
     <td><i>mtwilson.tls.cert.sha256=</i></td>
@@ -3419,7 +3419,7 @@ Encrypt:
 ##5.11 High Availability Guidelines
 
 ###5.11.1 Attestation Service
-To maximize service availability in an environment where hypervisor-level high availability or fault tolerance solutions are impractical, unavailable, or insufficient, Intel recommends using a redundancy model featuring two (or more) Intel® Cloud Integrity Technology Attestation Server instances running on separate hosts accessing the same external database with traffic directed by a reverse-proxy server.
+To maximize service availability in an environment where hypervisor-level high availability or fault tolerance solutions are impractical, unavailable, or insufficient, Intel recommends using a redundancy model featuring two (or more) Cloud Integrity Technology Attestation Server instances running on separate hosts accessing the same external database with traffic directed by a reverse-proxy server.
 
 >**Note:** The shared database server should be configured for redundancy as well. However, database server configuration is beyond the scope of this document.
 
@@ -3491,7 +3491,7 @@ Following are the deployment instructions:
     * A failure is triggered when an HTTP request times out. In this case, the `max_fails=1` variable sets a single timeout to trigger a failure. This can be set higher, but doing so increases the amount of time before a failure is detected and remediated. The `fail_timeout=30s` variable tells NginX to leave a server flagged as failed for 30 seconds before trying again. Increasing this value can improve performance slightly when a failover has occurred (as every new request more than 30 seconds since the last failed flag re-attempts the primary server and thus has to wait for a timeout), but also delay the automatic fail-back to the primary server once it is recovered.
 
     * As an alternative to the active/passive configuration, the `ip_hash` line can be added to the beginning of the upstream section. Note that if `ip_hash` is used, remove the `max_fails`, `fail_timeout`, and `backup` arguments. This causes NginX to direct incoming traffic to an
-    Intel® CIT server in the upstream list based on a hash of the requesting machine's IP Address.
+    CIT server in the upstream list based on a hash of the requesting machine's IP Address.
     In this way, NginX can perform load balancing. Requests are divided evenly across all servers in the list, or the weight argument can be added to determine load ratios.
 
     * The `listen` and `server_name` variables tell NginX which specific IP and port to listen on and forward. Requests sent to other ports are not forwarded and receives a default NginX page. This can be configured to be a different page if desired. For more information, refer to the documentation for NginX at [http://nginx.org/en/docs/](http://nginx.org/en/docs/).
@@ -3566,11 +3566,11 @@ The following commands can be used to assist in any troubleshooting.
   </tr>
   <tr>
     <td>$ mtwilson setup</td>
-    <td>Reconfigure the IIntel® CIT certificates and credentials.<br><b>Note:</b> Only if previously deleted.<br>Does not overwrite existing.</td>
+    <td>Reconfigure the CIT certificates and credentials.<br><b>Note:</b> Only if previously deleted.<br>Does not overwrite existing.</td>
   </tr>
   <tr>
     <td>$ mtwilson status</td>
-    <td>Check the status of the Intel® CIT processes.</td>
+    <td>Check the status of the CIT processes.</td>
   </tr>
   <tr>
     <td>$ mtwilson tomcat-restart</td>
@@ -3582,11 +3582,11 @@ The following commands can be used to assist in any troubleshooting.
   </tr>
   <tr>
     <td>$ mtwilson uninstall</td>
-    <td>Uninstall Intel® CIT.</td>
+    <td>Uninstall CIT.</td>
   </tr>
   <tr>
     <td>$ mtwilson version</td>
-    <td>Check the currently running Intel® CIT version.</td>
+    <td>Check the currently running CIT version.</td>
   </tr>
   <tr>
     <td>$ mtwilson-portal setup</td>
@@ -3594,7 +3594,7 @@ The following commands can be used to assist in any troubleshooting.
   </tr>
   <tr>
     <td>$ reboot</td>
-    <td>Restart the Intel® CIT virtual machine.</td>
+    <td>Restart the CIT virtual machine.</td>
   </tr>
 </table>
 
@@ -3616,7 +3616,7 @@ Once TXT/TPM are enabled and activated, the host OS must be configured for Trust
 * Verify the TPM driver in case of TPM2.0
 * Booting using the tboot package.
 * The trousers package to talk to the TPM.
-* The Intel® Cloud Integrity Technology patched version of the 
+* The Cloud Integrity Technology patched version of the 
 
 TPM Tools package in order to work correctly with the Trust Agent. This is a prerequisite step for configuring the Trust Agent on any Linux host.
 
@@ -4046,23 +4046,23 @@ This utility allows ownership to be taken (if the password is known), cleared, a
 
 When upgrading the BIOS, OS, or hypervisor versions, import new MLEs from a previously upgraded known good host as per the normal Whitelisting guidelines. As each other registered host is upgraded, either edit the host in the Attestation Server (**Host Management > Edit Host**) and re-select the MLEs used as appropriate, or delete the host (**Most Management > Delete Host**) and repeat the registration process, which automatically selects the correct MLEs if available.
 
-**Does the Intel® CIT Attestation Server require an Internet connection?**
+**Does the CIT Attestation Server require an Internet connection?**
 
-The Intel® CIT Attestation Server installer needs access to package repositories so that prerequisite packages can be installed. An Internet connection is not required by Intel® CIT after installation.
+The CIT Attestation Server installer needs access to package repositories so that prerequisite packages can be installed. An Internet connection is not required by CIT after installation.
 
-**Does Intel® CIT need any firewall exceptions?**
+**Does CIT need any firewall exceptions?**
 
-Intel® CIT requires the ports used by the web server (8443 for Tomcat) be open. If your configuration includes a remote database, the database port must be open as well (5432 for PostgreSQL, by default). The Trust Agent communicates over port 1443 by default.
+CIT requires the ports used by the web server (8443 for Tomcat) be open. If your configuration includes a remote database, the database port must be open as well (5432 for PostgreSQL, by default). The Trust Agent communicates over port 1443 by default.
 
 **Can we have a whitelist server in a production environment?**
 
 Intel strongly recommends configuring all whitelist servers in an isolated, non-production environment, but this is not a requirement. After the whitelist MLEs are configured, the server(s) used to generate the MLEs can be moved to production.
 
-**Does the Intel® CIT Attestation Server database use a single-tenant model?**
+**Does the CIT Attestation Server database use a single-tenant model?**
 
-Yes, the Intel® CIT database uses a single-tenant model.
+Yes, the CIT database uses a single-tenant model.
 
-**What non-Intel® CIT services are used in the Intel® Cloud Integrity Technology 2.2 release?**
+**What non-CIT services are used in the Cloud Integrity Technology 2.2 release?**
 * Tomcat 7.0.34
 * PostgreSQL 9.3
 * Monit
@@ -4070,11 +4070,11 @@ Yes, the Intel® CIT database uses a single-tenant model.
 
 **What are the minimum required versions for the database and web server components?**
 
-Intel® Cloud Integrity Technology 2.2 requires Tomcat 7.0.34 as well as PostgreSQL 9.3 as minimum versions.
+Cloud Integrity Technology 2.2 requires Tomcat 7.0.34 as well as PostgreSQL 9.3 as minimum versions.
 
-**How can I restart the Intel® CIT Attestation Server services if the services are not responding?**
+**How can I restart the CIT Attestation Server services if the services are not responding?**
 
-If the Intel® CIT Attestation Server is not responding, restart the JVM processes using the following command:
+If the CIT Attestation Server is not responding, restart the JVM processes using the following command:
 
 	$ mtwilson restart
 
@@ -4082,26 +4082,26 @@ If the Intel® CIT Attestation Server is not responding, restart the JVM process
 
 Yes, the Attestation Server supports high availability. If the application server hangs or otherwise fails, it automatically restarts without additional manual input by the monit process monitoring service. This functionality requires the **monit** option in the `.env` file during installation. Additional functionality is provided by VMware High Availability. The Attestation Server can also be configured in an Active/ Passive or Active/Active mode using a shared database. For additional options, refer to [Section 5.11](#511-high-availability-guidelines), **“High Availability Guidelines”** and the documentation for your specific hypervisor.
 
-**What are the password requirements for Intel® CIT?**
+**What are the password requirements for CIT?**
 
-Intel® CIT does not have any internal requirements for password length or complexity. However, the database servers (MySQL and PostgreSQL) do have special character restrictions. The following characters cannot be used in a database password:
+CIT does not have any internal requirements for password length or complexity. However, the database servers (MySQL and PostgreSQL) do have special character restrictions. The following characters cannot be used in a database password:
 
 / \ | '
 
-If using PostgreSQL for the Intel® CIT database, the following additional characters cannot be used:
+If using PostgreSQL for the CIT database, the following additional characters cannot be used:
 
 & * ()
 
 **Can the database password be changed?**
 
-The database passwords can be changed at any time. A command-line script is included with tIntel® CIT to automate this process, and automatically changes the database password and update the relevant Intel® CIT configuration files.
+The database passwords can be changed at any time. A command-line script is included with CIT to automate this process, and automatically changes the database password and update the relevant CIT configuration files.
 
 	$ mtwilson change-db-pass
 
 The script prompts for a new password, and automatically updates the database password in the existing configuration files and the database itself. If the properties files have been encrypted (refer to [Section 5.10](#510-security-configuration) for details on encrypting the properties files), the `$MTWILSON_PASSWORD` environment variable needs to be set with the encryption password before running the `change-db-pass` command.
 
 The database password can also be changed manually. Users need to change the password for the database user directly in MySQL or Postgres, update each of the `db.password` parameters in the
-`.properties` files in `/etc/intel/cloudsecurity`, and restart the Intel® CIT services. The manual commands for changing passwords in MySQL and PostgreSQL are:
+`.properties` files in `/etc/intel/cloudsecurity`, and restart the CIT services. The manual commands for changing passwords in MySQL and PostgreSQL are:
 
 For MySQL:
 
