@@ -3917,14 +3917,12 @@ Before to install be sure to update your OS.
 
 	[https://sourceforge.net/projects/tboot/files/tboot](https://sourceforge.net/projects/tboot/files/tboot)
 
-3.	Install tboot 1.9.4 or higher with dpkg.
+        Compile and install.
 
-		# dpkg –i tboot-1.9.4-3.hd.x86_64.deb
-
-4.	Use the `txt-stat` command to verify txt state:
+3.	Use the `txt-stat` command to verify txt state:
 
 		TXT measured launch: FALSE
-5.	Change the grub boot loader to make Tboot the default boot option (below is an example):
+4.	Change the grub boot loader to make Tboot the default boot option (below is an example):
 
 		# cd /etc/grub.d/
 		# ls –la
@@ -3938,7 +3936,7 @@ Before to install be sure to update your OS.
 		#  nano /etc/default/grub
 		#  update-grub
 
-6.	Install virtualization packages.
+5.	Install virtualization packages.
 
 		# apt-get install kvm qemu-kvm libvirt-bin virtinst bridge-utils virt-manager
 
@@ -3952,9 +3950,9 @@ Before to install be sure to update your OS.
 		Using API: QEMU 1.3.1
 		Running hypervisor: QEMU 2.5.0
 
-7.	Reboot. Ensure that as the system boots using the Tboot option.
+6.	Reboot. Ensure that as the system boots using the Tboot option.
 
-8.	After the OS loads, use the `txt-stat` command to verify that the system has successfully launched in Trusted Boot mode. If successful, at the top of the output of `txt-stat` you should see:
+7.	After the OS loads, use the `txt-stat` command to verify that the system has successfully launched in Trusted Boot mode. If successful, at the top of the output of `txt-stat` you should see:
 
 		"TXT measured launch: TRUE"
 
