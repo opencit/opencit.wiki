@@ -3913,9 +3913,14 @@ Before to install be sure to update your OS.
 ###8.1.3 Linux (TPM 2.0) - Ubuntu 
 1.	Enable TPM 2.0 Drivers in the OS.
 
-2.	Follow the instructions at the following link to compile and install tboot 1.9.4 or later:
-
-	[https://sourceforge.net/p/tboot/wiki/Home/](https://sourceforge.net/p/tboot/wiki/Home/)
+2.	Compile and install tboot 1.9.4
+   
+        apt-get install mercurial
+        hg clone http://hg.code.sf.net/p/tboot/code tboot-code
+        cd tboot-code/tboot
+        make install
+        cd ../utils
+        make install   #Run as root user
 
 3.	Use the `txt-stat` command to verify txt state:
 
@@ -3958,9 +3963,14 @@ Before to install be sure to update your OS.
 
 1.	Enable TPM 2.0 Drivers in the OS.
 
-2.	Follow the instructions at the following link to compile and install tboot 1.9.4 or later:
+2.	Compile and install tboot 1.9.4
+   
+        Install mercurial package first, then
+        hg clone http://hg.code.sf.net/p/tboot/code tboot-code cd tboot-code/tboot 
+        make install 
+        cd ../utils 
+        make install 
 
-	[https://sourceforge.net/p/tboot/wiki/Home/](https://sourceforge.net/p/tboot/wiki/Home/)
 3.	Use the `txt-stat` command to verify txt state:
 
 		TXT measured launch: FALSE
