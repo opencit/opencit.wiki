@@ -3916,7 +3916,7 @@ Before to install be sure to update your OS.
 2.	Download and install tboot 1.9.5 from [here](https://sourceforge.net/projects/tboot/).   
 3.	Use the `txt-stat` command to verify txt state:
 
-		TXT measured launch: FALSE
+		TXT measured launch: TRUE
 4.	Change the grub boot loader to make Tboot the default boot option (below is an example):
 
 		# cd /etc/grub.d/
@@ -3959,7 +3959,7 @@ Before to install be sure to update your OS.
 
 3.	Use the `txt-stat` command to verify txt state:
 
-		TXT measured launch: FALSE
+		TXT measured launch: TRUE
 4.	Change the grub boot loader to make Tboot the default boot option (below is an example):
 	
 		# cd /etc/grub.d/
