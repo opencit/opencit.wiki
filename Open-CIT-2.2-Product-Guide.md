@@ -607,7 +607,7 @@ The following must be completed before installing the Trust Agent:
 
 * Supported server hardware including an Intel® Xeon® processor with Intel® Trusted Execution Technology activated in the system BIOS.
 * Trusted Platform Module (TPM 2.0) installed and activated in the system BIOS, with cleared ownership status.
-* Intel-provided tboot_1.9.4 or higher with TPM 2.0 driver already enabled. (For Trusted Boot provisioning steps, refer to [Section 8.1.3](#813-linux-tpm-20---ubuntu)).
+* Intel-provided tboot_1.9.5 or higher with TPM 2.0 driver already enabled. (For Trusted Boot provisioning steps, refer to [Section 8.1.3](#813-linux-tpm-20---ubuntu)).
 * CIT Attestation Service server installed and active.
 
 ####3.5.2.4 Installation
@@ -3913,15 +3913,7 @@ Before to install be sure to update your OS.
 ###8.1.3 Linux (TPM 2.0) - Ubuntu 
 1.	Enable TPM 2.0 Drivers in the OS.
 
-2.	Compile and install tboot 1.9.4
-   
-        apt-get install mercurial
-        hg clone http://hg.code.sf.net/p/tboot/code tboot-code
-        cd tboot-code/tboot
-        make install
-        cd ../utils
-        make install   #Run as root user
-
+2.	Download and install tboot 1.9.5 from [here](https://sourceforge.net/projects/tboot/).   
 3.	Use the `txt-stat` command to verify txt state:
 
 		TXT measured launch: FALSE
@@ -3963,13 +3955,7 @@ Before to install be sure to update your OS.
 
 1.	Enable TPM 2.0 Drivers in the OS.
 
-2.	Compile and install tboot 1.9.4
-   
-        Install mercurial package first, then
-        hg clone http://hg.code.sf.net/p/tboot/code tboot-code cd tboot-code/tboot 
-        make install 
-        cd ../utils 
-        make install 
+2.	Download and install tboot 1.9.5 from [here](https://sourceforge.net/projects/tboot/).
 
 3.	Use the `txt-stat` command to verify txt state:
 
