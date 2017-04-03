@@ -59,7 +59,7 @@
 		* [4.3.2 Registering Hosts Using a Flat File](#432-registering-hosts-using-a-flat-file)	
 		* [4.3.3 Registering ESXi Hosts by Cluster](#433-registering-esxi-hosts-by-cluster)	
 		* [4.3.4 Manual Host Registration](#434-manual-host-registration)	
-		* [4.3.5 Trust Dashboard](#435-trust-dashboard)	
+		* [4.3.5 Trust Dashboard](#435-trust-dashbomard)	
 		* [4.3.6 Trust Assertion Details](#436-trust-assertion-details)	
 		* [4.3.7 Trust Report](#437-trust-report)	
 		* [4.3.8 Asset Tag Provisioning](#438-asset-tag-provisioning)
@@ -3739,7 +3739,7 @@ Before to install be sure to update your OS.
     >**Note:** Be sure the variable `savedefault` is in the new entry otherwise add it.
 8. Find the line related to the multiboot process and add this parameter at the end of the line:
 
-		measure_nv=true
+		measure_nv=true extpol=embedded
 	The `measure_nv=true` value helps you enable Asset Tag functionality.
 9. Update the menuentry title adding a `TCB-` prexif.
 
@@ -3758,7 +3758,7 @@ Before to install be sure to update your OS.
                search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
              fi
              echo    'Loading tboot 1.8.1 ...'
-             multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory measure_nv=true
+             multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory measure_nv=true extpol=embedded
              echo    'Loading Linux 3.16.0-30-generic ...'
              module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic 
              root=UUID=8be44679-ae31-4195-9a7f-e4fc6670f1bc ro   intel_iommu=on
@@ -3866,7 +3866,7 @@ Before to install be sure to update your OS.
 
 8. Find the line related to the multiboot process and add this parameter at the end of the line:
 
-	measure_nv=true
+	measure_nv=true extpol=embedded
 
 	The `measure_nv=true` value helps you enable Asset Tag functionality.
 
@@ -3885,7 +3885,7 @@ Before to install be sure to update your OS.
            search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
          fi
          echo    'Loading tboot 1.8.1 ...'
-         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory measure_nv=true
+         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory measure_nv=true extpol=embedded
          echo    'Loading Linux 3.16.0-30-generic ...'
          module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic root=UUID=8be44679-ae31-4195-9a7f-e4fc6670f1bc ro   intel_iommu=on
          echo    'Loading initial ramdisk ...'
