@@ -481,7 +481,7 @@ To install the Attestation Service, follow these steps:
         export PRIVACYCA_DOWNLOAD_USERNAME=pcaadmin
         export PRIVACYCA_DOWNLOAD_PASSWORD=password
    		######################################################################################################################
-        export MTWILSON_TLS_POLICY_ALLOW="certificate,certificate-digest,public-key,public-key- digest,TRUST_FIRST_CERTIFICATE"
+        export MTWILSON_TLS_POLICY_ALLOW="certificate,certificate-digest,public-key,public-key-digest,TRUST_FIRST_CERTIFICATE"
         export MTWILSON_DEFAULT_TLS_POLICY_ID="TRUST_FIRST_CERTIFICATE"
         ######################################################################################################################
         export LOG_ROTATION_PERIOD=daily
