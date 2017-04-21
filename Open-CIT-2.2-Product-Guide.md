@@ -513,7 +513,6 @@ To install the Attestation Service, follow these steps:
         export PRIVACYCA_SERVER=${MTWILSON_SERVER}
         export INSTALLED_MARKER_FILE=/var/opt/intel/.mtwilsonInstalled
         
-######################################################################################################################    
         export MTWILSON_TAG_SERVER_PRIVATE=${MTWILSON_SERVER}
         export MTWILSON_TAG_ADMIN_USERNAME=tagadmin
         export MTWILSON_TAG_ADMIN_PASSWORD=changeit
