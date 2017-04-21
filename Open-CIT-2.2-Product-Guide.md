@@ -512,7 +512,7 @@ To install the Attestation Service, follow these steps:
         export TOMCAT_SSL_CERT_CN=${MTWILSON_SERVER},127.0.0.1,192.168.1.59
         export PRIVACYCA_SERVER=${MTWILSON_SERVER}
         export INSTALLED_MARKER_FILE=/var/opt/intel/.mtwilsonInstalled
-
+        
 ######################################################################################################################    
         export MTWILSON_TAG_SERVER_PRIVATE=${MTWILSON_SERVER}
         export MTWILSON_TAG_ADMIN_USERNAME=tagadmin
