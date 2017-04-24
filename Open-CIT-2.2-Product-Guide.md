@@ -1,4 +1,4 @@
-#Contents
+# Contents
 * [1.0 Introduction](#10-introduction)
 	* [1.1 Audience](#11-audience)	
 	* [1.2 Overview](#12-overview)	
@@ -30,7 +30,7 @@
 	* [3.5 Installing the Trust Agent](#35-installing-the-trust-agent)	
 		* [3.5.1 Installing the Trust Agent - Linux (TPM 1.2)](#351-installing-the-trust-agent---linux-tpm-12)
 			* [3.5.1.1 Package Dependencies](#3511-package-dependencies)
-			* [3.5.1.2 Supported Operating Systems](#3512-supported-operating-systems)
+			* [3.5.1.2 Supported Operating Systems](#3512supported-operating-systems)
 			* [3.5.1.3 Prerequisites](#3513-prerequisites)
 			* [3.5.1.4 Installation](#3514-installation)
 		* [3.5.2 Installing the Trust Agent - Linux (TPM 2.0)](#352-installing-the-trust-agent---linux-tpm-20)
@@ -43,8 +43,8 @@
 			* [3.5.3.2 Supported Operating Systems](#3532-supported-operating-systems)
 			* [3.5.3.3 Prerequisites](#3533-prerequisites)
 			* [3.5.3.4 Installation](#3534-installation)
-* [4.0 Getting Started](#40----getting-started)	
-	* [4.1 Portal Overview](#41---portal-overview)	
+* [4.0 Getting Started](#40getting-started)	
+	* [4.1 Portal Overview](#41portal-overview)	
 	* [4.2 Whitelist](#42-whitelist)	
 		* [4.2.1 Importing Whitelist MLEs](#421-importing-whitelist-mles)	
 		* [4.2.2 Importing Whitelist MLE Values from a Windows Trust Agent Host](#422-importing-whitelist-mle-values-from-a-windows-trust-agent-host)	
@@ -59,7 +59,7 @@
 		* [4.3.2 Registering Hosts Using a Flat File](#432-registering-hosts-using-a-flat-file)	
 		* [4.3.3 Registering ESXi Hosts by Cluster](#433-registering-esxi-hosts-by-cluster)	
 		* [4.3.4 Manual Host Registration](#434-manual-host-registration)	
-		* [4.3.5 Trust Dashboard](#435-trust-dashbomard)	
+		* [4.3.5 Trust Dashboard](#435-trust-dashboard)	
 		* [4.3.6 Trust Assertion Details](#436-trust-assertion-details)	
 		* [4.3.7 Trust Report](#437-trust-report)	
 		* [4.3.8 Asset Tag Provisioning](#438-asset-tag-provisioning)
@@ -148,10 +148,10 @@
 		* [8.1.6 Microsoft Windows Server 2012 (TPM 1.2/2.0)](#816-microsoft-windows-server-2012-tpm-1220)	
 * [9.0 Frequently Asked Questions](#90-frequently-asked-questions)	
 
-#1.0 Introduction
+# 1.0 Introduction
 Cloud Integrity Technology 2.2 (CIT) provides visibility into the cloud data center leveraging Intel processors with Intel® Trusted Execution Technology (Intel® TXT) to establish a root of trust and enable hardware/hypervisor-layer trust adn asset tag compliance management.
 
-##1.1 Audience
+## 1.1 Audience
 This document is intended to provide guidance for installing CIT on an Ubuntu* Virtual Machine (VM) and is intended for technical personnel who are proficient in the following:
 
 * One or more of the following hypervisors and their corresponding management stacks: 
@@ -160,22 +160,22 @@ This document is intended to provide guidance for installing CIT on an Ubuntu* V
     - Kernel-based Virtual Machine (KVM)
     - Hyper-V 2012
 
-##1.2 Overview
+## 1.2 Overview
 Cloud Integrity Technology leverages Intel® TXT to provide a root of trust in the data center, enabling software-controlled visibility and policy enforcement of hardware-secured asset tags and launch-time measurements of the BIOS, Operating System (OS), and hypervisor. The trust and asset tag attestation information can then be used to provide workload verification, remediation, reporting, and compliance in both public and private cloud environments.
 
-##1.3 The Chain of Trust
+## 1.3 The Chain of Trust
 The *Chain of Trust* begins with Intel® TXT, which acts as an unchanging hardware measurement agent, referred to as a hardware *Root of Trust*. By using Intel® TXT to measure software that in turn measures other software, a chain of trust can be established, where each step of the boot process measures the next step.
 
 Cloud Integrity Technology 2.2 extends the concept of the “chain of trust” using a remote Attestation Service to verify the measured server components against previously-stored known-good measurements, while previous incarnations were only capable of measuring the BIOS, OS kernel, and hypervisor components.
 
-##1.4 Deployment Scenarios 
+## 1.4 Deployment Scenarios 
 **Figure 1** shows deployment scenarios for environments consisting of ESXi, Citrix XenServer, and Trust Agent servers. Depending on the individual deployment strategy, different deployment scenarios can also be considered.
 
 ![](https://01.org/sites/default/files/users/u29489/deployment.png)
 
 **Figure 1. Deployment Scenarios**
 
-##1.5 Workflow
+## 1.5 Workflow
 **Figure 2** shows the high-level procedure required to configure host attestation using CIT.
 
 ![](https://01.org/sites/default/files/users/u29489/workflow.jpg)
@@ -194,10 +194,10 @@ Cloud Integrity Technology 2.2 extends the concept of the “chain of trust” u
 5.	Register hosts for attestation.
 6.	Verify host trust status.
 
-#2.0 Cloud Integrity Technology Components
+# 2.0 Cloud Integrity Technology Components
 This section describes the various Cloud Integrity Technology components.
 
-##2.1 Attestation Server
+## 2.1 Attestation Server
 The Attestation Server component of CIT performs remote attestation of physical servers, comparing Intel® TXT measurements of BIOS, OS, Asset Tag, and other components against a database of *known-good* values. The attested trust status of each server is used to make policy decisions for workload placement.
 
 As a server boots, Intel® TXT begins extending measurements to a *Trusted Platform Module* (TPM). Each chain of trust component is measured, and these measurements are remotely verified using the Attestation Server.
@@ -206,18 +206,18 @@ Known-good measurements for each of these components can be directly imported fr
 
 Each server to be attested is registered with the Attestation Server. This process includes setting the expected values for future attestations, and the generation of the *Attestation Identity Key* (AIK). The AIK is an asymmetric key pair generated by the host's TPM for the purpose of cryptographically securing attestation quotes for transmission to the Attestation Server.
 
-##2.2 Trust Agent
+## 2.2 Trust Agent
 The Trust Agent resides on physical servers and enables remote attestation capabilities. The Agent maintains ownership of the server's TPM, allowing secure attestation quotes to be sent to the Attestation Service.
 
 The Trust Agent is supported for Microsoft Windows Server, Ubuntu and Red Hat Enterprise Linux (RHEL). The Trust Agent is unnecessary for VMware or Citrix Xen deployments.
  
-#3.0 Cloud Integrity Technology Setup
+# 3.0 Cloud Integrity Technology Setup
 This section describes the installation and configuration steps for each component of the CIT architecture.
 
-##3.1 Preparing the Build Environment
+## 3.1 Preparing the Build Environment
 The following procedures were tested on an Ubuntu 14.04 host. Update your proxy settings if it is required.
 
-###3.1.1 Installing the Required Packages
+### 3.1.1 Installing the Required Packages
 To install the required packages, execute the following commands:
 
 	# cd /root
@@ -226,7 +226,7 @@ To install the required packages, execute the following commands:
 
 	# apt-get install ssh ant makeself git make gcc g++ openssl libssl-dev unzip nsis zip -y
 
-###3.1.2 Installing the Java Development Kit (JDK)
+### 3.1.2 Installing the Java Development Kit (JDK)
 To install the JDK, follow these steps:
 
 1. Get the JDK from the following URL:
@@ -254,7 +254,7 @@ To install the JDK, follow these steps:
 
 		# ln -s /etc/alternatives/javac
 
-###3.1.3 Installing Apache Maven 3.3.3
+### 3.1.3 Installing Apache Maven 3.3.3
 To install Apache Maven 3.3.3, follow these steps:
 
 1. Download the binary from repository with the following command:
@@ -269,7 +269,7 @@ To install Apache Maven 3.3.3, follow these steps:
 
         # mv apache-maven-3.3.1 /usr/local
  
-###3.1.4 Editing *setting.xml*
+### 3.1.4 Editing *setting.xml*
 If you need proxy settings, do so in the `/usr/local/apache-maven-3.3.1/conf/settings.xml` file. It is located in the conf directory of your maven app directory:
 
     <proxy>
@@ -280,7 +280,7 @@ If you need proxy settings, do so in the `/usr/local/apache-maven-3.3.1/conf/set
         <port>YourProxyPort</port>
     </proxy>
 
-###3.1.5 Modifying Environment Files
+### 3.1.5 Modifying Environment Files
 To modify the environment files, follow these steps:
 
 1. Add environment variables to `~/.bashrc`.
@@ -296,8 +296,8 @@ To modify the environment files, follow these steps:
 
 		mvn -version
 
-##3.2 CIT Source Code
-###3.2.1 Downloading the Source Code
+## 3.2 CIT Source Code
+### 3.2.1 Downloading the Source Code
 The source code must be downloaded at `/root`. When you clone, the default branch is master. Use this if the latest published code is required.
 
 	# cd /root
@@ -310,7 +310,7 @@ The source code must be downloaded at `/root`. When you clone, the default branc
 
 	# git clone https://github.com/opencit/opencit/
 
-###3.2.2 Building the Source Code
+### 3.2.2 Building the Source Code
 The source code must be built in the following order:
 
 1. External Artifacts `opencit-external-artifacts`
@@ -343,10 +343,10 @@ To build the source code, follow these steps:
 
 	> **Note:** The openCIT APIs are documented in a Javadoc, which is generated automatically at `/root/opencit/integration/mtwilson-client-java7/target/mtwilson-client-java7-2.2-SNAPSHOT-javadoc.zip` when you run `ant` to build the code. Or can be generated separated by running `ant Javadoc`.
 
-##3.3 Building External Artifacts
+## 3.3 Building External Artifacts
 The Open CIT external artifacts project provides has several external dependencies required to successfully build Open CIT.
 
-###3.3.1 Prerequisites
+### 3.3.1 Prerequisites
 To build this project, you must download a couple of artifacts and place them in specific directories so we can help you install to your local maven repo.
 
 1. After you clone the project, **cd** to the root directory of external artifacts.
@@ -408,12 +408,12 @@ Execute the following commands:
 	# mv tpm-tools-1.3.8.tar.gz tpm-tools/tpm-tools-1.3.8.tar.gz
 
 
-###3.3.2 Build
+### 3.3.2 Build
 Build using:
 
 	# ant
 
-###3.3.3 Binary Locations
+### 3.3.3 Binary Locations
 Once the project is built some binaries will be generated, below are the paths where you can locate them.
 
 **Attestation Server Binary:**
@@ -432,10 +432,10 @@ Once the project is built some binaries will be generated, below are the paths w
 
 `/root/opencit-contrib/cit-patched-tpm-tools/target`
 
-##3.4 Installing the Attestation Server
+## 3.4 Installing the Attestation Server
 The CIT Attestation Server can be run as a VM or as a bare-metal server.
 
-###3.4.1 Package Dependencies
+### 3.4.1 Package Dependencies
 The CIT Attestation Service requires the following packages:
 
 * Monit (optional)
@@ -448,11 +448,11 @@ The CIT Attestation Service requires the following packages:
 
 If they are not already installed, the Attestation Service installer attempts to install these packages automatically using the package manager. Automatic installation requires access to package repositories, which may require an Internet connection. If the packages are to be installed from the package repository, be sure to update your repository package lists before installation.
 
-###3.4.2 Supported Operating Systems
+### 3.4.2 Supported Operating Systems
 
 * Ubuntu 14.04
 
-###3.4.3 Recommended Hardware
+### 3.4.3 Recommended Hardware
 
 * 2 vCPUs
 * RAM: 4 GB Recommended; 2 GB Minimum
@@ -460,7 +460,7 @@ If they are not already installed, the Attestation Service installer attempts to
 * One network interface with network access to all managed servers.
 * (Optional) One network interface for Asset Tag provisioning (only required for “pull” tag provisioning; required to provision Asset Tags to VMware ESXi servers).
 
-###3.4.4 Installation
+### 3.4.4 Installation
 To install the Attestation Service, follow these steps:
 
 1. Copy the Attestation Service installation binary to the `/root/` directory.
@@ -533,24 +533,24 @@ When the installation completes, the Attestation Service is running. If the web 
 
 The services can also be verified by running `mtwilson status` from the Attestation Service command line.
 
-##3.5 Installing the Trust Agent
+## 3.5 Installing the Trust Agent
 Installation of the CIT Trust Agent differs for Linux and Windows hosts.
 
-###3.5.1 Installing the Trust Agent - Linux (TPM 1.2)
-####3.5.1.1 Package Dependencies
+### 3.5.1 Installing the Trust Agent - Linux (TPM 1.2)
+#### 3.5.1.1 Package Dependencies
 The CIT Linux Trust Agent requires the following packages:
 
 * tboot
 * trousers
 * patched-tpm-tools
 
-####3.5.1.2	Supported Operating Systems
+#### 3.5.1.2	Supported Operating Systems
 The CIT Linux Trust Agent for TPM 1.2 supports the following operating systems:
 
 * Ubuntu 14.04
 * Red Hat Enterprise Linux 7.2
 
-####3.5.1.3 Prerequisites
+#### 3.5.1.3 Prerequisites
 The following must be completed before installing the Trust Agent:
 
 * Supported server hardware including an Intel® Xeon® processor with Intel® Trusted Execution Technology activated in the system BIOS.
@@ -559,7 +559,7 @@ The following must be completed before installing the Trust Agent:
 * Intel-provided `patched-tpm-tools` package must be installed (for Trusted Boot provisioning steps, refer to [Section 8.1](#81-trusted-boot-provisioning)).
 * CIT Attestation Service server installed and active.
 
-####3.5.1.4 Installation
+#### 3.5.1.4 Installation
 To install the CIT Linux Trust Agent:
 
 1. Make sure TCP port 1443 is not blocked by firewall.
@@ -597,8 +597,8 @@ To install the CIT Linux Trust Agent:
 		# tagent status
   		Trust agent is running
 
-###3.5.2 Installing the Trust Agent - Linux (TPM 2.0)
-####3.5.2.1 Package Dependencies
+### 3.5.2 Installing the Trust Agent - Linux (TPM 2.0)
+#### 3.5.2.1 Package Dependencies
 The CIT Linux Trust Agent for requires the following packages:
 
 * TSS 2 packages
@@ -607,13 +607,13 @@ The CIT Linux Trust Agent for requires the following packages:
 * gcc
 The trousers and tpm2-tools are installed with the Trust Agent installer. Do not download these from the distro. Automatic installation requires access to package repositories, which may require an Internet connection.
 
-####3.5.2.2 Supported Operating Systems
+#### 3.5.2.2 Supported Operating Systems
 The CIT Linux Trust Agent for TPM 2.0 supports the following operating systems:
 
 * Ubuntu 16.04 LTS
 * Red Hat Enterprise Linux 7.2
 
-####3.5.2.3 Prerequisites
+#### 3.5.2.3 Prerequisites
 The following must be completed before installing the Trust Agent:
 
 * Supported server hardware including an Intel® Xeon® processor with Intel® Trusted Execution Technology activated in the system BIOS.
@@ -621,7 +621,7 @@ The following must be completed before installing the Trust Agent:
 * Intel-provided tboot_1.9.5 or higher with TPM 2.0 driver already enabled. (For Trusted Boot provisioning steps, refer to [Section 8.1.3](#813-linux-tpm-20---ubuntu)).
 * CIT Attestation Service server installed and active.
 
-####3.5.2.4 Installation
+#### 3.5.2.4 Installation
 To install the CIT Linux Trust Agent:
 
 1. Create the `trustagent.env` answer file in the `/root/` directory (for configuration options, see [Section 5.9.2](#592-trust-agent---linux)).
@@ -640,9 +640,9 @@ To install the CIT Linux Trust Agent:
 
 When the installer completes, the Trust Agent will be running.
 
-###3.5.3 Installing the Trust Agent - Windows (TPM 1.2/2.0)
+### 3.5.3 Installing the Trust Agent - Windows (TPM 1.2/2.0)
 
-####3.5.3.1 Package Dependencies
+#### 3.5.3.1 Package Dependencies
 The CIT Windows Trust Agent has the following software dependencies:
 
 * Microsoft Visual C++ Redistributable
@@ -650,20 +650,20 @@ The CIT Windows Trust Agent has the following software dependencies:
 
 If these are not already installed, the Trust Agent installer attempts to install them, which may require an Internet connection.
 
-####3.5.3.2 Supported Operating Systems
+#### 3.5.3.2 Supported Operating Systems
 The CIT Windows Trust Agent supports the following operating systems:
 
 * Microsoft Windows Server 2012
 * Microsoft Hyper-V 2012
 
-####3.5.3.3 Prerequisites
+#### 3.5.3.3 Prerequisites
 The following must be completed before installing the Trust Agent:
 
 * Supported server hardware including an Intel® Xeon® processor with Intel® Trusted Execution Technology activated in the system BIOS.
 * Trusted Platform Module installed and activated in the system BIOS, with cleared ownership status.
 * CIT Attestation Service server installed and active.
 
-####3.5.3.4 Installation
+#### 3.5.3.4 Installation
 To install the CIT Windows Trust Agent:
 
 1. Execute the Trust Agent Windows installer.
@@ -680,14 +680,14 @@ To install the CIT Windows Trust Agent:
 
 3. Copy the configuration settings, and paste them into the Trust Agent installer window
 
- ![](https://01.org/sites/default/files/users/u29489/ta_setup.png)
+ ![](https://01.org/sites/default/files/users/u29489/ta_setup.png) 
 
 4. Click **Install** to install the Trust Agent.
 
 When the installation completes, the Trust Agent will be running in the background.
 
-#4.0	Getting Started
-##4.1	Portal Overview
+# 4.0	Getting Started
+## 4.1	Portal Overview
 The CIT Attestation Server web portal is made up of several tabs:
 
 * **Trust** — This tab contains functions related to trust assertion. The Trust Dashboard is the home page for the web portal, and lists the trust status of all hosts currently registered in the CIT attestation database. Other functions include the Bulk Refresh tool that enables the trust status of multiple hosts to be refreshed simultaneously along with the Reports tool that contains a history of trust refreshes done on all registered hosts.
@@ -704,16 +704,16 @@ These tabs and their included functions are described in detail in the sections 
 
 **Figure 3. Cloud Integrity Technology Login Screen**
 
-##4.2 Whitelist
+## 4.2 Whitelist
 A *whitelist* consists of a series of PCR measurements that are considered to be known-good values for various host platforms. These values are then used as the basis of comparison for trust attestation.
 Before a host can be registered, valid MLE values must already exist for the host's BIOS and VMM. Once these known-good values are created, they remain unchanged unless overwritten or deleted by user action (such as they are not specifically tied to any specific host after creation).
 
 See [Section 5.1](#51-pcr-definitions) for details on the behavior of the Platform Configuration Registers (PCRs) that make up the MLEs and whitelist management.
 
-###4.2.1 Importing Whitelist MLEs
+### 4.2.1 Importing Whitelist MLEs
 MLEs are imported directly from known-good hosts. This process also sets the attestation policy. When a PCR is auto-selected while creating an MLE, the attestation policy is also being set to attest against that PCR. While specific PCR values can be overwritten by re-importing the same MLE, this policy setting can only be changed by deleting the MLE entirely and then re-creating it. Similarly, a PCR cannot be removed from an MLE simply be overwriting it with the PCR de-selected; the MLE must be deleted and re-created without the undesired PCR selected.
 
-###4.2.2 Importing Whitelist MLE Values from a Windows Trust Agent Host
+### 4.2.2 Importing Whitelist MLE Values from a Windows Trust Agent Host
 To import whitelist MLEs from an existing server:
 
 1. Browse to the Attestation Server URL, log on, and select **Whitelist > Import from Trusted Host**.
@@ -738,7 +738,7 @@ check boxes.
 9. Check the box in the **Overwrite Whitelist** field to overwrite an existing MLE for the same BIOS version and OS/hypervisor combination. Otherwise, leave unchecked.
 10. Click **Import Whitelist** to import the MLE values from the designated host.
  
-###4.2.3 Importing Whitelist MLE Values from a KVM or Xen Trust Agent Host
+### 4.2.3 Importing Whitelist MLE Values from a KVM or Xen Trust Agent Host
 To import whitelist MLEs from an existing server:
 
 1. Browse to the Attestation Server URL, log on, and select **Whitelist > Import from Trusted Host**.
@@ -768,7 +768,7 @@ check boxes.
 
 10. Click **Import Whitelist** to import the MLE values from the designated host.
 
-###4.2.4 Importing Whitelist MLE Values from a Citrix Xen Trust Agent Host
+### 4.2.4 Importing Whitelist MLE Values from a Citrix Xen Trust Agent Host
 To import whitelist MLEs from an existing server:
 
 1. Browse to the Attestation Server URL, log on, and select **Whitelist > Import from Trusted Host**.
@@ -799,7 +799,7 @@ check boxes.
 
 11. Click **Import Whitelist** to import the MLE values from the designated host.
 
-###4.2.5 Importing Whitelist MLE Values from an ESXi Host
+### 4.2.5 Importing Whitelist MLE Values from an ESXi Host
 To import whitelist MLEs from an existing server:
 
 1. Browse to the Attestation Server URL, log on, and select **Whitelist > Import from Trusted Host**.
@@ -834,7 +834,7 @@ check boxes.
 
 11. Click **Import Whitelist** to import the MLE values from the designated host.
 
-###4.2.6 Edit/View MLE
+### 4.2.6 Edit/View MLE
 This tool enables specific MLEs to be managed and deleted. 
 
 Select **Whitelist > Edit MLE**.
@@ -851,7 +851,7 @@ The MLE details are listed for the specific MLE Type. The Required Manifest sect
 
 ![](https://01.org/sites/default/files/users/u29489/new-measured.png)
 
-###4.2.7 Edit OS
+### 4.2.7 Edit OS
 Select **Whitelist > Edit OS**.
 
 OS records are created automatically when MLEs are imported.
@@ -860,7 +860,7 @@ OS records are created automatically when MLEs are imported.
 
 Using the **Edit** icon to edit an OS only allows the **Description** field to be populated or changed. An OS can only be deleted using the trash can icon if no MLEs are currently configured to use the OS.
 
-###4.2.8 Edit OEM
+### 4.2.8 Edit OEM
 Select **Whitelist > Edit OEM**.
 
 OEM records are created automatically when MLEs are imported.
@@ -869,9 +869,9 @@ OEM records are created automatically when MLEs are imported.
 
 Editing an OEM only enables the **Description** field to be populated or changed. An OEM can only be deleted if no MLEs are currently configured to use the OS.
 
-##4.3 Host Management
+## 4.3 Host Management
 
-###4.3.1 Importing Hosts
+### 4.3.1 Importing Hosts
 Host registration can be performed using a flat (text) file, or by importing hosts from a VMWare vCenter cluster.
 
 To use the flat file method, provide a plain text file (*.txt* format) containing a list of hosts to be registered in the following format(s), either IP Address or hostname can be used.
@@ -907,7 +907,7 @@ An appropriate BIOS and VMM MLE must exist for each host prior to registration. 
 
 A shared TLS policy must be selected for use with all hosts listed. To register hosts with host-specific TLS policies, the individual host registration function (**Host Management > Add Host**) must be used. For additional details on TLS policies, refer to [Section 5.5](#55-tls-policy-overview), **“TLS Policy Overview”**.
 
-###4.3.2 Registering Hosts Using a Flat File
+### 4.3.2 Registering Hosts Using a Flat File
 
 1. Select **Host Management > Import…**
 
@@ -921,7 +921,7 @@ A shared TLS policy must be selected for use with all hosts listed. To register 
 
     >**Note:** For each host, there is a drop-down selection for the BIOS and VMM MLEs to be used for this specific host (OEM, Global, or Host). The selected MLE is used for attesting the host. Make the selection most appropriate for your data  center. Generally, Intel recommends using the OEM MLE type under most circumstances for both BIOS and VMM MLEs. Details on whitelist MLE management can be found in [Section 5.4](#54-mle-administration).
 
-###4.3.3 Registering ESXi Hosts by Cluster
+### 4.3.3 Registering ESXi Hosts by Cluster
 
 1. Select **Host Management > Import…**
 
@@ -938,7 +938,7 @@ A shared TLS policy must be selected for use with all hosts listed. To register 
 
     >**Note:** For each host, there is a drop-down selection for the BIOS and VMM MLEs to be used for this specific host. Only MLEs that have already been created appear in the drop-down list. For, example, if a global MLE exists but no OEM MLEs exist, the drop-down list display only a Global option). The selected MLE is used for attesting the host. Make the selection most appropriate for your data center. Generally, Intel recommends using the OEM MLE type under most circumstances for both BIOS and VMM MLEs). Details on Whitelist MLE management can be found in [Section 5.4](#54-mle-administration).
 
-###4.3.4 Manual Host Registration
+### 4.3.4 Manual Host Registration
 The **Add Host** tool enables hosts to be registered individually, and enables more detailed control over the MLEs used for attestation. Because the **Import** tool automatically detects the BIOS and OS-VMM versions, the manual registration tool enables any BIOS and VMM MLE (within limits, such as attempting to register a vCenter host using a Trust Agent VMM MLE does not work because the vCenter connection details are missing) to be used to attest the host. Be aware that selecting a mismatched MLE results in the host appearing as untrusted when attested. Intel generally advises using the automated **Import** tool for host registration.
 
 1. Select **Host Management > Add Host**.
@@ -969,7 +969,7 @@ The **Add Host** tool enables hosts to be registered individually, and enables m
 10. Select a TLS policy for use with this host (either a new host-specific policy or an existing shared policy. For more information on TLS policies, refer to the [Section 4.3.11.5](#43115-tls-policy-management), **“TLS Policy Management”**).
 11. Click Add Host to register the host.
 
-###4.3.5 Trust Dashboard
+### 4.3.5 Trust Dashboard
 Select **Trust > Dashboard**.
 The Trust Dashboard displays and refreshes the trust attestation of all hosts registered to CIT.
 
@@ -979,12 +979,12 @@ The Trust Dashboard displays and refreshes the trust attestation of all hosts re
 * If no Asset Tag Certificates have been created for a host, the Asset Tag Status icon appears as a blue question mark icon; after provisioning, the icon appears as green or red according to whether the Asset Tag information matches the Asset Certificate. Refer to the *Asset Tag Provisioning Guide* for details on Asset Tag functionality.
 * To refresh the trust attestation of any host, click Refresh in the **Trust Status** field of the specific host.
  
-###4.3.6 Trust Assertion Details
+### 4.3.6 Trust Assertion Details
 The **Trust Assertion Details** tool displays the Security Assertion Markup Language (SAML) assertion in `.xml` format.
 
 ![](https://01.org/sites/default/files/users/u29489/trust_assertion_details.jpg)
 
-###4.3.7 Trust Report
+### 4.3.7 Trust Report
 The **Trust Report** tool displays the PCR values for the selected host, as well as the whitelisted MLE values for that host's BIOS and VMM versions.
 
 >**Note:** Different PCRs will be reported for different operating systems.
@@ -993,12 +993,12 @@ The **Trust Report** tool displays the PCR values for the selected host, as well
 
 ![](https://01.org/sites/default/files/users/u29489/trust_report.jpg)
 
-###4.3.8 Asset Tag Provisioning
+### 4.3.8 Asset Tag Provisioning
 There are two methods supported for provisioning asset tags to assets. The push method involves creating an asset certificate using the asset's UUID and a tag selection and pushing the certificate from the asset tag service to the asset. The pull method involves booting the asset itself to a provisioning image, which requests a new asset certificate from the asset tag service using a given selection.
 
 >**Note:** Currently, the push method is only supported for Citrix XenServer with the XenServer Measured Boot supplemental pack installed, and Trust Agent hosts. The pull method is supported for Citrix Xen, VMWare ESXi, and KVM.
 
-####4.3.8.1 Push Provisioning Method (Manual Certificate Creation)
+#### 4.3.8.1 Push Provisioning Method (Manual Certificate Creation)
 The push method for asset tag provisioning is initiated by the asset tag management service. The administrator creates a new asset certificate and provisions the certificate to a provisioning agent running on the asset. This section describes the steps needed to create a new asset certificate and provision it to a host using the push method.
 
 >**Note:** Because the asset must have a provisioning agent running to write the assetcertificate to the TPM, only Citrix Xen hosts with the XenServer Measured Boot supplemental pack installed, or open-source Xen or KVM hosts with the trust agent installed can currently be provisioned using the push method. ESXi hosts must be provisioned using the pull method.
@@ -1022,7 +1022,7 @@ This creates a new asset certificate, and imports it into the CIT database. The 
     >**Note:** For Citrix hosts, reboot to complete the provisioning process. Certificate 
               information is extended to PCR 22 after the reboot.
 
-####4.3.8.2 Push Provisioning Method (Automated)
+#### 4.3.8.2 Push Provisioning Method (Automated)
 The push method for asset tag provisioning is initiated by the asset tag management service. The administrator creates a new asset certificate and provisions the certificate to a provisioning agent running on the asset. This section describes the steps needed to automatically generate and provision asset certificates for one or more hosts concurrently using identical tags.
 
 >**Note:** Because the asset must have a provisioning agent running in order to write the asset certificate to the TPM, only Citrix Xen hosts with the XenServer measured boot supplemental pack installed, or open-source Xen or KVM hosts with the trust agent installed can currently be provisioned using the push method. ESXi hosts must be provisioned using the pull method.
@@ -1041,12 +1041,12 @@ tab, or select **Upload XML** to use an XML file.
 4. Click the **Provision** button at the bottom of the page. This automatically generates new asset certificates for each host using the specified selection of tags, and provision the asset certificates to all servers in the Servers to Provision list.
 5. Refresh the trust status on the CIT server Trust Dashboard.
 
-####4.3.8.3 Pull Provisioning Method
+#### 4.3.8.3 Pull Provisioning Method
 The pull method for asset tag provisioning is initiated from the host by the provisioning agent. The agent works in two ways: it can send the UUID of the host to receive a pre-generated valid certificate if one exists, or the agent can send an XML file to the asset tag service, which creates certificates with tag selections according to the options in XML. In either case, the SHA1 hash value of the resulting certificate is written to the host's TPM.
 
 The asset tag provisioning agent must be run from an operating system with certain prerequisites installed, and therefore is provided on an ISO-format disk image (`assettag.iso`). This image is used with iPXE on a provisioning network to boot to the provisioning image remotely.
 
-####4.3.8.4 PXE Image Configuration (Pull Provisioning)
+#### 4.3.8.4 PXE Image Configuration (Pull Provisioning)
 **Prerequisites:**
 
 * A working iPXE server with supporting technologies and an NFS share.
@@ -1088,7 +1088,7 @@ The asset tag provisioning agent must be run from an operating system with certa
         <PXE_server_IP>/nfsshare/ ssl.crt.pem ' atag_xml='<path_to_xml>' atag_server='http://
         <Asset Tag Server IP>:<Asset Tag Server Port>/mtwilson/v2' boot
 
-####4.3.8.5 Asset Tag Provisioning Agent Script (PXE)
+#### 4.3.8.5 Asset Tag Provisioning Agent Script (PXE)
 **Prerequisites:**
 
 * An iPXE server configured.
@@ -1106,7 +1106,7 @@ To provision a host, reboot it and use the **Boot Options** menu to boot to the 
 
 4. Reboot the host to its normal operating system.
 
-####4.3.8.6 Asset Tag Visibility and Attestation
+#### 4.3.8.6 Asset Tag Visibility and Attestation
 After tag selections have been provisioned to hosts, the CIT Attestation Server can provide visibility and attestation for the asset tags. Registering a host with the Attestation Server after the host has been provisioned with asset tags enables the Attestation Server Trust Dashboard to display the tags provisioned to the host, and enables CIT to attest to the validity of the Asset Certificate.
 
 After provisioning completes, follow the standard procedures for whitelisting and host registration. After hosts are registered, the Attestation Server Trust Dashboard page displays the new Asset Tag trust status. Hovering with the mouse over the Asset Tag trust icon displays the tags provisioned to the host.
@@ -1117,23 +1117,23 @@ The Trust Assertion now also contains the Asset Tag information, including the n
 
 ![](https://01.org/sites/default/files/users/u29489/asset_tag_information.jpg)
 
-###4.3.9 Bulk Trust Refresh
+### 4.3.9 Bulk Trust Refresh
 Select **Trust > Refresh All**.
 
 The **Refresh all** icon enables the trust attestation of multiple hosts to be refreshed concurrently (as opposed to individually clicking **Refresh** for each host on the Trust Dashboard). By default, clicking the **Refresh all** icon will update the Trust Status of all registered hosts.
 
 ![](https://01.org/sites/default/files/users/u29489/refresh.png)
 
-###4.3.10 Reports
+### 4.3.10 Reports
 Select **Trust > Report**.
 
 This tool enables the retrieval of reports detailing the creation date, MLE information, trust status, and the date of the last trust status refresh. Select the hosts to be reported and then click **Get Report**.
 
 ![](https://01.org/sites/default/files/users/u29489/report.jpg)
 
-###4.3.11 Administration
+### 4.3.11 Administration
 
-####4.3.11.1 User Account Registration
+#### 4.3.11.1 User Account Registration
 While the default user (**admin** by default, unless renamed during setup) has access to all CIT Attestation Server roles and can perform all tasks, the Attestation Server supports the ability to add new users and to limit the tasks they can perform. Intel recommends that, after the Attestation Server is deployed, one or more new user accounts are created and that access to the administrative account is restricted.
 
 Cloud Integrity Technology 2.2 adds the ability to create new roles. Roles are defined as a collection of one or more permissions that can then collectively be applied to users for access control. While the included Attestation Server *User Interface* (UI) does not incorporate functionality for making new roles, these functions are available programmatically (refer to Javadocs for full REST API documentation).
@@ -1148,7 +1148,7 @@ To maintain backwards compatibility, the roles from Cloud Integrity Technology 1
  
 A description of the various roles and the procedure for creating new users follows.
 
-####4.3.11.2 Description of Cloud Integrity Technology Roles
+#### 4.3.11.2 Description of Cloud Integrity Technology Roles
 Following are the CIT roles:
 
 * **Security** — Manage access to CIT APIs, approve/reject access requests, and assign roles.
@@ -1158,7 +1158,7 @@ Following are the CIT roles:
 * **Audit** — Manage audit records.
 * **AssetTagManagement** — Create/delete/provision Asset Tags.
 
-####4.3.11.3 New User Creation
+#### 4.3.11.3 New User Creation
 To create a new user:
 
 1. Connect to the CIT web portal. 
@@ -1180,7 +1180,7 @@ To create a new user:
 
     ![](https://01.org/sites/default/files/users/u29489/view_pending.jpg)
 
-####4.3.11.4 View Certificates
+#### 4.3.11.4 View Certificates
 Select **Administration > View Certificates**.
 
 The **View Certificates** tool enables the various certificates used by the CIT Attestation Server (including the Root CA certificate, the PrivacyCA certificate, the TLS certificate, and the SAML certificate) to be downloaded.
@@ -1189,7 +1189,7 @@ Intel recommends backing up these certificates after installation. The default l
 
 ![](https://01.org/sites/default/files/users/u29489/download_certificate.jpg)
 
-####4.3.11.5 TLS Policy Management
+#### 4.3.11.5 TLS Policy Management
 Select **Administration > TLS Policy Management**.
 
 The **TLS Policy Management** page enables user to create, modify, and delete shared-scope TLS policies. A TLS policy represents an authorized TLS certificate to which the Attestation Server connects. Different TLS Policy types include raw certificate and certificate hash models, and can be applied to individual hosts or shared across many hosts. Information from the TLS certificate(s) of any host(s) to which the Attestation Server connects needs to be added using the TLS Policy Management interface. The specific TLS policy to be used for a given host connection can be selected during host registration.
@@ -1231,10 +1231,10 @@ The INSECURE TLS Policy effectively ignores TLS certificate verification.
     **Note:**	The **Add Certificate** field provides a reminder of what is required and in what format.
 7. Click **Save** to save the policy. The new policy now is available for selection to assign to hosts.
  
-#5.0 Configuration
-##5.1 PCR Definitions
+# 5.0 Configuration
+## 5.1 PCR Definitions
 
-####Legacy Usage (TPM1.2)
+#### Legacy Usage (TPM1.2)
 <table>
   <tr>
     <th>PCR</th>
@@ -1298,7 +1298,7 @@ The INSECURE TLS Policy effectively ignores TLS certificate verification.
   </tr>
 </table>
 
-####Details and Authorities Usage (TPM2.0)
+#### Details and Authorities Usage (TPM2.0)
 
 <table>
   <tr>
@@ -1363,7 +1363,7 @@ The INSECURE TLS Policy effectively ignores TLS certificate verification.
   </tr>
 </table>
 
-##5.2 Tested Platforms
+## 5.2 Tested Platforms
 
 <table>
   <tr>
@@ -1427,7 +1427,7 @@ The INSECURE TLS Policy effectively ignores TLS certificate verification.
   </tr>
 </table>
 
-##5.3 Whitelisting Guidelines
+## 5.3 Whitelisting Guidelines
 
 Whitelisting consists of extracting known-good MLE values to use for later attestation. While a known-good host is used to provide these values, the MLEs are stored in the Attestation Service database and are only changed when deleted or overwritten by user action. If the known-good host changes for any reason, the MLEs already captured are not updated unless a user with the appropriate roles repeats the white-listing procedure and overwrites the MLEs with new, updated values.
 
@@ -1448,7 +1448,7 @@ MLEs are divided into two types: BIOS and VMM. To register a given host, MLEs ap
 
     **Note:** OEM and global VMM MLEs are specific to server platforms. If your data center consists of a single OS/hypervisor version but has dual-platform based servers, a separate VMM MLE is required for each of the two platforms even though the OS/hypervisor configuration is otherwise uniform.
  
-##5.4 MLE Administration
+## 5.4 MLE Administration
 CIT automatically generates MLE names based on their classification as VMM or BIOLS MLEs, the specific type of MLE (Global, OEM, or Host), and details captured from the host during the import. These values include the server platform (Romley, Thurley, etc), the name and version numbers of the OEM, OS, BIOS, and hypervisor as appropriate. For example,
 
     IBM_Thurley_VMware_ESXi_5.1.0-799733
@@ -1474,10 +1474,10 @@ When importing a new MLE when an existing MLE of the same version information al
 In the case of an environment upgrade (like upgrading from one ESXi version to another), it is important to import the new whitelist MLE value first, before upgrading the remainder of the environment. After importing the new, updated MLEs, perform the production upgrade and then re-register the hosts. By re-registering the hosts, they are automatically assigned to the correct, updated MLEs.
 
 
-##5.5 TLS Policy Overview
+## 5.5 TLS Policy Overview
 CIT validates the authenticity of connections through the use of various TLS verification policies.
 
-###5.5.1 TLS Policy Types
+### 5.5.1 TLS Policy Types
 The CIT Attestation Service uses six types of TLS policies:
 
 <table>
@@ -1525,7 +1525,7 @@ The CIT Attestation Service uses six types of TLS policies:
   </tr>
 </table>
 
-###5.5.2 Policy Scope
+### 5.5.2 Policy Scope
 TLS policies can be per-host or shared across multiple hosts.
 
 * **Per-Host** — A per-host TLS policy is an individual, per-host TLS policy. When the host is deleted, its per-host TLS policy is automatically deleted as well. Policies using the per-host scope can be created on the individual host registration and whitelisting UI pages, and edited on the **Edit Host** page for the appropriate host.
@@ -1533,7 +1533,7 @@ TLS policies can be per-host or shared across multiple hosts.
  
 CIT requires a TLS policy to be defined for any remote host to which it connects. If no TLS policy is defined, or if the TLS information does not match the TLS policy, the connection fails.
 
-###5.5.3 Default Policy Selection.
+### 5.5.3 Default Policy Selection.
 Any shared-scope policy can be defined as the “default” TLS policy for a given CIT environment. For example, if all TLS certificates for all hosts in the attestation environment have been signed by the same CA certificate, that CA certificate can be used to create a shared-scope certificate policy, and this same policy could be used to validate all TLS connections with all attested hosts. By configuring this
 policy as the default TLS policy, CIT uses this specific policy for all hosts unless another policy is specified.
 
@@ -1543,7 +1543,7 @@ In the CIT UI, this mostly means that the default policy is automatically select
 
 To define a default TLS policy, edit the `mtwilson.properties` file and set the value of `mtwilson.default.tls.policy.id` to either the UUID or the name of the shared-scope TLS policy to be set as the default. Restart CIT to affect the change.
 
-###5.5.4 Cloud Integrity Technology 1.x Behavior
+### 5.5.4 Cloud Integrity Technology 1.x Behavior
 In Cloud Integrity Technology 1.x, only two policies were available to validate the TLS certificates of remote hosts: `TRUST_FIRST_CERTIFICATE` (default) and `INSECURE`.
 
 * **TRUST_FIRST_CERTIFICATE** recorded the first TLS certificate encountered when connecting to a host, and used that certificate to validate future connections.
@@ -1559,7 +1559,7 @@ This can be done automatically during installation by setting the following vari
     export MTW_TLS_POLICY_ALLOW= TRUST_FIRST_CERTIFICATE 
     export MTW_DEFAULT_TLS_POLICY_ID=TRUST_FIRST_CERTIFICATE
 
-##5.6 Database Configuration for Remote Database Servers
+## 5.6 Database Configuration for Remote Database Servers
 By default, Cloud Integrity Technology deploys its own database on a local machine, it is also possible to use a remote database server. If using an external server is required, the remote database must be configured to accept remote connections.
 
 For Postgres, edit the `/etc/postgresql/9.3/main/pg_hba.conf` file and add the following line:
@@ -1575,7 +1575,7 @@ Setting this value to “'*'” enables connections from all addresses. This can
 
 Prior to running the CIT installation, the CIT user (`root` by default) and the database schema (`mw_as` by default) must be created on the remote database server, and full rights over the database must be given to the user. These steps are not required if the database resides on the same machine as the CIT services.
 
-##5.7 SSL Changes from CIT 1.x to CIT 2.x
+## 5.7 SSL Changes from CIT 1.x to CIT 2.x
 Cloud Integrity Technology 1.x releases use a default policy of `TRUST_FIRST_CERTIFICATE` that assumes that hosts are in a secure network when being registered with CIT. If there is an attacker on the network during registration, it is possible to mount a man-in-the-middle attack by exploiting this policy. It is possible to change the default policy, but other policies have limited support in CIT 1.x.
 
 Cloud Integrity Technology 2.2 releases improve on this by enabling the client to specify the TLS policy for each host registration as either insecure, a known public key, or a trusted certificate with hostname verification (with public key or certificates provided during registration). However, this change is only available in the v2 APIs because it would break compatibility with 1.x clients if it were made available in the v1 APIs.
@@ -1583,13 +1583,13 @@ Cloud Integrity Technology 2.2 releases improve on this by enabling the client t
 Therefore, it is important to note that hosts registered using the v1 APIs of Cloud Integrity Technology 2.2 releases continue to use the server-configured default policy. When additional security is required, hosts should be registered using the v2 APIs that enable the TLS policy to be specified by the client.
 For additional details, refer to [Section 4.3.11.5](#43115-tls-policy-management), **“TLS Policy Management”**.
 
-##5.8 Command-Line Interface
+## 5.8 Command-Line Interface
 
-###5.8.1 Attestation Service
+### 5.8.1 Attestation Service
 This section describes commands that can be run from the command line on the Attestation Service server.
 
 
-####5.8.1.1 Check Server Version
+#### 5.8.1.1 Check Server Version
 The following command displays the server version:
 
     mtwilson version
@@ -1597,7 +1597,7 @@ The following command displays the server version:
     Version 3.0-SNAPSHOT
     Build <date> (<source branch>)
 
-####5.8.1.2 Check Server Status
+#### 5.8.1.2 Check Server Status
 To check the server status:
 
     mtwilson status
@@ -1605,7 +1605,7 @@ To check the server status:
     Checking if mtwilson is deployed on webserver...Deployed 
     Checking if mtwilson-portal is deployed on webserver... Deployed
 
-####5.8.1.3 Start and Stop the Server
+#### 5.8.1.3 Start and Stop the Server
 To start the Attestation Server:
 
     mtwilson start
@@ -1618,12 +1618,12 @@ To restart the Attestation Server:
 
     mtwilson restart
 
-####5.8.1.4 Change the Database Password and Update Configuration Files
+#### 5.8.1.4 Change the Database Password and Update Configuration Files
 This change the current database password and updates the relevant Attestation Service configuration files with the new password.
 
     mtwilson change-db-pass
 
-####5.8.1.5 Output Attestation Service SSH Key and SAML Certificate Fingerprints
+#### 5.8.1.5 Output Attestation Service SSH Key and SAML Certificate Fingerprints
 
         mtwilson fingerprint
 
@@ -1639,7 +1639,7 @@ This change the current database password and updates the relevant Attestation S
         SHA1: 07:88:E6:41:32:CE:D9:6E:A0:94:0E:17:D2:2F:4E:89:1C:32:51:98
 
 
-####5.8.1.6 Detect and Output Currently-Installed Version of and Installation Location Java
+#### 5.8.1.6 Detect and Output Currently-Installed Version of and Installation Location Java
 This command is used for troubleshooting. If the Attestation Service cannot detect a valid version of Java, installation and functionality fail. The Java version must be equal or greater than the specified minimum Java version in the installation answer file.
 
     mtwilson java-detect
@@ -1648,7 +1648,7 @@ This command is used for troubleshooting. If the Attestation Service cannot dete
     java_bindir= 
     java=/usr/share/jdk1.7.0_51/bin/java
 
-####5.8.1.7 Detect and Output Currently Installed Version and installation location of Tomcat
+#### 5.8.1.7 Detect and Output Currently Installed Version and installation location of Tomcat
     mtwilson tomcat-detect
 
     TOMCAT_HOME=/opt/mtwilson/share/apache-tomcat-7.0.34 
@@ -1660,10 +1660,10 @@ This command is used for troubleshooting. If the Attestation Service cannot dete
     CATALINA_BASE=/opt/mtwilson/share/apache-tomcat 7.0.34 
     CATALINA_CONF=/opt/mtwilson/share/apache-tomcat-7.0.34/conf/opt/mtwilson/share/ apache-tomcat-7.0.34/bin/catalina.sh"
 
-####5.8.1.8 Generate a New Tomcat SSL Certificate
+#### 5.8.1.8 Generate a New Tomcat SSL Certificate
     mtwilson tomcat-sslcert
 
-####5.8.1.9 Check the Status of the Tomcat Web Server
+#### 5.8.1.9 Check the Status of the Tomcat Web Server
 This command also outputs the Tomcat TLS certificate fingerprint information.
 
     mtwilson tomcat-status
@@ -1674,7 +1674,7 @@ This command also outputs the Tomcat TLS certificate fingerprint information.
         MD5:  DF:AE:44:60:12:10:5D:2B:04:CE:BE:0A:AE:D6:45:39
         SHA1: C5:B8:5D:90:E1:3D:42:58:F0:13:02:38:54:C9:66:4C:0D:C3:27:AF
 
-####5.8.1.10 Backup and Restore All Keys, Certificates, and Secrets Used by the Attestation Service
+#### 5.8.1.10 Backup and Restore All Keys, Certificates, and Secrets Used by the Attestation Service
 These commands backup and restore all Attestation Service keys, certificates, and secrets to/from an encrypted blob file. These can be used to back up and restore keys when performing Attestation Service re-installations, and to restore functionality and access to data in the event of an accidental deletion.
 
 An encryption password must be set before running these commands. This password is used to encrypt or decrypt the secrets to/from the encrypted blob file. To set the encryption password, export the `MTWILSON_PASSWORD` variable with a password value.
@@ -1688,34 +1688,34 @@ An encryption password must be set before running these commands. This password 
     mtwilson key-restore /var/mtwilson/key-backup/mtwilson-keys_2015-09-03.135329.enc 
     Keys restored from: /var/mtwilson/key-backup/mtwilson-keys_2015-09-03.135329.enc
  
-####5.8.1.11 Execute All Setup Tasks
+#### 5.8.1.11 Execute All Setup Tasks
 The setup tasks are documented in the next section. The following command executes all setup tasks, in order:
 
     mtwilson setup
 
 Any environment variables needed by the setup tasks should be set before running the command. When all the setup tasks complete successfully, there is no output on the screen. Errors and warnings are shown on the screen.
 
-####5.8.1.12 Execute Specific Setup Tasks
+#### 5.8.1.12 Execute Specific Setup Tasks
 If you need to execute a specific setup task, you can name one or more tasks to execute in order on the command line. The following example executes two tasks:
 
     mtwilson setup task1 task2
 
-####5.8.1.13 Validate a Setup Task Without Executing It
+#### 5.8.1.13 Validate a Setup Task Without Executing It
 If you need to check that a setup task has completed successfully, but do not want to execute it (validation or dry run), you can use the **--noexec** option.
 
     mtwilson setup <tasks...> --no-exec
 
-####5.8.1.14 Force Execution of a Setup Task Even if It is Already Validated
+#### 5.8.1.14 Force Execution of a Setup Task Even if It is Already Validated
 Normally, if a setup task has already been successfully completed, its execution is skipped. If you want to force that task to run again, you can use the **--force** option.
 
     mtwilson setup <tasks...> --force
 
-####5.8.1.15 Continue Executing Subsequent Setup Tasks Even if One Fails
+#### 5.8.1.15 Continue Executing Subsequent Setup Tasks Even if One Fails
 Normally, if a setup task fails to complete, subsequent tasks are skipped. If you want to try running subsequent tasks anyway, you can use the **--continue** option.
 
     mtwilson setup <tasks...> --continue
 
-####5.8.1.16 Uninstall
+#### 5.8.1.16 Uninstall
 The uninstall command removes the Attestation Server files but keeps the configuration, keys, and any credentials for remote services. To completely remove the Attestation Service and its data, use the **zeroize**, **erase-data**, and **erase-users -all** commands first, because as they are not available after uninstall.
 
     mtwilson uninstall
@@ -1734,7 +1734,7 @@ To immediately delete all certificates and cryptographic keys from the Attestati
 
     mtwilson zeroize
 
-####5.8.1.17 Help
+#### 5.8.1.17 Help
 Displays basic command options.
 
     mtwilson help
@@ -1746,20 +1746,20 @@ Displays basic command options.
                      tomcat-detect|tomcat-sslcert|tomcat-status|key-backup|
                      key-restore|restart|setup|start|status|stop|uninstall|version| zeroize}
 
-###5.8.2 Trust Agent
+### 5.8.2 Trust Agent
 The following commands can be run from the command line for both Linux and Microsoft Windows hosts.
 
-####5.8.2.1 Start
+#### 5.8.2.1 Start
     tagent start
 
     Started trust agent
 
-####5.8.2.2 Stop
+#### 5.8.2.2 Stop
     tagent stop
 
     Stopped trust agent
 
-####5.8.2.3 Restart
+#### 5.8.2.3 Restart
 
     tagent restart
 
@@ -1767,7 +1767,7 @@ The following commands can be run from the command line for both Linux and Micro
  
     Started trust agent
 
-####5.8.2.4 Status
+#### 5.8.2.4 Status
 
     tagent status
 
@@ -1777,7 +1777,7 @@ Or, if the service is not running, this displays instead:
 
     Trust agent is not running	
 
-####5.8.2.5 Version
+#### 5.8.2.5 Version
     tagent version	
 
     trustagent Version 2.0-SNAPSHOT
@@ -1785,7 +1785,7 @@ Or, if the service is not running, this displays instead:
     Build release-2.0 at 2014-07-16T15:37:28.702-0700
  
 
-####5.8.2.6 Authorize
+#### 5.8.2.6 Authorize
 This command forces the Trust Agent to re-establish all certificates and authentication with the Attestation Server. This can be used if, for example, the Attestation Server has been re-installed and now uses new certificates.
 
     tagent authorize
@@ -1794,19 +1794,19 @@ This command forces the Trust Agent to re-establish all certificates and authent
 
     Started trust agent
 
-####5.8.2.7 Setup
+#### 5.8.2.7 Setup
 This command is fully described in the Trust Agent subsection of the Installation and Configuration Options section of this guide.
 
     tagent setup --stdout
 
-####5.8.2.8 Uninstall
+#### 5.8.2.8 Uninstall
 This command uninstalls the Trust Agent, but does not remove any other component. If the Trust Agent is uninstalled and then re-installed, the host record in the Attestation Service is not automatically removed. After re-installing the Trust Agent, the host should be re-registered in the Attestation Server.
 
     tagent uninstall --purge 
     Stopped trust agent
     Stopping Monit service...
 
-####5.8.2.9 Help
+#### 5.8.2.9 Help
     tagent help
 
     Usage: /usr/local/bin/tagent start|stop|authorize|start-http-server|version 
@@ -1824,17 +1824,17 @@ This command uninstalls the Trust Agent, but does not remove any other component
     request-endorsement-certificate
     request-aik-certificate register-tpm-password
 
-##5.9 Installation and Configuration Options
+## 5.9 Installation and Configuration Options
 
-###5.9.1 Attestation Service
+### 5.9.1 Attestation Service
 The Attestation Service can be configured during installation using an answer file. If an answer file is not provided or a required option is missing, the installer prompts the user for the required information. The answer file must be named `mtwilson.env` and should be placed in the same directory as the installer, or in the `/root/` directory.
 
 After installation, configuration is managed by several `.properties` files located in the
 `/etc/intel/cloudsecurity/` directory. These files are encrypted by default. Use caution when modifying these files, as incorrect configuration can cause the Attestation Service to stop functioning.
 
-####5.9.1.1 Installation Options
+#### 5.9.1.1 Installation Options
 
-####Table 1. Installation Options (set in *mtwilson.env*)
+#### Table 1. Installation Options (set in *mtwilson.env*)
 <table>
   <tr>
     <th>Environment Variable</th>
@@ -2118,7 +2118,7 @@ Several users are created during the Attestation Service installation. Each of t
 
     This user is created with permissions to create host attestations, as well as all permissions for Asset Tagging. This user is recommended for use with the OpenStack Controller for OpenStack deployments, as it has all required permissions for the OpenStack scheduler plugins and other tasks required for integration.
 
-####5.9.1.2 Configuration Options
+#### 5.9.1.2 Configuration Options
 These configuration settings are saved in *.properties* files in `/etc/intel/cloudsecurity/`. These files are encrypted by default after installation. These properties can be viewed using the following command:
 
     mtwilson export-config --in=<path_to_properties_file> --stdout
@@ -2139,7 +2139,7 @@ Make changes in the temporary file:
 
 >**Note:** The `mtwilson.properties` file is a **master** configuration file. When Attestation Service components start up, properties configured in this file take precedence.
 
-####Table 2. *mtwilson.properties*
+#### Table 2. *mtwilson.properties*
 
 <table>
   <tr>
@@ -2326,7 +2326,7 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-####Table 3. *audit-handler.properties* 
+#### Table 3. *audit-handler.properties* 
 
 <table>
   <tr>
@@ -2381,7 +2381,7 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-####Table 4. *attestation-service.properties*
+#### Table 4. *attestation-service.properties*
 
 <table>
   <tr>
@@ -2501,7 +2501,7 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-####Table 5. *wlm-service.properties*
+#### Table 5. *wlm-service.properties*
 
 <table>
   <tr>
@@ -2544,7 +2544,7 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-####Table 6. *management-service.properties*
+#### Table 6. *management-service.properties*
 
 <table>
   <tr>
@@ -2647,7 +2647,7 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-####Table 7. *mtwilson-portal.properties*
+#### Table 7. *mtwilson-portal.properties*
 
 <table>
   <tr>
@@ -2958,8 +2958,8 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-###5.9.2 Trust Agent - Linux
-####Table 8. Directory Structure
+### 5.9.2 Trust Agent - Linux
+#### Table 8. Directory Structure
 
 <table>
   <tr>
@@ -2989,7 +2989,7 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-####Table 9. *trustagent.env*
+#### Table 9. *trustagent.env*
 
 <table>
   <tr>
@@ -3094,7 +3094,7 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-####Table 10.  */opt/trustagent/configuration/trustagent.properties*
+#### Table 10.  */opt/trustagent/configuration/trustagent.properties*
 
 <table>
   <tr>
@@ -3174,11 +3174,11 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-###5.9.3 Trust Agent - Windows
+### 5.9.3 Trust Agent - Windows
 
 **Note:**	The default installation path for Windows Trust Agent is `C:\Program Files (x86)\Intel\TrustAgent`. This path can be changed during installation.
 
-####Table 11. Directory Structure
+#### Table 11. Directory Structure
 
 <table>
   <tr>
@@ -3208,7 +3208,7 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-####Table 12.  *trustagent.env*
+#### Table 12.  *trustagent.env*
 
 <table>
   <tr>
@@ -3258,7 +3258,7 @@ Make changes in the temporary file:
   </tr>
 </table>
 
-##5.10 Security Configuration
+## 5.10 Security Configuration
 The Attestation Service uses the Apache* Shiro* access control framework. Background information on Apache Shiro can be found on the project website [https://shiro.apache.org/web.html](https://shiro.apache.org/web.html). This section describes how Apache Shiro is used in the Attestation Service and how to configure authentication and authorization.
 
 Authentication and authorization in the Attestation Service are configured in the `shiro.ini` file, located in
@@ -3326,8 +3326,8 @@ Following is a sample of `shiro.ini` as configured in the Attestation Service:
     /v2/** = ssl, hostAllow, authcX509, authcPassword, perms
     /static/** = anon
 
-###5.10.1 Attestation Service
-####5.10.1.1 Encrypting the Configuration Files
+### 5.10.1 Attestation Service
+#### 5.10.1.1 Encrypting the Configuration Files
 
 The Attestation Service configuration files are encrypted by default. The following commands can be used to decrypt or re-encrypt the files. In the samples below, Linux file paths are shown. The same commands are used with the Trust Agent for Microsoft Windows.
 
@@ -3403,16 +3403,16 @@ This means that the value of `MTWILSON_PASSWORD` or its substitute MUST be set b
     A password is required to unlock the Mt Wilson Encrypted Configuration File. 
     Password
 
-####5.10.1.2 Changing the Database Password
+#### 5.10.1.2 Changing the Database Password
 The Attestation Service includes a command-line utility to automatically change the database password and update all related Attestation Service properties files. The command is:
 
     mtwilson change-db-pass
 
 This utility prompts for the new password, and automatically updates the database password in PostgreSQL as well as all of the `.properties` files. If the .properties files have been encrypted, the command automatically handles decryption and re-encryption as long as the appropriate encryption password variable (`$MTWILSON_PASSWORD` by default) has been set. The encryption password is only required if encryption is being used.
  
-###5.10.2 Trust Agent
+### 5.10.2 Trust Agent
 
-####5.10.2.1 Encrypting the Trust Agent Configuration Files
+#### 5.10.2.1 Encrypting the Trust Agent Configuration Files
 By default, the Trust Agent configuration `.properties` files are encrypted during installation. To view the contents of any Trust Agent .properties file, use the following commands:
 
 View only:
@@ -3427,9 +3427,9 @@ Encrypt:
 
     tagent import-config --in=<path_to_temp_file> --out=<path_to_encrypted_file>
 
-##5.11 High Availability Guidelines
+## 5.11 High Availability Guidelines
 
-###5.11.1 Attestation Service
+### 5.11.1 Attestation Service
 To maximize service availability in an environment where hypervisor-level high availability or fault tolerance solutions are impractical, unavailable, or insufficient, Intel recommends using a redundancy model featuring two (or more) Cloud Integrity Technology Attestation Server instances running on separate hosts accessing the same external database with traffic directed by a reverse-proxy server.
 
 >**Note:** The shared database server should be configured for redundancy as well. However, database server configuration is beyond the scope of this document.
@@ -3446,13 +3446,13 @@ The instructions below define a sample configuration using the NginX* reverse pr
 
 ![](https://01.org/sites/default/files/users/u29489/attestation_diagram.jpg)
 
-####5.11.1.1 Prerequisites
+#### 5.11.1.1 Prerequisites
 Following are the prerequisites:
 
 * Separate database server (MySQL or PostgreSQL are supported).
 * An additional server running Ubuntu Linux to run the NginX reverse-proxy service (other solutions are also possible).
 
-####5.11.1.2 Deployment Instructions
+#### 5.11.1.2 Deployment Instructions
 Following are the deployment instructions:
 
 1.	Deploy two (or more) separate Attestation Server instances on separate host servers.
@@ -3514,12 +3514,12 @@ Following are the deployment instructions:
 
 At this point, it should be possible to point a browser to the Attestation Server portal URLs, but substituting the Attestation Server IP/DNS name with the NginX server's IP/DNS name. NginX automatically forwards the URLs to the appropriate Attestation Server, and the services can be used normally.
 
-####5.11.1.3 Failover
+#### 5.11.1.3 Failover
 If a failover to the backup server should occur, there is a brief waiting period (approximately 5-10 seconds) as NginX waits for the timeout and flags the primary as failed. If a user is in the middle of accessing the web portals during this time, they are redirected to the login screen and receive an error that says their session has timed out. Once they log in again, Attestation Server begins functioning normally.
 
-#6.0 Uninstallation
+# 6.0 Uninstallation
 
-##6.1 Attestation Service
+## 6.1 Attestation Service
 To remove all data from the database, execute the following command:
 
     mtwilson erase-data
@@ -3534,18 +3534,18 @@ To uninstall Attestation Service executables and configuration, execute the foll
 
     mtwilson uninstall
 
-##6.2 Trust Agent
+## 6.2 Trust Agent
 >Warning:  Re-installing the Trust Agent generates a new binding key, if the VM Privacy use case is enabled. Be sure to re-register the Trust Agent host in the Attestation Service after
 re-installation to ensure the binding key is also updated.
 
-###6.2.1 Uninstalling the Linux Trust Agent
+### 6.2.1 Uninstalling the Linux Trust Agent
 To fully uninstall the Trust Agent and all subcomponents, execute the following command:
 
     tagent uninstall
 
 If the Trust Agent is re-installed after uninstallation, be sure to delete and re-register the host in the Attestation Service to ensure that all keys and signatures are updated.
 
-###6.2.2 Uninstalling the Windows Trust Agent
+### 6.2.2 Uninstalling the Windows Trust Agent
 The Windows Server 2012 Trust Agent can be uninstalled from **Control Panel > Program Files**. Windows Hyper-V server can be uninstalled by executing:
 
     Uninstall.exe
@@ -3554,10 +3554,10 @@ from the directory in which the Windows Trust Agent was installed. Executing the
 
     tagent uninstall
 
-#7.0 Troubleshooting Guide
+# 7.0 Troubleshooting Guide
 The following commands can be used to assist in any troubleshooting.
 
-####Table 13.  Troubleshooting Commands
+#### Table 13.  Troubleshooting Commands
 <table>
   <tr>
     <th>Command / Path</th>
@@ -3609,7 +3609,7 @@ The following commands can be used to assist in any troubleshooting.
   </tr>
 </table>
 
-#8.0 TXT/TPM Prerequisites and Activation
+# 8.0 TXT/TPM Prerequisites and Activation
 Detailed information on supported server platforms, white papers, and activation guides can be found at:
 
 [http://intel.com/txt](http://intel.com/txt)
@@ -3621,7 +3621,7 @@ TPMs can be retrofitted to existing servers. Consult your server OEM vendor to d
 TPMs must be correctly provisioned by the server OEM to function properly. Installing a TPM purchased directly from a third party to retrofit is not recommended.
 
 
-##8.1 Trusted Boot Provisioning 
+## 8.1 Trusted Boot Provisioning 
 Once TXT/TPM are enabled and activated, the host OS must be configured for Trusted Boot. By default, the underlying TXT/TPM hardware measures the BIOS MLE PCRs (0-17). However, PCRs 18 and up require the following:
 
 * Verify the TPM driver in case of TPM2.0
@@ -3666,7 +3666,7 @@ TPM Tools package in order to work correctly with the Trust Agent. This is a pre
 
 
 
-###8.1.1 Linux (TPM 1.2) - Ubuntu
+### 8.1.1 Linux (TPM 1.2) - Ubuntu
 Before to install be sure to update your OS. 
 
 		# apt-get update
@@ -3789,7 +3789,7 @@ Before to install be sure to update your OS.
 
 		# reboot
 
-###8.1.2 Linux (TPM 1.2) – RHEL 7
+### 8.1.2 Linux (TPM 1.2) – RHEL 7
 **Prerequisites Packages Installation**
 
 1. Execute the following commands:
@@ -3921,7 +3921,7 @@ Before to install be sure to update your OS.
 12. Finally restart your host and select the TCB boot entry you've specified.
 
 
-###8.1.3 Linux (TPM 2.0) - Ubuntu 
+### 8.1.3 Linux (TPM 2.0) - Ubuntu 
 1.	Enable TPM 2.0 Drivers in the OS.
 
 2.	Download and install tboot 1.9.5 from [here](https://sourceforge.net/projects/tboot/).   
@@ -3962,7 +3962,7 @@ Before to install be sure to update your OS.
 
 		"TXT measured launch: TRUE"
 
-###8.1.4 Linux (TPM 2.0) – RHEL 
+### 8.1.4 Linux (TPM 2.0) – RHEL 
 
 1.	Enable TPM 2.0 Drivers in the OS.
 
@@ -4005,7 +4005,7 @@ Before to install be sure to update your OS.
 
 		TXT measured launch: TRUE
 
-###8.1.5 Microsoft Hyper-V 2012 Server (TPM 1.2/2.0)
+### 8.1.5 Microsoft Hyper-V 2012 Server (TPM 1.2/2.0)
 
 1.	Clear and Enable TPM. Enable Intel® TXT.
 
@@ -4035,14 +4035,14 @@ Before to install be sure to update your OS.
     
      ![](https://01.org/sites/default/files/users/u29489/run_the_installer.png)
  
-###8.1.6 Microsoft Windows Server 2012 (TPM 1.2/2.0)
+### 8.1.6 Microsoft Windows Server 2012 (TPM 1.2/2.0)
 No additional steps are required to enable trusted boot for Microsoft Windows Server 2012. The TPM must be owned by the Microsoft Windows operating system; this can be redone by clearing the TPM ownership and reactivating TPM/TXT. If the TPM ownership password is known, the `tpm.msc` utility can be run.
 
 [https://technet.microsoft.com/en-us/library/cc749022(v=ws.10).aspx](https://technet.microsoft.com/en-us/library/cc749022(v=ws.10).aspx)
 
 This utility allows ownership to be taken (if the password is known), cleared, and so on.
 
-##9.0 Frequently Asked Questions
+## 9.0 Frequently Asked Questions
 **What is the process involved to upgrade the BIOS/VMM/OS of the measured host?**
 
 When upgrading the BIOS, OS, or hypervisor versions, import new MLEs from a previously upgraded known good host as per the normal Whitelisting guidelines. As each other registered host is upgraded, either edit the host in the Attestation Server (**Host Management > Edit Host**) and re-select the MLEs used as appropriate, or delete the host (**Most Management > Delete Host**) and repeat the registration process, which automatically selects the correct MLEs if available.
@@ -4127,7 +4127,7 @@ Yes, TPM is currently portable. Current behavior:
 * TPM Clear > TPM off > TPM On operation is required from the BIOS console to recover the actual PCR 0 value.
  
 
-##Legal
+## Legal
 
 No license (express or implied, by estoppel or otherwise) to any intellectual property rights is granted by this document.
 
