@@ -2098,7 +2098,7 @@ Explicitly-selected files are measured separately from lock filters. If a file i
 
 	![](https://github.com/opencit/opencit/blob/v3.2/documentation/product_guide/images/docker-choose-docker-image.png)
 
-5. Provide a name for the new Trust Policy. Select whether this image uses the **Hash Only** or **Hash and Enforce** launch control policy. Select **Encrypt Image** to encrypt the image. Click **Next**.
+5. Provide a name for the new Trust Policy. Select whether this image uses the **Hash Only** or **Hash and Enforce** launch control policy. Click **Next**.
 
 	![](https://github.com/opencit/opencit/blob/v3.2/documentation/product_guide/images/docker-createpolicy-policy-metadata.png)
 
@@ -2149,7 +2149,7 @@ To  upload a Docker image to Docker hub, browse to the Trust Director portal and
 
 1. Select Images then **Add Images to the Trust Director**.
 
-	![](https://github.com/opencit/opencit/blob/v3.2/documentation/product_guide/images/docker-upload-image-to-trustdirectory.png)
+	![](https://github.com/opencit/opencit/blob/v3.2/documentation/product_guide/images/docker-add-images-trustdirector.png)
 
 2. Select the appropriate image type: **Docker** then click **Add**.
 
