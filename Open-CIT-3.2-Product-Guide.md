@@ -6073,7 +6073,7 @@ To build this project, you must download a couple of artifacts and place them in
 1. After you clone the project, cd to the root directory of external artifacts.
 	
 		# cd /root/dcg_security-external-artifacts
-		# git checkout release-cit-3.2
+		# git checkout v1.0+cit-3.2
 2. Download each artifact and prepare them to build the opencit-external-artifacts project.
 
 **Monit**
