@@ -5844,8 +5844,8 @@ To modify the environment files, follow these steps:
    
         JAVA_HOME=/usr/lib/jvm/jdk1.7.0_51 
         export JAVA_HOME PATH=$PATH:$JAVA_HOME
-		export M2_HOME=/usr/local/apache-maven-3.3.1 
-		export M2=$M2_HOME/bin
+		export MAVEN_HOME=/usr/local/apache-maven-3.3.1 
+		export M2=$MAVEN_HOME/bin
 		export MAVEN_OPTS="-Xmx1024m -XX:MaxPermSize=1024m" PATH=$PATH:$M2
 
 2. Restart your session so the environment variables are loaded correctly.
