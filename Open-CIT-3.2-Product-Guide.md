@@ -5942,7 +5942,7 @@ The source code must be built in the following order:
 
 **Fix:** change file permissions to `777` to the file that is being denied the access. Example: 
 
-    chmod +777 /cygdrive/c/repos/dcg_security_tboot-xm/windows_bootdriver/tbootxm_bootdriver_build.cmd
+    chmod +777 /cygdrive/c/repos/opencit_tboot-xm/windows_bootdriver/tbootxm_bootdriver_build.cmd
     
 **Cannot run program 'mvn.bat': CreateProcess error=2, The system cannot find the file specified**
 
@@ -6072,7 +6072,7 @@ To build this project, you must download a couple of artifacts and place them in
 
 1. After you clone the project, cd to the root directory of external artifacts.
 	
-		# cd /root/dcg_security-external-artifacts
+		# cd /root/opencit-external-artifacts
 		# git checkout v1.0+cit-3.2
 2. Download each artifact and prepare them to build the opencit-external-artifacts project.
 
