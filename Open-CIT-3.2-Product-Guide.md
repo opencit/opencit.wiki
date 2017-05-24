@@ -262,7 +262,7 @@
 		* [14.1.1 Minimum Requirements](#1411-minimum-requirements)
 		* [14.1.2 Installing the Required Packages](#1412-installing-the-required-packages)
 		* [14.1.3 Installing the Java Development Kit (JDK)](#1413-installing-the-java-development-kit-jdk-for-ubuntu-and-rhel)
-		* [14.1.4 Installing Apache Maven](##1414-installing-apache-maven-for-ubuntu-and-rhel)
+		* [14.1.4 Installing Apache Maven](#1414-installing-apache-maven-for-ubuntu-and-rhel)
 		* [14.1.5 Editing setting.xml](#1415-editing-settingsxml)
 		* [14.1.6 Modifying Environment Files](#1416-modifying-environment-files)
 	* [14.2 Intel® CIT Source Code](#142-intel-cit-source-code)
