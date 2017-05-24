@@ -5810,7 +5810,7 @@ To install the JDK, follow these steps:
 ### 14.1.4 Installing Apache Maven for Ubuntu and RHEL
 To install Apache Maven, follow these steps:
 
->**Note: **The Apache Maven version must be 3.3.1 or greater.
+>**Note:** The Apache Maven version must be 3.3.1 or greater.
 
 This example is using Apache Maven 3.3.1
 
