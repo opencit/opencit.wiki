@@ -5956,9 +5956,11 @@ The source code must be built in the following order:
 **Fix: we need to run cygwin as administrator, this error is resolved then.**
 
 **Building External Artifacts**
+
 The Open CIT external artifacts project provides has several external dependencies required to successfully build Open CIT.
 
 **Prerequisites**
+
 To build this project, you must download a couple of artifacts and place them in specific directories so we can help you install to your local maven repo.
 
 1. After you clone the project, `cd` to the `root` directory of external artifacts.
