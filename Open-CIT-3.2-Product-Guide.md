@@ -268,10 +268,7 @@
 	* [14.2 Intel® CIT Source Code](#142-intel-cit-source-code)
 		* [14.2.1 Downloading the Source Code](#1421-downloading-the-source-code)
 		* [14.2.2 Building the Source Code](#1422-building-the-source-code)
-	* [14.3 Building External Artifacts](#143-building-external-artifacts)
-		* [14.3.1 Prerequisites](#1431-prerequisites)
-		* [14.3.2 Build](#1432-build)
-		* [14.3.3 Binary Locations](#1433-binary-locations)
+	* [14.3 Binary Locations](#143-binary-locations)
 * [15.0 TXT/TPM Prerequisites and Activation](#150-txttpm-prerequisites-and-activation)
 	* [15.1 Trusted Boot Provisioning](#151-trusted-boot-provisioning)
 * [16.0 Frequently Asked Questions](#160-frequently-asked-questions)
@@ -5958,17 +5955,83 @@ The source code must be built in the following order:
 
 **Fix: we need to run cygwin as administrator, this error is resolved then.**
 
-> **Note:** External Artifacts requires steps to build see [Section 14.3](#143-building-external-artifacts) . You can also see the `Readme.md` file for more information on how to build this project.
+**Building External Artifacts**
+The Open CIT external artifacts project provides has several external dependencies required to successfully build Open CIT.
 
-To build the source code, follow these steps:
-1. Run ant to build each project. Make sure to build the projects as `root`
+**Prerequisites**
+To build this project, you must download a couple of artifacts and place them in specific directories so we can help you install to your local maven repo.
+
+1. After you clone the project, `cd` to the `root` directory of external artifacts.
+	
+		# cd /root/opencit-external-artifacts
+		# git checkout v1.0+cit-3.2
+2. Download each artifact and prepare them to build the opencit-external-artifacts project.
+
+**Monit**
+
+Execute the following commands:
+
+	# wget --no-check-certificate https://mmonit.com/monit/dist/monit-5.5.tar.gz
+	# mv monit-5.5.tar.gz monit/monit-5.5-linux-src.tgz
+
+**Tomcat**
+
+Execute the following commands:
+
+	# wget --no-check-certificate https://archive.apache.org/dist/tomcat/tomcat-7/v7.0.34/bin/apache-tomcat-7.0.34.tar.gz
+	# mv apache-tomcat-7.0.34.tar.gz apache-tomcat/apache-tomcat-7.0.34.tar.gz
+	
+**vijava**
+
+Execute the following commands:
+
+	# wget --no-check-certificate https://sourceforge.net/projects/vijava/files/vijava/VI%20Java%20API%205.5%20Beta/vijava55b20130927.zip
+	# unzip vijava55b20130927.zip
+	# mv vijava55b20130927.jar vijava/vijava-5.5.jar
+**JDK**
+
+1. Use the JDK downloaded in [Section 14.1.3](#1413-installing-the-java-development-kit-jdk-for-ubuntu-and-rhel) . If you do not have it, you can download it from:
+2.  http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase7-521261.html#jdk-7u51-oth-JPR
+3. Download the jdk-7u51-linux-x64.tar.gz file.
+4. Once you have the file, place it in the jdk directory of the opencit-external-artifactsproject
+5. `# mv jdk-7u51-linux-x64.tar.gz jdk/jdk-1.7.0_51-linux-x64.tar.gz`
+
+**kmip4j**
+
+Execute the following commands:
+
+	# wget --no-check-certificate https://sourceforge.net/projects/kmip4j/files/KMIP4J-V1.0/kmip4j-bin-1.0.zip
+	# unzip kmip4j-bin-1.0.zip
+	# mv jar/kmip4j.jar kmip4j/kmip4j-1.0.jar
+
+**ext2fsd**
+
+	# wget --no-check-certificate https://sourceforge.net/projects/ext2fsd/files/Ext2fsd/0.62/Ext2Fsd-0.62.exe
+	# mv Ext2Fsd-0.62.exe ext2fsd/Ext2Fsd-0.62.exe
+
+**TPM Tools** 	
+
+Execute the following commands:
+
+	# wget --no-check-certificate https://sourceforge.net/projects/trousers/files/tpm-tools/1.3.8/tpm-tools-1.3.8.tar.gz
+	# mv tpm-tools-1.3.8.tar.gz tpm-tools/tpm-tools-1.3.8.tar.gz
+
+Clean up.
+	
+	# rm -rf *.zip
+	# rm -rf *.jar
+	# rm -rf XenServer-SDK
+
+Now, run `ant` to build the project
+
+	# ant
+
+**To build the rest of the projects, follow these steps:**
+
+1. Run `ant` to build each project. Make sure to build the projects as `root`
 	
     **For Ubuntu and RHEL**
     
-		# cd /root/opencit-external-artifacts
-		# git checkout v1.0+cit-3.2
-		# ant
-		# cd ..
 		# cd /root/opencit-contrib
 		# git checkout v1.0+cit-3.2
 		# ant
@@ -6028,10 +6091,6 @@ To build the source code, follow these steps:
         
     **For Windows**
     
-        # cd /root/opencit-external-artifacts
-		# git checkout v1.0+cit-3.2
-		# ant
-        # cd ..
         # cd /root/opencit-util
 		# git checkout v1.0+cit-3.2
 		# ant
@@ -6067,80 +6126,14 @@ To build the source code, follow these steps:
 > **Note:** The openCIT APIs are documented in a Javadoc, which is generated automatically at **/root/opencit/integration/mtwilson-client-java7/target/mtwilson-client-java7-3.2-SNAPSHOT-javadoc.zip** when you run “ant” to build the code. Or can be generated separated by running “ant Javadoc”.
 
 2. Verify that all builds are successful.
-
-## 14.3 Building External Artifacts
-The Open CIT external artifacts project provides has several external dependencies required to successfully build Open CIT.
-
-## 14.3.1 Prerequisites
-To build this project, you must download a couple of artifacts and place them in specific directories so we can help you install to your local maven repo.
-
-1. After you clone the project, cd to the root directory of external artifacts.
 	
-		# cd /root/opencit-external-artifacts
-		# git checkout v1.0+cit-3.2
-2. Download each artifact and prepare them to build the opencit-external-artifacts project.
+**Build**
 
-**Monit**
-
-Execute the following commands:
-
-	# wget --no-check-certificate https://mmonit.com/monit/dist/monit-5.5.tar.gz
-	# mv monit-5.5.tar.gz monit/monit-5.5-linux-src.tgz
-
-**Tomcat**
-
-Execute the following commands:
-
-	# wget --no-check-certificate https://archive.apache.org/dist/tomcat/tomcat-7/v7.0.34/bin/apache-tomcat-7.0.34.tar.gz
-	# mv apache-tomcat-7.0.34.tar.gz apache-tomcat/apache-tomcat-7.0.34.tar.gz
-	
-**vijava**
-
-Execute the following commands:
-
-	# wget --no-check-certificate https://sourceforge.net/projects/vijava/files/vijava/VI%20Java%20API%205.5%20Beta/vijava55b20130927.zip
-	# unzip vijava55b20130927.zip
-	# mv vijava55b20130927.jar vijava/vijava-5.5.jar
-**JDK**
-
-1. Use the JDK downloaded in [Section 14.1.3](#1413-installing-the-java-development-kit-jdk-for-ubuntu-and-rhel) . If you do not have it, you can download it from:
-2.  http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase7-521261.html#jdk-7u51-oth-JPR
-3. Download the jdk-7u51-linux-x64.tar.gz file.
-4. Once you have the file, place it in the jdk directory of the opencit-external-artifactsproject
-5. `# mv jdk-7u51-linux-x64.tar.gz jdk/jdk-1.7.0_51-linux-x64.tar.gz`
-
-**kmip4j**
-
-Execute the following commands:
-
-	# wget --no-check-certificate https://sourceforge.net/projects/kmip4j/files/KMIP4J-V1.0/kmip4j-bin-1.0.zip
-	# unzip kmip4j-bin-1.0.zip
-	# mv jar/kmip4j.jar kmip4j/kmip4j-1.0.jar
-
-**ext2fsd**
-
-	# wget --no-check-certificate https://sourceforge.net/projects/ext2fsd/files/Ext2fsd/0.62/Ext2Fsd-0.62.exe
-	# mv Ext2Fsd-0.62.exe ext2fsd/Ext2Fsd-0.62.exe
-
-**TPM Tools** 	
-
-Execute the following commands:
-
-	# wget --no-check-certificate https://sourceforge.net/projects/trousers/files/tpm-tools/1.3.8/tpm-tools-1.3.8.tar.gz
-	# mv tpm-tools-1.3.8.tar.gz tpm-tools/tpm-tools-1.3.8.tar.gz
-
-Now clean up.
-	
-	# rm -rf *.zip
-	# rm -rf *.jar
-	# rm -rf XenServer-SDK
-	
-### 14.3.2 Build
 Build using:
 
 	# ant
 
-### 14.3.3 Binary Locations
+## 14.3 Binary Locations
 A list of significant binary artifacts can be found in the top of the repository in a file named `build.targets`.
 
 # 15.0 TXT/TPM Prerequisites and Activation
