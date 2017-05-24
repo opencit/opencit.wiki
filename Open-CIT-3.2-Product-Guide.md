@@ -262,7 +262,7 @@
 		* [14.1.1 Minimum Requirements](#1411-minimum-requirements)
 		* [14.1.2 Installing the Required Packages](#1412-installing-the-required-packages)
 		* [14.1.3 Installing the Java Development Kit (JDK)](#1413-installing-the-java-development-kit-jdk-for-ubuntu-and-rhel)
-		* [14.1.4 Installing Apache Maven 3.3.3](#1414-installing-apache-maven-333-for-ubuntu-and-rhel)
+		* [14.1.4 Installing Apache Maven](##1414-installing-apache-maven-for-ubuntu-and-rhel)
 		* [14.1.5 Editing setting.xml](#1415-editing-settingsxml)
 		* [14.1.6 Modifying Environment Files](#1416-modifying-environment-files)
 	* [14.2 Intel® CIT Source Code](#142-intel-cit-source-code)
@@ -5807,8 +5807,12 @@ To install the JDK, follow these steps:
  		# ln -s /etc/alternatives/java
  		# ln -s /etc/alternatives/javac
 
-### 14.1.4 Installing Apache Maven 3.3.3 for Ubuntu and RHEL
-To install Apache Maven 3.3.3, follow these steps:
+### 14.1.4 Installing Apache Maven for Ubuntu and RHEL
+To install Apache Maven, follow these steps:
+
+>**Note: **The Apache Maven version must be 3.3.1 or greater.
+
+This example is using Apache Maven 3.3.1
 
 1. Download the binary from repository with the following command:
 	
@@ -6080,21 +6084,21 @@ To build this project, you must download a couple of artifacts and place them in
 
 Execute the following commands:
 
-	# wget https://mmonit.com/monit/dist/monit-5.5.tar.gz
+	# wget --no-check-certificate https://mmonit.com/monit/dist/monit-5.5.tar.gz
 	# mv monit-5.5.tar.gz monit/monit-5.5-linux-src.tgz
 
 **Tomcat**
 
 Execute the following commands:
 
-	# wget https://archive.apache.org/dist/tomcat/tomcat-7/v7.0.34/bin/apache-tomcat-7.0.34.tar.gz
+	# wget --no-check-certificate https://archive.apache.org/dist/tomcat/tomcat-7/v7.0.34/bin/apache-tomcat-7.0.34.tar.gz
 	# mv apache-tomcat-7.0.34.tar.gz apache-tomcat/apache-tomcat-7.0.34.tar.gz
 	
 **vijava**
 
 Execute the following commands:
 
-	# wget https://sourceforge.net/projects/vijava/files/vijava/VI%20Java%20API%205.5%20Beta/vijava55b20130927.zip
+	# wget --no-check-certificate https://sourceforge.net/projects/vijava/files/vijava/VI%20Java%20API%205.5%20Beta/vijava55b20130927.zip
 	# unzip vijava55b20130927.zip
 	# mv vijava55b20130927.jar vijava/vijava-5.5.jar
 **JDK**
@@ -6109,20 +6113,20 @@ Execute the following commands:
 
 Execute the following commands:
 
-	# wget https://sourceforge.net/projects/kmip4j/files/KMIP4J-V1.0/kmip4j-bin-1.0.zip
+	# wget --no-check-certificate https://sourceforge.net/projects/kmip4j/files/KMIP4J-V1.0/kmip4j-bin-1.0.zip
 	# unzip kmip4j-bin-1.0.zip
 	# mv jar/kmip4j.jar kmip4j/kmip4j-1.0.jar
 
 **ext2fsd**
 
-	# wget --no-check-certificate    https://sourceforge.net/projects/ext2fsd/files/Ext2fsd/0.62/Ext2Fsd-0.62.exe
+	# wget --no-check-certificate https://sourceforge.net/projects/ext2fsd/files/Ext2fsd/0.62/Ext2Fsd-0.62.exe
 	# mv Ext2Fsd-0.62.exe ext2fsd/Ext2Fsd-0.62.exe
 
 **TPM Tools** 	
 
 Execute the following commands:
 
-	# wget https://sourceforge.net/projects/trousers/files/tpm-tools/1.3.8/tpm-tools-1.3.8.tar.gz
+	# wget --no-check-certificate https://sourceforge.net/projects/trousers/files/tpm-tools/1.3.8/tpm-tools-1.3.8.tar.gz
 	# mv tpm-tools-1.3.8.tar.gz tpm-tools/tpm-tools-1.3.8.tar.gz
 
 Now clean up.
