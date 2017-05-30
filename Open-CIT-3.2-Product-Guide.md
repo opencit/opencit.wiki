@@ -6073,15 +6073,14 @@ Now, run `ant` to build the project
 		# cd ..
 		# cd /root/opencit-director
 		# git checkout v3.2
-                # cd features/director-swift/
-                # mvn -DskipTests=true clean install
-                # cd ../../
+		# cd features/director-swift/
+		# mvn -DskipTests=true clean install
 		# ant
 		# cd ..
 		# cd /root/opencit-openstack-extensions
 		# git checkout v3.2
 		# ant
-                # cd ..
+		# cd ..
 		# cd /root/opencit-openstack-controller-extensions
 		# git checkout v3.2
 		# ant
