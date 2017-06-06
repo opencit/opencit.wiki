@@ -296,7 +296,7 @@ The *Chain of Trust* begins with Intel® TXT, which acts as an unchanging hardwa
 
 **Figure 2** shows a more detailed overview of the architecture.
 
-![](https://github.com/opencit/opencit/blob/v3.2/documentation/product_guide/images/detailed%20architecture.jpg)
+![](https://01.org/sites/default/files/users/u29489/architecturediagram.png)
 
 **Figure 2. Detailed Architecture Overview**
 
