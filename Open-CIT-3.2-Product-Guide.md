@@ -5901,7 +5901,8 @@ The source code must be downloaded at `/root`. When you clone, the default branc
     # git clone https://github.com/opencit/opencit-openstack-controller-extensions
     # git clone https://github.com/opencit/opencit-attestation-cache-hub
     # git clone https://github.com/opencit/opencit-quickstart
-	
+    # git clone https://github.com/opencit/opencit-tpm-tools-windows
+
 	
 #### 14.2.2 Building the Source Code
 The source code must be built in the following order:
