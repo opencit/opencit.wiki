@@ -5779,7 +5779,7 @@ Select **Environment Variables** and edit the `PATH` variable by appending a sem
 
 `C:\cygwin64\bin`
  
-Install **Java** version 1.8
+Install **Java** version 1.7
 
 Install **ant** version 1.8
 
@@ -5790,16 +5790,16 @@ To install the JDK, follow these steps:
 
 1. Get the JDK from the following URL:
 
-		http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
-2. Download the `jdk-8u131-linux-x64.tar.gz` file.
+		http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase7-521261.html#jdk-7u51-oth-JPR
+2. Download the `jdk-7u51-linux-x64.tar.gz` file.
 3. Systems usually come with a default Java. You must update at least the ones used by CIT compilation. Run the following commands to set it up correctly on the system:
  		
- 		# mv jdk-8u131-linux-x64.tar.gz jdk1.8.0_131-linux-x64.tar.gz
- 		# gzip -dc jdk1.8.0_131-linux-x64.tar.gz | tar xf -
- 		# mv jdk1.8.0_131 /usr/lib/jvm #Create the jvm directory if it doesn’t exist already
+ 		# mv jdk-7u51-linux-x64.tar.gz jdk-1.7.0_51-linux-x64.tar.gz
+ 		# gzip -dc jdk-1.7.0_51-linux-x64.tar.gz | tar xf -
+ 		# mv jdk1.7.0_51 /usr/lib/jvm #Create the jvm directory if it doesn’t exist already
  		# cd /etc/alternatives/
- 		# ln -s /usr/lib/jvm/jdk1.8.0_131/bin/java
- 		# ln -s /usr/lib/jvm/jdk1.8.0_131/bin/javac
+ 		# ln -s /usr/lib/jvm/jdk1.7.0_51/bin/java
+ 		# ln -s /usr/lib/jvm/jdk1.7.0_51/bin/javac
  		# cd /usr/bin/
  		# ln -s /etc/alternatives/java
  		# ln -s /etc/alternatives/javac
@@ -5843,7 +5843,7 @@ To modify the environment files, follow these steps:
 
 1. Add environment variables to `~/.bashrc`.
    
-        JAVA_HOME=/usr/lib/jvm/jdk1.8.0_131
+        JAVA_HOME=/usr/lib/jvm/jdk1.7.0_51 
         export JAVA_HOME PATH=$PATH:$JAVA_HOME
 		export MAVEN_HOME=/usr/local/apache-maven-3.3.1 
 		export M2=$MAVEN_HOME/bin
@@ -5884,7 +5884,7 @@ To modify the environment files, follow these steps:
 ### 14.2.1 Downloading the Source Code
 The source code must be downloaded at `/root`. When you clone, the default branch is master. Use this if the latest published code is required.
 	
-	# cd /root
+    # cd /root
     # git clone https://github.com/opencit/opencit-external-artifacts
     # git clone https://github.com/opencit/opencit-contrib
     # git clone https://github.com/opencit/opencit-util
