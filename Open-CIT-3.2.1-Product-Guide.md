@@ -290,13 +290,13 @@ The *Chain of Trust* begins with Intel® TXT, which acts as an unchanging hardwa
 # 2.0 Intel® Cloud Integrity Technology Architecture
 **Figure 1** shows a component overview of Intel® CIT architecture.
 
-![](images/cit architecture.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/CIT%20architecture.png)
 
 **Figure 1. Component Overview — Workload Confidentiality and Integrity**
 
 **Figure 2** shows a more detailed overview of the architecture.
 
-![](images/ArchitectureDiagram.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/ArchitectureDiagram.png)
 
 **Figure 2. Detailed Architecture Overview**
 
@@ -375,13 +375,13 @@ If they are not already installed, the Attestation Service installer attempts to
 ### 4.1.3 Installation
 **Figure 3** shows deployment scenarios for environments consisting of VMWare ESXi, Citrix XenServer, and Trust Agent servers. Depending on the individual deployment strategy, different deployment scenarios can also be considered.
 
-[](images/deployment scenarios.png)
+[](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/deployment%20scenarios.PNG)
 
 **Figure 3. Deployment Scenarios**
 
 **Figure 4** shows the high-level procedure required to configure host attestation using Intel® Cloud Integrity Technology Attestation Service.
 
-![](images/high level procedure.jpg)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/high%20level%20procedure.jpg)
 
 **Figure 4. High-Level Procedure to Configure Host Attestation**
 
@@ -732,18 +732,18 @@ The External storage settings determine where the Trust Director will upload ima
 
 1. Navigate to the **Settings** menu and click on **Configure External Storage**
 
-	![](images/configure external storage.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/configure%20external%20storage.png)
 
 2. Click on the **Add External Storage** button. 
 3. Provide the External storage name and the connector. Names can only contain “dashes”. 
 4. Select **Glance** as the connector. 
 5. Check the boxes **Image**, **Docker**, **Tarball** then hit **Next**
 
-	![](images/add storage.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/add%20storage.png)
 
-	![](images/select glance.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/select%20glance.png)
 
-	![](images/check boxes.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/check%20boxes.png)
 
 6. The next screen configures the URI and credential settings for OpenStack Horizon/Glance and Keystone. If your glance repository is set to private, set it to **Private**, otherwise set it to **Public**. 
 
@@ -756,16 +756,16 @@ The External storage settings determine where the Trust Director will upload ima
 | Password               | *Changeit*                    |
 | Visibility             | *Public OR Private*           |
 
-![](images/configure uri and credential settings.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/configure%20uri%20and%20credential%20settings.png)
 
 7. After supplying the values, the settings can be tested by pressing the Test Connection button. Validation may take several seconds. 
 
-	![](images/test connection.png)
-	![](images/valid configuration.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/test%20connection.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/valid%20configuration.png)
 
 8. Click Save to save the configuration settings. 
 
-    ![](images/save configurations.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/save%20configurations.png)
 
 Proceed to the [Section 8.8.2.1  “Creating a trust Policy for VM images”](#8821-creating-a-trust-policy-for-a-virtual-machine-image)  or [8.8.2.2 “Creating  a Trust Policy for Docker images”](#8822-creating-a-trust-policy-for-a-docker-container-images)
 
@@ -851,27 +851,27 @@ To install the Intel® CIT Trust Agent (VM use cases)
 6. Browse to the Trust Director (*https://TrustDirectorIpOrHostname*) to create the non-virtualized server Trust Policy.
 7. Select **Trust Policy**, then select **Non-Virtualized Server** and click **Add New Policy**.
 
-	![](images/add new policy.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/add%20new%20policy.jpg)
 
 8. Provide a name for the new Trust Policy, as well as SSH details for the host that will be used to generate the Policy (root permissions are needed to browse the full file structure of the remote host).
 
-	![](images/create trust policy.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/create%20trust%20policy.jpg)
 
 9. Browse through the directory tree of the host to select files and folders to be included in the Trust Policy. Any files selected for the Trust Policy are included in later attestations; be sure to select only files that will not change between reboots. Files related to the Trust Agent are automatically selected for measurement on non-virtualized hosts; this is mandatory to preserve the Chain of Trust. 
 
-	![](images/select file.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/select%20file.jpg)
 
 10. For Docker containers, if you want to check the integrity of the Docker engine after every reboot, select the file `/usr/bin/Docker` as part of the manifest as shown below:
 
-	![](images/docker as part of the manifest.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker%20as%20part%20of%20the%20manifest.png)
 
 11. Folders can be “locked” by clicking the blue lock icon. Locking a folder causes the folders exact contents to be measured, not just specific files. This means that adding any new file to a locked folder, or removing or changing any file, causes the host to become Untrusted on the next boot-time measurement. Regular expressions can be used to specifically include or exclude file types, and the selection can be made recursive, affecting all sub-folders. Use caution when locking folders; only files and folders that will not change between reboots should be selected.
 
-	![](images/locked folders.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/locked%20folders.jpg)
 
 12. Once all required files and folders have been defined for the Trust Policy, click Next. The Trust Policy (`trustpolicy.xml` and `manifest.xml`) are created and placed in the `/boot/trust` directory on the host.
 
-	![](images/confirmation details.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/confirmation%20details.jpg)
 
 To deploy the same Trust Policy to other hosts, click the provided Download link. The `trustpolixy.xml` and `manifest.xml` files are downloaded in a tgz archive, and can be provisioned to all hosts that will have identical measured files to the source host.
 
@@ -955,55 +955,55 @@ The following must be completed before installing the Trust Agent:
 
 2.   Execute the `mtwilson-openstack-trusted-node-windows-3.2.1-SNAPSHOT.exe` file. The CIT-Compute-Node Setup orchestrator installer will be displayed. This orchestrator will conduct the installation of all the CIT components required for the Windows host depending on the option set in the `system.ini` file.
 	
-    ![](images/TAWindows01.PNG)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows02.PNG)
     
 3. 	Click Next. The install location screen.
 
-	![](images/TAWindows02.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows02.PNG)
     
 4. 	Click Install. The Tbootxm Setup window will be displayed. 
 
- 	![](images/TAWindows03.PNG)
+ 	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows03.PNG)
     
 5. 	Click Next and then in the next window Install.  A Microsoft Window will be displayed asking to restart the computer. NOTE: Do NOT click Restart Now.
 
-	![](images/TAWindows04.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows04.PNG)
     
 6. 	Click Restart Later. The installation log will show the line Completed. Make sure no errors are displayed in the log lines then click Next. The Completing Tbootxm Setup window will be displayed.
 
-	![](images/TAWindows05.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows05.PNG)
     
 7. 	Click Finish. The Intel CIT Trust Agent Setup window will be displayed saying the Microsoft Visual C++ package is not installed.
 
-	![](images/TAWindows06.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows06.PNG)
     
 8. 	Click OK. The required package will be installed then the Welcome to Intel CIT Trust Agent Setup window will be displayed.
 
-	![](images/TAWindows07.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows07.PNG)
     
 9. 	Click Next. The Checking Environment for Installation window will be displayed. 
 
-	![](images/TAWindows08.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows08.PNG)
     
 10. Click Next. The Install Location window will be displayed.
 
-	![](images/TAWindows09.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows09.PNG)
     
 11. Click Next. The Setting up configuration window will be displayed.
 
-	![](images/TAWindows10.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows10.PNG)
     
 12. Click Install. After some minutes the installation log will show the line Completed. Make sure no errors are displayed in the log lines then click Next. The Completing CIT Trust Agent Setup window will be displayed.
 
-	![](images/TAWindows11.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows11.PNG)
     
 13. Click Finish. Once this window disappears the Openstack-Extensions Setup installation log will show the line Completed. Make sure no errors are displayed in the log lines then click Next. The Completing Openstack-Extensions Setup window will be displayed.
 
-	![](images/TAWindows23.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows23.PNG)
     
 14. Click Finish. The CIT-Compute-Node Setup window will show the installation log and the Completed line. Make sure no errors are displayed in the log lines then click Next. The Completing CIT-Compute-Node Setup window will be displayed.
 
-	![](images/TAWindows24.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows24.PNG)
     
 15. Select the desired option, Reboot Now or I want to manually reboot later, and then click  Finish. 
 
@@ -1059,98 +1059,99 @@ The following must be completed before installing the Trust Agent:
 
 2. Execute the `mtwilson-openstack-trusted-node-windows-3.2.1-SNAPSHOT.exe` file. The CIT-Compute-Node Setup orchestrator installer will be displayed. This orchestrator will conduct the installation of all the CIT components required for the Windows host depending on the option set in the `system.ini` file.
 
-	![](images/TAWindows01.PNG)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows01.PNG)
     
 3. 	Click Next. The install location screen. 
 
-	![](images/TAWindows02.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows02.PNG)
     
 4. 	Click Install. The Tbootxm Setup window will be displayed. 
 
- 	![](images/TAWindows03.PNG)
+ 	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows03.PNG)
     
 5. 	Click Next and then in the next window Install.  A Microsoft Window will be displayed asking to restart the computer. NOTE: Do NOT click Restart Now.
 
-	![](images/TAWindows04.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows04.PNG)
     
 6. 	Click Restart Later. The installation log will show the line Completed. Make sure no errors are displayed in the log lines then click Next. The Completing Tbootxm Setup window will be displayed.
 
-	![](images/TAWindows05.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows05.PNG)
     
 7. 	Click Finish. The Intel CIT Trust Agent Setup window will be displayed saying the Microsoft Visual C++ package is not installed.
 
-	![](images/TAWindows06.PNG
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows06.PNG)
     
 8. 	Click OK. The required package will be installed then the Welcome to Intel CIT Trust Agent Setup window will be displayed.
 
-	![](images/TAWindows07.PNG
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows07.PNG)
     
 9. 	Click Next. The Checking Environment for Installation window will be displayed. 
 
-	![](images/TAWindows08.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows08.PNG)
     
 10. Click Next. The Install Location window will be displayed.
 
-	![](images/TAWindows09.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows09.PNG)
     
 11. Click Next. The Setting up configuration window will be displayed.
 
-	![](images/TAWindows10.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows10.PNG)
     
 12. Click Install. After some minutes the installation log will show the line Completed. Make sure no errors are displayed in the log lines then click Next. The Completing CIT Trust Agent Setup window will be displayed.
 
-	![](images/TAWindows11.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows11.PNG)
     
 13. Click Finish. The Vrtm Setup window will be displayed.
 
-	![](images/TAWindows12.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows12.PNG)
     
 14. Click Next and then Install in the next window.  The Vrtm Setup window will be displayed saying the Microsoft Visual C++ 2010 Redistributable package is not installed.
 
-	![](images/TAWindows13.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows13.PNG)
     
 15. Click Ok. The required package will be installed then a new Vrtm Setup window will be displayed saying the Ext2Fsd driver is not installed.
 
-	![](images/TAWindows14.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows14.PNG)
     
 16. Click OK. The required package will be installed then the Vrtm Setup Installation Complete window will be displayed and the installation log will show the line Completed. Make sure no errors are displayed in the log lines then click Next. The Completing Vrtm Setup window will be displayed. 
 
-	![](images/TAWindows15.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows15.PNG)
     
 17. Click Finish. The Welcome to Policyagent Setup window will be displayed. 
 
-	![](images/TAWindows16.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows16.PNG)
     
 18. Click Next and then Next in the Install Location window. Windows describing information about the drive that is going to be use for encryption will be displayed.  NOTE: Since the drive/partition that is going to be use for encryption will be created/prepared and then encrypted by Bitlocker the Policyagent Setup windows could also show a Not Responding message. 
 
-	![](images/TAWindows17.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows17.PNG)
     
 19. Once Bitlocker is done a Policyagent Setup window will be displayed saying the Bitlocker drive setup is completed.
 
-	![](images/TAWindows18.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows18.PNG)
     
 20. Click OK. The Policyagent Setup installation log will show the line Completed. Make sure no errors are displayed in the log lines then click Next. The Completing Policyagent Setup window will be displayed.
 
-	![](images/TAWindows19.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows19.PNG)
     
 21. Click Finish. The Welcome to Openstack-Extensions Setup window will be displayed.
 
-	![](images/TAWindows20.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows20.PNG)
     
 22. Click Finish. The Welcome to Openstack-Extensions Setup window will be displayed. 
 
-	![](images/TAWindows21.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows21.PNG)
     
 23. Hit the Enter key. A second Windows command prompt window will be displayed asking for a confirmation to apply patches to some other files already installed.
-	![](images/TAWindows22.PNG)
+
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows22.PNG)
     
 24. Hit the Enter key. A third Windows command prompt window will be displayed for few second saying the nova-compute services are being restarted.  Once this window disappears the Openstack-Extensions Setup installation log will show the line Completed. Make sure no errors are displayed in the log lines then click Next. The Completing Openstack-Extensions Setup window will be displayed.
 
-	![](images/TAWindows23.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows23.PNG)
     
 25. Click Finish. The CIT-Compute-Node Setup window will show the installation log and the Completed line. Make sure no errors are displayed in the log lines then click Next. The Completing CIT-Compute-Node Setup window will be displayed.
 
-	![](images/TAWindows24.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/TAWindows24.PNG)
     
 26. Select the desired option, Reboot Now or I want to manually reboot later, and then click  Finish. NOTE. A reboot is required before start using the CIT components already installed. 
 
@@ -1161,7 +1162,7 @@ The following must be completed before installing the Trust Agent:
 Host Trust Attestation is the process of comparing known-good measurements against boot-time measurements to detect deviations in protected components. This always includes at a minimum attestation of the BIOS, SINIT ACM, and the OS kernel. Intel® Open Cloud Integrity Technology 3.2 extends this capability for Linux hosts, allowing the list of files measured during the boot process to be customized. The list of files that are measured in addition to the defaults is called the “non-virtualized
 server Trust Policy”.
 
-![](images/usage steps.jpg)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/usage%20steps.jpg)
 
 **Figure 5. Attestation Server Setup, Configuration, and Usage Steps**
 
@@ -1207,11 +1208,11 @@ A new BIOS MLE is required whenever a new BIOS version is installed. Likewise, a
 To import whitelist MLEs from an existing server:
 1. Browse to the Attestation Server URL, log on, and select to **Whitelist > Import from Trusted Host**.
 
-    ![](images/import trusted host.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/import%20trusted%20host.jpg)
 
 	The **Import Whitelist from Trusted Host** screen displays.
 
-	![](images/import from trusted host.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/import%20from%20trusted%20host.jpg)
 
 2. Select the **Host Type** (Linux, Linux KVM, Citrix XenServer, VMware ESXi, Windows or Xen). For Docker containers, use the Linux KVM from the drop down list.
 
@@ -1245,11 +1246,11 @@ To register servers using a text file (flat file):
 
 1. Browse to the Attestation Server URL and select **Host Management > Import….**
 
-    ![](images/host management -import.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/host%20management%20-import.jpg)
 
 	The **Host Registration** page displays:
 
-    ![](images/host registration.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/host%20registration.jpg)
 
 2. Create a plain-text file listing the servers to be registered using the following format for each host.
 
@@ -1270,14 +1271,14 @@ To register servers using a text file (flat file):
     
 >**Note:** The connection string must be a valid URL. The “/” after the port number is required. For VMware ESXi hosts, the username and password included in the connection string must be valid for a vCenter Server account with the “Validate session” permission applied to the root VCenter Server object:
 
-![](images/sessions.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/sessions.png)
 
 3. Select the text file defining the host(s) to be registered using the **Choose File** button.
 4. Select a **TLS Policy** to use for all hosts in the text file
 >**Note:** If multiple hosts will be registered, a shared TLS Policy applicable to all hosts must be used. For details on TLS Policies, refer to [Section 8.4](#84-tls-policy-overview).
 5. Click **Retrieve Hosts** to assemble the list of hosts to be registered from the provided flat file.
 
-    ![](images/retrieve hosts.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/retrieve%20hosts.jpg)
 
 6.	For each host, select which applicability type of BIOS and VMM MLE (Global, OEM, Host) and whether to register the server.
 7.	Click Register Host to register all selected servers.
@@ -1287,7 +1288,7 @@ The **Add Host** tool allows hosts to be registered individually, and provides m
   
 1. On the **Host Management** tab, select **Add Host**.
 
-    ![](images/add host.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/add%20host.jpg)
 
 2. In the Host Name field, Enter the hostname or IP Address for the host to be registered.
 3. Select the OEM vendor from the **OEM Vendor** drop-down list.
@@ -1309,13 +1310,13 @@ The Attestation Server now features an automated background process that regular
 
 The current (most recent) trust attestation for registered servers can be seen on the Attestation Service portal in the Trust Dashboard:
 
-![](images/refresh all.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/refresh%20all.png)
 
 **Figure 6. Trust Dashboard**
 
 On the OpenStack Controller, the current trust attestation for all hypervisors can also be seen on the “hypervisors” page (after configuration of the Attestation Reporting Hub to push attestation information to OpenStack):
 
-![](images/hypervisor summary.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/hypervisor%20summary.png)
 
 **Figure 7. Hypervisors Page**
 
@@ -1326,7 +1327,7 @@ An “Unknown” attestation results when a server cannot be contacted for an at
 ### 5.6.1 Remediation of Untrusted Attestations
 If a server attests as “Untrusted”, a detailed attestation report can reveal the cause. Clicking the **Trust Report** button on the Trust Dashboard shows the detailed report.  A mismatched module or PCR measurement will be colored red.  However, extra or missing modules (modules present in the actual measurement but absent from the expected whitelist, or modules missing from the actual measurement and expected in the whitelist) will not be colored red, and will instead show a missing value in either the “Value” or “WhiteList” column.
 
-![](images/trust report.jpg)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/trust%20report.jpg)
 
 **Figure 8. Trust Report**
 
@@ -1347,7 +1348,7 @@ This section describes utilizing the Trust Director to establish a Trust Policy 
 * **Hash Only** — Involves attesting the image against its Trust Policy without taking any other action.
 * **Hash and Enforce** — Prevents any instance of the attested image from being powered on if it does not match the Trust Policy.
 
-![](images/workload integrity.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/workload%20integrity.png)
 
 If the host of an instance becomes untrusted itself (typically this means the host was tampered with and then rebooted, and the instance is powered back on after the host boots), the instance appears untrusted as well, regardless of whether the instance files have changed.
 
@@ -1411,7 +1412,7 @@ Each protected virtual machine image (an image with an associated Trust Policy) 
 
 To view the attestation result, an administrator can query the Attestation Service for the trust status of a given instance by its Instance ID in Glance and the host running the instance. This information can also be seen on the OpenStack dashboard in the **Instances** tab, which performs this query each time a new measurement is taken.
 
-![](images/instance name.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/instance%20name.png)
 
 **Figure 9. OpenStack Dashboard Instances Tab**
 
@@ -1430,44 +1431,44 @@ To configure a new VM image for Image Integrity:
 1. Browse to the Trust Director portal (**https://TrustDirectorIpOrHostname**) and log on.
 2. Select **Images > Add Images to Trust Director**.
 
-    ![](images/add images trust director.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/add%20images%20trust%20director.png)
 
 3. Select the appropriate Image Type and Format for your image. **Image Type** should be **Virtualized Server** and click **Next**.
 
-    ![](images/upload to trust director.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/upload%20to%20trust%20director.jpg)
 
 4. Select the image to be uploaded, and click **Upload**. The image is uploaded to the Trust Director.
 
-    ![](images/click upload.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/click%20upload.jpg)
 
 5. Select **Trust Policy** from the top bar, then click the **Virtualized Server** tab to see a list of all images that have been uploaded to the Trust Director. To create a new **Trust Policy** for an image, click the (+) button in the Trust Policy field.
 
-    ![](images/virtualized server.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/virtualized%20server.jpg)
 
 6. Provide a name for the new Trust Policy. Select whether this image uses the **Hash Only** or **Hash and Enforce** launch control policy, and whether the image is encrypted. Click **Next**.
 
-    ![](images/create trust policy page.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/create%20trust%20policy%20page.jpg)
 
 7. Browse through the directory tree of the host to select files and folders to be included in the Trust Policy. Any files selected for the Trust Policy are included in later attestations; be sure to select only files that will not change between reboots.
 
-    ![](images/select directories page.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/select%20directories%20page.jpg)
 
 8. Folders can be “locked” by clicking the blue lock icon. Locking a folder causes the folder’s exact contents to be measured, not just specific files. This means adding any new file to a locked folder, or removing or changing any file, causes the host to become untrusted on the next boot-time measurement. Regular expressions can be used to specifically include or exclude file types, and the selection can be made recursive, affecting all sub-folders. Use caution when locking folders; only files and folders that will not change between reboots should be selected.
 
-    ![](images/workflow example 1.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/workflow%20example%201.jpg)
 
 9. Once all required files and folders have been defined for the Trust Policy, click **Next**. The Trust Policy is generated. If the encryption option was selected, the image is encrypted using a key from the KMS key broker.
 10. Set a name for the image (this is the name that appears in OpenStack), and select whether to upload now or at a later time. Clicking **Upload Now** uploads the image to the OpenStack Glance repository.
 
-    ![](images/upload to store page.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/upload%20to%20store%20page.jpg)
 
 11. Open a browser window to the OpenStack Horizon dashboard.
 12. Select **Admin**, then **Images**.
 13. Click **Edit** next to the image uploaded by the Trust Director.
 
-    ![](images/images.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/images.jpg)
 
-    ![](images/upload image.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/upload%20image.jpg)
 
 
 The **Update Image** screen allows the image to be configured to use the Trust and Asset Tag scheduler filters.
@@ -1480,7 +1481,7 @@ When **Trust and Location** is selected, the screen displays a drop-down of tag 
 
 15. From the OpenStack Horizon Dashboard, browse to **Project** and select **Images**.
 
-    ![](images/select images.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/select%20images.jpg)
 
 16. Click **Launch** to launch an instance of the image. Provide an **Instance Name** and other details as normal.
 
@@ -1488,7 +1489,7 @@ The OpenStack scheduler selects a host for the instance based on the filter requ
  
 17.  After the image instance is launched, go to the **Project** tab and click **Instances**.
 
-    ![](images/instances.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/instances.png)
 
 All instances display the attestation status of the host they are running on, the attestation of the Asset Tags for the host they are running on, and the attestation for the instance itself.
 
@@ -1501,36 +1502,36 @@ To configure a new Docker image for Image Integrity:
 1. Browse to the Trust Director portal (**https://<TrustDirectorIp_Or_Hostname>**) and log on.
 Select **Trust Policy > Docker**.
 
-    ![](images/trust policy -docker.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/trust%20policy%20-docker.png)
 
 2. The Docker Trust policy page lists the existing Docker container images in a table.
 
-    ![](images/docker containers.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker%20containers.png)
 
 3. To create a new Trust Policy for an image, click the (+) button in the **Trust Policy** field.
 
-    ![](images/create policy.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/create%20policy.png)
 
 4. The repo and tag name is retained for the Docker container image. Select whether this image uses the **Hash Only** or **Hash and Enforce** launch control policy. Click **Next**.
 
-    ![](images/hash only hash and enforce.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/hash%20only%20hash%20and%20enforce.png)
 
 5. Browse through the directory tree of the host to select files and folders to be included in the Trust Policy. Any files selected for the Trust Policy are included in later attestations; be sure to select only files that will not change between reboots.
 
-    ![](images/include trust policy.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/include%20trust%20policy.jpg)
 
 6. Folders can be “locked” by clicking the blue lock icon. Locking a folder causes the folder’s exact contents to be measured, not just specific files. This means adding any new file to a locked folder, or removing or changing any file, causes the host to become untrusted on the next boot-time measurement. Regular expressions can be used to specifically include or exclude file types, and the selection can be made recursive, affecting all sub-folders. Use caution when locking folders; only files and folders that will not change between reboots should be selected.
 
-    ![](images/locking a folder.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/locking%20a%20folder.jpg)
 
 7. Once all required files and folders have been defined for the Trust Policy, click **Next**. The Trust Policy is generated. 
 8. Select the type of Artifact you want to upload to OpenStack Glance. The **Docker Image** will only the image and excludes the Trust policy. This is similar to uploading a Docker container image directly to Glance. Choosing the **Docker Image With Policy** instructs the Trust director to upload the Docker container image with the Trust Policy as a tarball to OpenStack Glance. Select whether to upload now or at a later time. Clicking **Upload Now** uploads the image to the OpenStack Glance repository.
 
-    ![](images/upload to image store.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/upload%20to%20image%20store.png)
 
 9. Select the appropriate external image storage service for the image (ex. OpenStack Glance).
 
-    ![](images/image with policy.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/image%20with%20policy.png)
 
 10. Once Trust Policy has been uploaded, the status of the upload can be displayed by clicking on the first icon in the Image store upload. See the sample screenshot below
 
@@ -1538,15 +1539,15 @@ Select **Trust Policy > Docker**.
 	**In Progress** –the upload job is being processed
 	**Complete** –the Trust Policy was successfully completed
 
-    ![](images/image actions history.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/image%20actions%20history.PNpngG)
 
 11. Open a browser window to the OpenStack Horizon dashboard.
 12. Select **Admin**, then **Images**.
 13. Click **Edit** next to the image uploaded by the Trust Director.
 
-    ![](images/edit images.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/edit%20images.png)
 
-    ![](images/public protectes.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/public%20protectes.jpg)
 
 The **Update Image** screen allows the image to be configured to use the Trust and Asset Tag scheduler filters.
 
@@ -1556,7 +1557,7 @@ When **Trust and Location** is selected, the screen displays a drop-down of tag 
 
 15. From the OpenStack Horizon Dashboard, browse to **Project** and select **Images**.
 
-    ![](images/project -images.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/project%20-images.png)
 
 16. Click **Launch** to launch an instance of the image. Provide an **Instance Name** and other details as normal.
 
@@ -1564,7 +1565,7 @@ The OpenStack scheduler selects a host for the instance based on the filter requ
 
 17.  After the image instance is launched, go to the **Project** tab and click **Instances**.
 
-    ![](images/instances list.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/instances%20list.png)
 
 All instances display the attestation status of the host they are running on, the attestation of the Asset Tags for the host they are running on, and the attestation for the instance itself.
 
@@ -1619,42 +1620,42 @@ To configure a new VM Image for Image Privacy:
 1. Browse to the Trust Director portal (https://TrustDirectorIpOrHostname) and log on.
 2. Select **Images > Upload Images to Trust Director**.
 
-    ![](images/upload images to trust director.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/upload%20images%20to%20trust%20director.jpg)
 
 3. Select the appropriate Image Format for the image, and click **Next**.
 
-    ![](images/upload next.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/upload%20next.jpg)
 
 4. Select the image to be uploaded, and click **Upload**. The image is uploaded to the Trust Director.
 
-    ![](images/image uploaded td.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/image%20uploaded%20td.jpg)
 
 5. Select **Trust Policy** from the top bar, then click the **Virtualized Server** tab to see a list of all images that have been uploaded to the Trust Director. To create a new Trust Policy for an image, click the (**+**) button in the **Trust Policy** field.
 
-    ![](images/trust policy field.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/trust%20policy%20field.jpg)
 
 6. Provide a name for the new Trust Policy. Select whether this image uses the **Hash Only** or **Hash and Enforce** launch control policy Select **Encrypt Image** to encrypt the image. Click **Next**.
 
-    ![](images/name for trust policy.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/name%20for%20trust%20policy.jpg)
 
 7. Browse through the directory tree of the host to select files and folders to be included in the Trust Policy. Any files selected for the Trust Policy are included in later attestations; be sure to select only files that will not change between reboots.
 
-    ![](images/directory tree.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/directory%20tree.jpg)
 
 8. Folders can be “locked” by clicking the blue lock icon. Locking a folder causes the folder’s exact contents to be measured, not just specific files. This means adding any new file to a locked folder, or removing or changing any file, causes the host to become untrusted on the next boot-time measurement. Regular expressions can be used to specifically include or exclude file types, and the selection can be made recursive, affecting all sub-folders. Use caution when locking folders; only files and folders that will not change between reboots should be selected.
 
-    ![](images/lock folders.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/lock%20folders.jpg)
 
 9. Once all required files and folders have been defined for the Trust Policy, click **Next**. The Trust Policy is generated. If the encryption option was selected, the image is encrypted using a key from the KMS key broker.
 10. Set a name for the image (this is the name that appears in OpenStack), and select whether to upload now or at a later time. Clicking **Upload Now** uploads the image to the OpenStack Glance repository.
 
-    ![](images/upload now.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/upload%20now.jpg)
 
 11. Open a browser window to the OpenStack Horizon dashboard.
 12. Select **Admin**, then **Images**.
 13. Click **Edit** next to the image uploaded by the Trust Director.
 
-    ![](images/update image.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/update%20image.jpg)
 
 The **Update Image** screen allows the image to be configured to use the Trust and Asset Tag scheduler filters.
 
@@ -1664,7 +1665,7 @@ When **Trust and Location** is selected, the screen displays a drop-down of tag 
 
 15. From the OpenStack Horizon Dashboard, browse to **Project** and select **Images**.
 
-    ![](images/project and images.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/project%20and%20images.jpg)
 
 16. Click **Launch** to launch an instance of the image. Provide an **Instance Name** and other details as normal.
 
@@ -1676,7 +1677,7 @@ After decryption, but before the instance is powered on, the Trust Agent examine
 
 17. After the image instance is launched, go to the **Project** tab and click **Instances**.
 
-    ![](images/project isntances.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/project%20isntances.jpg)
     
 All instances display the attestation status of the host they are running on, the attestation of the Asset Tags for the host they are running on, and the attestation for the instance itself.
  
@@ -1791,7 +1792,7 @@ Following are the prerequisites:
 
 ### 8.5.2 Asset Tag Provisioning Workflow
 
-![](images/asset tag provisioning workflow.jpg)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/asset%20tag%20provisioning%20workflow.jpg)
 
 **Figure 10. Asset Tag Provisioning Workflow**
 
@@ -1807,11 +1808,11 @@ Creating a Tag involves creating a name for the Tag and its potential values.
 
 1. Open a browser window and point it to the Attestation Service URL. Click on the **Asset Tag Management** tab, and select **Tag Creation**.
 
-    ![](images/asset tag managmenet.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/asset%20tag%20managmenet.jpg)
 
 	The **Create New Tag** page opens:
 
-    ![](images/create new tag.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/create%20new%20tag.jpg)
 
 2. Enter a name for the new tag in the **Tag Name** field.
 3. Enter a value for the tag in the **Tag Value** field and click **Save**.
@@ -1824,11 +1825,11 @@ Creating a Tag Selection consists of naming the Selection, and adding a set of o
 
 1. Open a browser window and point it to the Attestation Service URL. Click on the **Asset Tag Management** tab, and select **Tag Creation**.
 
-    ![](images/asset tag managmenet.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/asset%20tag%20managmenet.jpg)
 
 	The **Tag Selection** page opens:
 
-    ![](images/create new selection.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/create%20new%20selection.jpg)
 
 2. Enter a name for your selection in the **Name** field.
 3. (Optional) Add a **Description** for your selection.
@@ -1860,11 +1861,11 @@ The push method for Asset Tag provisioning is initiated by the Attestation Servi
 
 1. Open a browser window and point it to the Attestation Service URL. Click on the **Asset Tag Management** tab and select **Provision Tags**.
 
-	![](images/asset tag managmenet.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/asset%20tag%20managmenet.jpg)
 
 	The **Asset Tag Provisioning** page opens:
 
-    ![](images/asset tag provisioning.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/asset%20tag%20provisioning.jpg)
 
 2. Double-click on the servers to be provisioned.
 3. Click the existing Selection to provision to the chosen server(s).
@@ -2048,34 +2049,34 @@ Explicitly-selected files are measured separately from lock filters. If a file i
 1. To create a Trust Policy, browse to the Trust Director portal (https://TrustDirectorIpOrHostname) and log on.
 2. Select **Images > Upload Images to Trust Director**.
 
-	![](images/upload images to trust director.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/upload%20images%20to%20trust%20director.jpg)
 
 3. Select the appropriate Image Format for your image, and click **Next**. 
 
-	![](images/upload to trust director1.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/upload%20to%20trust%20director1.jpg)
 
 4. Select the image to be uploaded, and click **Upload**. The image is uploaded to the Trust Director.
 
-	![](images/please select file.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/please%20select%20file.jpg)
  
 5. Select **Trust Policy** from the top bar, then click the **Virtualized Server** tab to see a list of all images that have been uploaded to the Trust Director. To create a new Trust Policy for an image, click the (**+**) button in the **Trust Policy** field.
 
 6. Provide a name for the new Trust Policy. Select whether this image uses the **Hash Only** or **Hash and Enforce **launch control policy. Select **Encrypt Image** to encrypt the image. Click **Next**.
 
-	![](images/create trust vm policy.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/create%20trust%20vm%20policy.jpg)
 
 7. Browse through the directory tree of the host to select files and folders to be included in the Trust Policy. Any files selected for the Trust Policy are included in later attestations. Be sure to select only files that will not change between reboots.
 
-	![](images/files included.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/files%20included.jpg)
 
 8. Folders can be “locked” by clicking the blue lock icon. Locking a folder causes the folder’s exact contents to be measured, not just specific files. This means adding any new file to a locked folder, or removing or changing any file, causes the host to become untrusted on the next boot-time measurement. Regular expressions can be used to specifically include or exclude file types, and the selection can be made recursive, affecting all sub-folders. Use caution when locking folders; only files and folders that will not change between reboots should be selected.
 
-	![](images/folders can be locked.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/folders%20can%20be%20locked.jpg)
 
 9. Once all required files and folders have been defined for the Trust Policy, click **Next**. The Trust Policy is generated. If the encryption option was selected, the image is encrypted using a key from the KMS key broker.
 10. Set a name for the image (this is the name that appears in OpenStack), and select whether to upload now or at a later time. Clicking **Upload Now** uploads the image to the OpenStack Glance repository.
 
-	![](images/upload to openstack glance.jpg)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/upload%20to%20openstack%20glance.jpg)
 
 #### 8.8.2.2 Creating a Trust Policy for a Docker container Images
 
@@ -2085,29 +2086,29 @@ Explicitly-selected files are measured separately from lock filters. If a file i
 
 3. Once you have completed the uploading or downloading of Docker image, Navigate to the Trust Policy and Proceed to the Docker page 
 
-	![](images/click trust policy.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/click%20trust%20policy.png)
 
 4. Choose the Docker image that you want to create a trust Policy from the table  by clicking on the “+” icon in the Trust Policy column. 
 
-	![](images/docker-choose-docker-image.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-choose-docker-image.png)
 
 5. Provide a name for the new Trust Policy. Select whether this image uses the **Hash Only** or **Hash and Enforce** launch control policy. Click **Next**.
 
-	![](images/docker-createpolicy-policy-metadata.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-createpolicy-policy-metadata.png)
 
 6. Browse through the directory tree of the host to select files and folders to be included in the Trust Policy. Any files selected for the Trust Policy are included in later attestations. Be sure to select only files that will not change between reboots.
 
-	![](images/docker-createpolicy-select-files.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-createpolicy-select-files.png)
 
 7. Folders can be “locked” by clicking the blue lock icon. Locking a folder causes the folder’s exact contents to be measured, not just specific files. This means adding any new file to a locked folder, or removing or changing any file, causes the host to become untrusted on the next boot-time measurement. Regular expressions can be used to specifically include or exclude file types, and the selection can be made recursive, affecting all sub-folders. Use caution when locking folders; only files and folders that will not change between reboots should be selected.
 
-	![](images/docker-createpolicy-select-files-locked.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-createpolicy-select-files-locked.png)
 
 8. Once all required files and folders have been defined for the Trust Policy, click **Next**. The Trust Policy is generated.
 
 9. The name for the docker image will be composed by the repository name of the image and the tag name using a ":" as delimiter, the image name will be displayed on the Policy Name field, for Upload Artifact field you must select Docker Image with Policy otherwise you will only upload the image without a policy atached. Clicking **Upload Now** uploads the image to the OpenStack Glance repository.
 
-	![](images/docker-policy upload.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-policy%20upload.png)
 
 ### 8.8.3 Downloading a Docker image from Docker Hub using Trust Director
 
@@ -2115,25 +2116,25 @@ To download a Docker image from Docker hub, browse to the Trust Director portal 
 
 1. Select **Images** then **Add Images to the Trust Director**.
 	
-    ![](images/docker-add-images-trustdirector.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-add-images-trustdirector.png)
 
 2. Select the appropriate image type: **Docker** then click **Add**.
 	
-    ![](images/docker-upload-image-to-trustdirectory.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-upload-image-to-trustdirectory.png)
 
 3. Select **Pull from Hub**, then supply the repository name and tag name of the Docker image you wish to download. Make sure the repo and tags are correct and has not been previously downloaded. Then press the Download button as show in the example below.
 	
-    ![](images/docker-pull-from-hub.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-pull-from-hub.png)
 
 4. Once the container is downloaded **Trust Policy Page** will be displayed and enabled. Click on the button and you will be redirected to the **Trust Policy Page**.
 
-	![](images/trust policy page.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/trust%20policy%20page.png)
 
 5. The Trust Policy Page contains all the Docker Images that you have downloaded from Docker Hub or uploaded to the trust Director. From this page, you can delete the Docker image with the Trust Policy by clicking on the (**x**) button on the **Delete** column. You can also download the Docker image as a tarball. 
 
 	This is also the place where you can start creating the trust Policy of a Docker image. See screenshot below. Once you see a Docker image in the Trust policy page, you can now start creating the trust policy for Docker images. Proceed to [Section 8.8.2.2](#8822-creating-a-trust-policy-for-a-docker-container-images) to create a Trust Policy for Docker images.
 
-	![](images/non virtualized server.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/non%20virtualized%20server.png)
 
 
 ### 8.8.4 Uploading a Docker image to Trust Director – Manual Upload
@@ -2142,27 +2143,27 @@ To  upload a Docker image to Docker hub, browse to the Trust Director portal and
 
 1. Select Images then **Add Images to the Trust Director**.
 
-	![](images/docker-add-images-trustdirector.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-add-images-trustdirector.png)
 
 2. Select the appropriate image type: **Docker** then click **Add**.
 
-	![](images/docker-upload-image-to-trustdirectory.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-upload-image-to-trustdirectory.png)
 
 3. Select Manual Upload. Browse through your disk or network shared folder to find the Docker image that you have downloaded and saved previously using “Docker save”. Select the Docker image and Supply repository name and tag name of the Docker image you want to upload. Make sure the repo and tags are correct. Then press the Upload button as show in the example below.
 
-	![](images/docker-manual-upload-step4.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-manual-upload-step4.png)
 
 	A progress bar and porcentage will be displayed at the bottom of the page showing the progress of the upload process
     
-    ![](images/docker-upload-progress-bar.png)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-upload-progress-bar.png)
     
     once completed a message will appear at the bottom of the page indicating the image was succesfully uploaded.
 
-	![](images/docker-upload-completion-bar.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-upload-completion-bar.png)
 
 4. Once the uploading process was completed you can close the pop window and then proceed to the Trust policy page by clicking on the Trust Policy page button.
 
-	![](images/trustu policy page.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/trustu%20policy%20page.png)
 
 5. You will be taken to the Trust policy page which contains all the Docker Images that you have downloaded from Docker Hub or uploaded to the trust Director. From this page, you can delete the Docker image with the Trust Policy by clicking on the (**x**) button on the **Delete** column. You can also download the Docker image as a tarball. 
 
@@ -2170,26 +2171,26 @@ To  upload a Docker image to Docker hub, browse to the Trust Director portal and
 
 6. Proceed to the [Section 8.8.2.2 Creating Trust Policy for Docker Images](#8822-creating-a-trust-policy-for-a-docker-container-images) to create the trust policy for Docker images.
 
-	![](images/trust policy docker images.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/trust%20policy%20docker%20images.png)
 
 ### 8.8.5 Uploading Image to Trust Director – Remote File Upload
 
 To upload an image directly from the host were TD is installed you need to use the option "Remote File Upload".
 
 1. Select Images then **Add Images to the Trust Director**.
-	![](images/docker-add-images-trustdirector.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-add-images-trustdirector.png)
 
 2. Select the appropriate image type: **Docker** then click **Add**.
 
-	![](images/docker-upload-image-to-trustdirectory.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-upload-image-to-trustdirectory.png)
 
 3. Select Remote File Upload and enter the information required as the Absolute Image Location, Repository Name of the image and Tag Name for the docker image. Optionally you can set another name for the image.
 
-	![](images/docker-remote-file-upload.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/docker-remote-file-upload.png)
 
 4. Once the uploading process was completed you can close the pop window and then proceed to the Trust policy page by clicking on the Trust Policy page button.
 
-	![](images/trustu policy page.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/trustu%20policy%20page.png)
 
 5. You will be taken to the Trust policy page which contains all the Docker Images that you have downloaded from Docker Hub or uploaded to the trust Director. From this page, you can delete the Docker image with the Trust Policy by clicking on the (**x**) button on the **Delete** column. You can also download the Docker image as a tarball.
 
@@ -2197,7 +2198,7 @@ To upload an image directly from the host were TD is installed you need to use t
 
 6. Proceed to the [Section 8.8.2.2 Creating Trust Policy for Docker Images](#8822-creating-a-trust-policy-for-a-docker-container-images) to create the trust policy for Docker images.
 
-	![](images/trust policy docker images.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/trust%20policy%20docker%20images.png)
 
 ### 8.8.6 Creating a Trust Policy for a Non-Virtualized Server
 
@@ -2205,25 +2206,25 @@ Browse to the Trust Director (https://TrustDirectorIpOrHostname) to create the n
 
 1. Select **Trust Policy**, then select **Non-Virtualized Server** and click **Add New Policy**.
 
-    ![](images/nvs new policy.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/nvs%20new%20policy.jpg)
 
 2. Provide a name for the new Trust Policy, as well as SSH details for the host that is used to generate the Policy (root permissions are needed to browse the full file structure of the remote host).
 
-    ![](images/provide a name.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/provide%20a%20name.jpg)
 
 3. Browse through the directory tree of the host to select files and folders to be included in the Trust Policy. Any files selected for the Trust Policy are included in later attestations. Be sure to select only files that will not change between reboots. Files related to the Trust Agent are automatically selected for measurement on non-virtualized hosts; this is mandatory to preserve the Chain of Trust.
 
-    ![](images/select directories page1.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/select%20directories%20page1.jpg)
 
 4. Folders can be “locked” by clicking the blue lock icon. Locking a folder causes the folder’s exact contents to be measured, not just specific files. This means adding any new file to a locked folder, or removing or changing any file, causes the host to become untrusted on the next boot-time measurement. Regular expressions can be used to specifically include or exclude file types, and the selection can be made recursive, affecting all sub-folders. Use caution when locking folders; only files and folders that will not change between reboots should be selected.
 
-    ![](images/locking a folder.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/locking%20a%20folder.jpg)
 
 5. Once all required files and folders have been defined for the Trust Policy, click **Next**.
 
 	The Trust Policy (`trustpolicy.xml` and `manifest.xml`) are created and placed in the `/boot/trust` directory on the host.
 
-    ![](images/confirmation details.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/confirmation%20details.jpg)
 
 To deploy the same Trust Policy to other hosts, click the provided **Download** link. The `trustpolicy.xml` and `manifest.xml` files are downloaded in a tgz archive, and can be provisioned to all hosts that will have identical measured files to the source host.
 
@@ -4734,17 +4735,17 @@ To cache trust reports for 5 minutes (300 seconds), configure it like this:
 #### 10.2.5.2 Configuration
 The Trust Director connection configuration for reaching the Attestation Service and the KMS can be changed on the Trust Director web portal:
 
-    ![](images/trust director web portal.jpg)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/trust%20director%20web%20portal.jpg)
 
 The KMS Settings page allows the Trust Director to KMS connection details to be updated, for example if the KMS is re-installed or changed. The Trust Director requires a KMS user with full “administrative” permissions. It is suggested to simply use the admin user created during KMS installation.
 
-    ![](images/kms settings.jpg)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/kms%20settings.jpg)
 
 The Attestation Service page allows the Trust Director to Attestation Service connection details to be updated, for example if the Attestation Service is re-installed or changed.
 
 The Trust Director requires an Attestation User with some permissions.
 
-    ![](images/grant permisions user.jpg)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/grant%20permisions%20user.jpg)
 
 In addition, the Trust Director configuration is set in the `/opt/director/configuration/director.properties` file.
 
@@ -5164,7 +5165,7 @@ The instructions below define a sample configuration using the NginX reverse pro
 * Some form of reverse proxy or other method of sharing a single IP Address or hostname across all Attestation Server instances. If the portal will be used, sessions must be “sticky” or the session information otherwise preserved so that users are not logged out every time they're redirected to a new back-end instance.
 * Identical keys, certificates, and other secrets on all Attestation Server instances so that they can all use the same credentials to access the database, and so that the TLS certificate used by the web services remains identical. These include passwords and secrets defined in the various .properties files in the Attestation Service configuration directory, all of the certificates and keys in that directory, the TLS certificate for the web server, and the configuration files for the web server.
 
-![](images/attestation server map.jpg)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/attestation%20server%20map.jpg)
 
 #### 10.3.1.1 Prerequisites
 
@@ -5360,31 +5361,31 @@ If the Trust Agent is re-installed after uninstallation, be sure to delete and r
  
 2. A CIT-Compute-Node Uninstall window will be displayed. Click Yes.
 
-	![](images/RemoveTAWindows01.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/RemoveTAWindows01.PNG)
     
 3. Press any key
 
-	![](images/RemoveTAWindows02.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/RemoveTAWindows02.PNG)
     
 4. Press any key
 
-	![](images/RemoveTAWindows03.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/RemoveTAWindows03.PNG)
     
 5. Click Close.
 
-	![](images/RemoveTAWindows04.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/RemoveTAWindows04.PNG)
     
 6. Click Next.
 
-	![](images/RemoveTAWindows05.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/RemoveTAWindows05.PNG)
 
 7. Reboot your system.
 
-	![](images/RemoveTAWindows06.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/RemoveTAWindows06.PNG)
 
 8. A confirmation window will be displayed after uninstall.
 
-	![](images/RemoveTAWindows07.PNG)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/RemoveTAWindows07.PNG)
 
 ## 12.3 Trust Director
 To uninstall the Trust Director application, execute the following command:
@@ -5694,13 +5695,13 @@ Go to **Control Panel > Internet Options**
 
 Select the **Connections** tab
 
-![](images/internet properties.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/internet%20properties.PNG)
 
 Click on the **LAN settings** button
 
 Check the **Use a proxy server for your LAN** option.
 
-![](images/proxy settings.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/proxy%20settings.PNG)
 
 Write your proxy address and port.
 
@@ -5770,7 +5771,7 @@ Go to **Control Panel > System**. Then select **Advanced system settings** to di
 
 Select **Environment Variables** and edit the `PATH` variable by appending a semicolon (;) at the end and followed by the cygwin bin directory:
 
-![](images/environment cygwin.png)
+![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/environment%20cygwin.png)
 
 `C:\cygwin64\bin`
  
@@ -6174,7 +6175,7 @@ Once TXT/TPM are enabled and activated, the host OS must be configured for Trust
 2. Execute **dism /online /enable-feature /FeatureName:tpm-psh-cmdlets** in powershell.
 3. Execute **get-tpm** and TPMPresent and TPMReady status should be: **True**
 	
-	![](images/25.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/25.PNG)
 	
 4. If not, execute: **Initialize-tpm**
 5. Check the output of the **get-tpm** for **True** status.
@@ -6188,7 +6189,7 @@ Once TXT/TPM are enabled and activated, the host OS must be configured for Trust
 	• Windows Boot Manager: Integrityservices is set to enable.
 	• Windows Boot Loader: intergrityservices is set to enable.Intel Confidential 73
 
-	![](images/26.png)
+	![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/26.PNG)
 
 **Microsoft Windows Server 2012**
 
@@ -6287,11 +6288,11 @@ To attest the Open vSwitch binaries:
 1. Browse to the Trust Director (https://TrustDirectorIpOrHostname) to create the non-virtualized server Trust Policy.
 2. Select **Trust Policy**, then select **Non-Virtualized** Server and click **Add New Policy**.
 
-    ![](images/add new policy non.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/add%20new%20policy%20non.jpg)
 
 3. Provide a name for the new Trust Policy, as well as SSH details for the host used to generate the Policy (root permissions are needed to browse the full file structure of the remote host).
 
-    ![](images/name tp.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/name%20tp.jpg)
 
 4. Browse through the directory tree of the host to select files and folders to be included in the Trust Policy. Files related to the Trust Agent are automatically selected for measurement on non-virtualized hosts; this is mandatory to preserve the Chain of Trust. To attest Open vSwitch components, select the following additional files for inclusion in the Trust Policy:
 
@@ -6306,13 +6307,13 @@ To attest the Open vSwitch binaries:
 		/usr/bin/ovs-pcap
 		/usr/bin/ovs-pki
 
-    ![](images/browse.jpg)		
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/browse.jpg)		
 
 5. Once all required files and folders have been defined for the Trust Policy, click **Next**.
 
 	The Trust Policy (`trustpolicy.xml` and `manifest.xml`) are created and placed in the `/boot/trust` directory on the host.
 
-    ![](images/conf de.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/conf%20de.jpg)
 
 To deploy the same Trust Policy to other hosts, click the provided **Download** link. The `trustpolixy.xml` and `manifest.xml` files are downloaded in a `.tgz` archive, and can be provisioned to all hosts that have identical measured files to the source host.
 
@@ -6324,11 +6325,11 @@ Once the server has been rebooted and the PCR measurements reflect the new Trust
 
 7. Browse to the Attestation Server URL, log on, and browse to **Whitelist > Import from Trusted Host**.
 
-    ![](images/import from trusted host.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/import%20from%20trusted%20host.jpg)
 
 	The **Import Whitelist from Trusted Host** screen displays.
 
-    ![](images/kvm.jpg)
+    ![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/kvm.jpg)
 
 
 8. Select the Host Type (Ubuntu KVM or RHEL KVM).
