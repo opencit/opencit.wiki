@@ -6009,6 +6009,18 @@ Execute the following commands:
 	# wget --no-check-certificate https://sourceforge.net/projects/trousers/files/tpm-tools/1.3.8/tpm-tools-1.3.8.tar.gz
 	# mv tpm-tools-1.3.8.tar.gz tpm-tools/tpm-tools-1.3.8.tar.gz
 
+
+**JRE**
+
+1. Go to JRE 8 download webpage at Oracle: [http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html)
+2. Accept the Oracle License Agreement and then download **JRE for Windows x64**:
+
+   `jre-8u131-windows-x64.tar.gz`
+
+3. Once downloaded you will need to copy and rename: 
+	
+        # mv jre-8u131-windows-x64.tar.gz jre-windows/jre-1.8-windows-x64.tar.gz
+
 Clean up.
 	
 	# rm -rf *.zip
@@ -6083,7 +6095,28 @@ Now, run `ant` to build the project
 		# ant
         
     **For Windows**
-    
+        
+    ### **VERY IMPORTANT:** *Signing the tboot driver*:
+
+    **Using signfile:**
+
+    Tboot driver `tboot_bootdriver.sys` file must be signed when you build the `tboot-xm project`. By default, it will try to sign the file using the signfile utility.
+
+    In order to sign the driver with the signfile utility you must provide the following information: the certificate key name, the WebService URL, credentials and hashing algorithm. The configuration file is located at: `C:\signfile-win-x64-3.2.349\SignFile.config.xml`. 
+
+    **Any failure in signing the driver will cause a critical error in your host, making it unavailable.** If you are not sure how to use signfile or you are unable to do so, please read the next section. 
+
+
+    **Using a different tool:**
+
+    If you are not able to use signfile or you want to use a different tool you will need to specify the tool of your choice in the build config file at `opencit-tboot-xm/build.xml` file (lines **112** to **119**)  
+
+    Replace `executable=”signfile.exe”` (line **117**) using the appropriate command instead.
+
+    Remember that you need to create a signing code certificate in order to be able to sign drivers. Microsoft has published a guide on how to sign a device at this link:
+
+    [https://technet.microsoft.com/en-us/library/dd919238(v=ws.10).aspx](https://technet.microsoft.com/en-us/library/dd919238(v=ws.10).aspx)
+
         # cd /root/opencit-util
 		# git checkout v1.0+cit-3.2.1
 		# ant
