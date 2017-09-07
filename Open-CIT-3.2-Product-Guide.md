@@ -6069,6 +6069,7 @@ Now, run `ant` to build the project
 		# git checkout v3.2
 		# cd features/director-swift/
 		# mvn -DskipTests=true clean install
+		# cd ../..
 		# ant
 		# cd ..
 		# cd /root/opencit-openstack-extensions
