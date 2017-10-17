@@ -5701,7 +5701,6 @@ Click on the **LAN settings** button
 
 Check the **Use a proxy server for your LAN** option.
 
-![](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/proxy%20settings.PNG)
 
 Write your proxy address and port.
 
