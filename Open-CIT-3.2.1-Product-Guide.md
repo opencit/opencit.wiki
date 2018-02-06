@@ -375,7 +375,7 @@ If they are not already installed, the Attestation Service installer attempts to
 ### 4.1.3 Installation
 **Figure 3** shows deployment scenarios for environments consisting of VMWare ESXi, Citrix XenServer, and Trust Agent servers. Depending on the individual deployment strategy, different deployment scenarios can also be considered.
 
-[](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/deployment%20scenarios.PNG)
+[](https://github.com/opencit/opencit/blob/v3.2.1/documentation/product_guide/images/deployment%20scenarios.png)
 
 **Figure 3. Deployment Scenarios**
 
